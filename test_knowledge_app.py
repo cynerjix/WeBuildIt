@@ -157,31 +157,26 @@ class StartupTests(unittest.TestCase):
 
 
 class SeedPackAppTests(unittest.TestCase):
-    def test_app_loads_shipped_packs_once(self):
+    def test_app_loads_packs_from_the_folder_once_and_in_order(self):
+        import json
         import tempfile
         from pathlib import Path
         from unittest.mock import patch
         import knowledge as K
+        from test_knowledge import PACKS
         with tempfile.TemporaryDirectory() as d:
-            lib = K.Library(Path(d) / "k")
-            with patch.object(app, "KB", lib):
-                first = app.kb_seed_packs()
-                again = app.kb_seed_packs()
-            self.assertGreaterEqual(first["frontpage-2026-11.json"][0], 40)
-            self.assertEqual(again["frontpage-2026-11.json"][:2], (0, 0))
-            self.assertGreaterEqual(first["ai-hits-2026-12.json"][0], 15)
-            # the AI-hits pack links into the front-page pack even on a fresh install (it loads second)
+            lib, seeds = K.Library(Path(d) / "k"), Path(d) / "library" / "knowledge-seed"
+            with patch.object(app, "KB", lib), patch.object(app, "ROOT", Path(d)):
+                self.assertEqual(app.kb_seed_packs(), {})      # none ship with the public app
+                seeds.mkdir(parents=True)
+                (seeds / "a-more.json").write_text(json.dumps(PACKS[1]), encoding="utf-8")   # first by name, but it needs the other one
+                (seeds / "b-base.json").write_text(json.dumps(PACKS[0]), encoding="utf-8")
+                first, again = app.kb_seed_packs(), app.kb_seed_packs()
+            self.assertEqual((first["a-more.json"][0], first["b-base.json"][0]), (1, 2))
+            self.assertEqual(again["b-base.json"][:2], (0, 0))
             n = lib.db.execute("SELECT count(*) FROM links l JOIN imports a ON a.entry_id=l.a JOIN imports b ON b.entry_id=l.b "
-                               "WHERE (a.path LIKE 'seed:ai-hits%' AND b.path LIKE 'seed:frontpage%') "
-                               "OR (b.path LIKE 'seed:ai-hits%' AND a.path LIKE 'seed:frontpage%')").fetchone()[0]
-            self.assertGreaterEqual(n, 8)
-            for name in ("roblox-dev-2026-12.json", "blender-roblox-2026-12.json", "figma-roblox-2026-12.json", "game-design-2026-12.json"):
-                self.assertGreater(first[name][0], 5, name)
-            # the game-design pack links into three other packs, all resolved on a fresh install
-            gd = lib.db.execute("SELECT count(*) FROM links l JOIN imports a ON a.entry_id=l.a JOIN imports b ON b.entry_id=l.b "
-                                "WHERE (a.path LIKE 'seed:game-design%') != (b.path LIKE 'seed:game-design%') "
-                                "AND (a.path LIKE 'seed:game-design%' OR b.path LIKE 'seed:game-design%')").fetchone()[0]
-            self.assertGreaterEqual(gd, 8)
+                               "WHERE (a.path LIKE 'seed:more-pack%') != (b.path LIKE 'seed:more-pack%')").fetchone()[0]
+            self.assertEqual(n, 1)                             # the link between the packs works on a fresh install
             lib.db.close()
 
 
