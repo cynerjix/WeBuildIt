@@ -215,16 +215,13 @@ Live verification. The fastest way: Setup → **🧪 Full Studio check** with St
   Workspace/StarterGui in Studio. Tasks go through `run_checked_task(..., report=, stop=)`; `exam.score()` grades.
   Results in `knowledge/exams/`. Keep task ids stable: comparisons are per task id.
 
-## Added: more knowledge packs (`tools/build_ai_hits_pack.py`, `tools/build_dev_packs.py`)
-- Six packs in `library/knowledge-seed/`; `app.pack_order()` loads them so every pack comes after the packs listed in
-  its `requires`. Links may point into another pack as `"<pack id>:<key>"` (`Library.seed` resolves them through
-  the `imports` table).
+## Knowledge packs
+- None ship. `app.kb_seed_packs()` loads every `library/knowledge-seed/*.json`; `app.pack_order()` puts a pack after the packs in its `requires`. Links may
+  point into another pack as `"<pack id>:<key>"` (`Library.seed` resolves them through the `imports` table).
 - Books with `meta.shelf == "handbook"` show on their own 📘 Handbooks shelf.
-- `vfx-cinematic-2026-12` (`tools/build_vfx_pack.py`): categories vfx/performance/animation, so the vfx and
-  cinematic roles get it through `ROLE_CATEGORIES`. Highlight limit is 255 since Nov 2025 (docs still say 31).
 - Fixed: the model tier (simple/strong) was chosen from the whole prompt, including Library pages, so a job could
   jump to the strong model just because a page said "design". `run_agent` now uses the job's own text (`tier_text`).
-- Facts are "observed" with sources; advice/checklists are "inferred". Refresh by editing the builders and re-running.
+- Facts are "observed" with sources; advice/checklists are "inferred".
 
 ## Added: build quality gates (`quality.py`, `run_checked_task` in `app.py`)
 - `quality.py` holds the Luau audit (read-only, prints `VILLAGE_AUDIT {json}`) and the Python diff. `BLOCKING` lists the
@@ -459,7 +456,7 @@ usage bar · calm UI redesign · tutorial.
 - `SHELF` (read-only, `knowledge/reference.db` is rebuilt from the shipped files) is separate from `KB` (what the team learned). Ids start with `ref:`.
 - `kb_packet_for` reserves `SHELF_CHARS` (440) for it. Measured over the 20 exam tasks: packet 1,534 -> 1,893 characters, search answer 1,973 -> 2,588.
 - `refs_items()` merges the old library (full copy or cloud), CC0 models and approved picks. `ref_file()` is the only way to a file.
-- Vaults were chosen for quality; the ones left out and why are in `tools/build_reference_shelf.py`. Never ship a source without a clear license.
+- Only Roblox's own docs ship on the shelf. Never ship a source without a clear license.
 - Approved UI kit files (.rbxm) are never installed: pictures only. EvannT's admin panel contains code that talks to an outside server.
 - `vaults.py` adds the owner's own vaults at runtime (`knowledge/vaults/`, files start with `my`). Only `answer_question` with the owner's click calls
   `vault_add`; autopilot can't. `weak()` in `tools/build_reference_shelf.py` is the note filter for both shipped and added vaults.

@@ -1,3 +1,4 @@
+import copy
 import time
 import json
 import tempfile
@@ -243,6 +244,19 @@ class HardeningTests(unittest.TestCase):
         self.assertLessEqual(len(text), 800)
 
 
+def _pack(pid, entries, links, requires=()):
+    return {"id": pid, "version": 1, "title": pid, "requires": list(requires), "books": [{"key": pid, "title": pid, "meta": {"pack": pid}}],
+            "entries": [{"key": k, "book": pid, "title": t, "summary": s, "body": s + " Details.", "category": "mechanics", "status": "observed",
+                         "kind": "mechanic", "scope": "global", "sources": [{"title": "Docs", "url": "https://create.roblox.com/docs"}], "tags": []} for k, t, s in entries],
+            "links": links}
+
+
+# two small packs, the second links into the first
+PACKS = [_pack("base-pack", [("carry", "Carry it home", "Pick it up and carry it home while others chase you."),
+                             ("pen", "Pen income", "What you own pays coins every second.")], [["carry", "pen", "uses"]]),
+         _pack("more-pack", [("loop", "Steal loop blueprint", "Break in, steal, run.")], [["loop", "base-pack:carry", "uses"]], ["base-pack"])]
+
+
 class SeedPackTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -252,19 +266,11 @@ class SeedPackTests(unittest.TestCase):
         self.lib.db.close()
         self.tmp.cleanup()
 
-    def test_every_shipped_pack_is_sourced_and_its_links_resolve(self):
-        import json
+    def test_every_pack_in_the_folder_is_sourced_and_its_links_resolve(self):
+        """none ship with the public app; this guards the ones you put there"""
         packs = {f.stem: json.loads(f.read_text(encoding="utf-8"))
-                 for f in sorted((Path(__file__).parent / "library/knowledge-seed").glob("*.json"))}
-        self.assertIn("ai-hits-2026-12", packs)
-        self.assertTrue({"roblox-dev-2026-12", "blender-roblox-2026-12", "figma-roblox-2026-12", "game-design-2026-12"} <= set(packs))
-        order, left = [], sorted(packs.values(), key=lambda p: p["id"])
-        while left:                      # every pack after the packs it requires
-            ready = [p for p in left if all(r in {o["id"] for o in order} for r in p.get("requires", []))]
-            self.assertTrue(ready, "circular requires")
-            order += ready
-            left = [p for p in left if p not in ready]
-        for pack in order:
+                 for f in sorted((Path(__file__).parent / "library/knowledge-seed").glob("*.json"))} or {p["id"]: p for p in PACKS}
+        for pack in packs.values():
             for need in pack.get("requires", []):
                 self.assertIn(need, packs, pack["id"])
             self.lib.seed(pack)
@@ -282,31 +288,20 @@ class SeedPackTests(unittest.TestCase):
                         self.assertIn(k, keys, k)
 
     def test_cross_pack_links_land_in_the_library(self):
-        import json
-        base = Path(__file__).parent / "library/knowledge-seed"
-        self.lib.seed(json.loads((base / "frontpage-2026-11.json").read_text(encoding="utf-8")))
-        self.lib.seed(json.loads((base / "ai-hits-2026-12.json").read_text(encoding="utf-8")))
-        loop = self.lib.search("break steal run home pen income blueprint", limit=5)[0]
-        others = {l["title"] for l in self.lib.get(loop["id"])["links"]}
-        self.assertTrue(any("carry" in t.lower() or "steal" in t.lower() for t in others), others)
-        self.assertGreaterEqual(len(others), 4)
+        for pack in PACKS:
+            self.lib.seed(pack)
+        loop = self.lib.search("steal loop blueprint", limit=5)[0]
+        self.assertIn("Carry it home", {l["title"] for l in self.lib.get(loop["id"])["links"]})
 
-    def test_shipped_frontpage_pack_loads_idempotently_and_respects_deletes(self):
-        import json
-        pack = json.loads((Path(__file__).parent / "library/knowledge-seed/frontpage-2026-11.json").read_text(encoding="utf-8"))
-        added, updated, skipped = self.lib.seed(pack)
-        self.assertEqual((added, updated), (len(pack["entries"]), 0))
+    def test_a_pack_loads_once_and_respects_deletes(self):
+        pack = copy.deepcopy(PACKS[0])
+        self.assertEqual(self.lib.seed(pack)[:2], (len(pack["entries"]), 0))
         self.assertEqual(self.lib.seed(pack), (0, 0, len(pack["entries"])))
-        for e in self.lib.search("", limit=200):       # every page has sources and an honest status
-            full = self.lib.get(e["id"])
-            self.assertTrue(full["sources"], full["title"])
-            self.assertIn(full["status"], ("observed", "inferred"))
-        facts = self.lib.search("Steal An Egg how it plays", limit=5)[0]
-        self.assertEqual(self.lib.get(facts["id"])["status"], "observed")
-        mech = [e for e in self.lib.search("", limit=200) if e["kind"] == "mechanic"]
-        self.assertGreaterEqual(len(mech), 15)
+        page = self.lib.get(self.lib.search("carry it home", limit=5)[0]["id"])
+        self.assertTrue(page["sources"])
+        self.assertEqual((page["status"], page["kind"]), ("observed", "mechanic"))
         self.assertTrue(self.lib.graph()["links"])
-        self.lib.delete(facts["id"], "user:Neo")
-        pack["entries"][[x["key"] for x in pack["entries"]].index("steal-an-egg-facts")]["body"] += " (edited)"
+        self.lib.delete(page["id"], "user:Neo")
+        pack["entries"][0]["body"] += " (edited)"
         self.lib.seed(pack)
-        self.assertIsNone(self.lib.get(facts["id"]))   # you deleted it: a newer pack doesn't bring it back
+        self.assertIsNone(self.lib.get(page["id"]))   # you deleted it: a newer pack doesn't bring it back

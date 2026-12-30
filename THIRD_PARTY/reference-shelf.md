@@ -10,32 +10,6 @@ Changed from the originals: markdown and links cleaned up, long pages split, pic
 | Source | License |
 |---|---|
 | Roblox Creator Docs and API, (c) Roblox Corporation, https://github.com/Roblox/creator-docs | text CC BY 4.0, code samples MIT |
-| LihFolk Vault V2, (c) 2026 LihFolk, https://github.com/lihfolk-cy/v2-vault | CC BY 4.0 |
-| Roblox Dev Vault by HydraStomper, https://github.com/HydraStomper/roblox-dev-vault-public | notes CC BY 4.0, code MIT |
-| Game-dev vault, (c) zawarudoovaheaven, https://github.com/zawarudoovaheaven/gamedev-vault | CC BY 4.0 |
-| Incremental games analysis by jmyoon1, https://github.com/jmyoon1/awesome-incremental-games-analysis | CC BY 4.0 |
-| Game Design knowledge base, (c) 2026 Filippo De Pretto, https://github.com/filnik/game-design | MIT |
-| Roblox Luau Reference, (c) 2026 Nathan (OnaticDev), https://github.com/OnaticDev/Roblox-Luau-Reference | MIT |
-| Roblox VFX and animation, (c) 2026 the roblox-vfx-animation contributors (KanzeroG), https://github.com/KanzeroG/roblox-vfx-animation | MIT |
-| RoClicks skills, (c) 2026 RoClicks, https://github.com/zriptic/roclicks-skills | MIT |
-| R6 animation notes, (c) 2026 Xyzin, https://github.com/XyzinNyan/Xyzins-R6-Animation-skill | MIT |
-| RoDesigner Roblox skills, (c) 2026 JoCoding-Inc, https://github.com/RoDesignerAI/roblox-skills | MIT |
-| Combat VFX timing, (c) 2026 lazyboy1234, https://github.com/lazyboy1234/roblox-vfx | MIT |
-| Model and motion skills, (c) 2026 Flowerpotqq, https://github.com/Flowerpotqq/Flowrpot-Roblox-Skills | MIT |
-| Roblox VFX Skill, (c) 2026 Roblox VFX Skill contributors, https://github.com/TwitchFizzyyyz/roblox-vfx-skill | MIT |
-| Mobile UI skills, (c) 2026 16kfrosty123-eng, https://github.com/16kfrosty123-eng/roblox-mobile-ui-skills | MIT |
-| Roblox skills, (c) 2026 SkidderPROMAX, https://github.com/SkidderPROMAX/roblox-skills | MIT |
-| Roblox Gamesmith, (c) 2026 Roblox Gamesmith contributors, https://github.com/ishsharm0/roblox-gamesmith | MIT |
-| Blender import kit, (c) 2026 HonzaVCX, https://github.com/HonzaVCX/roblox-blender-import-kit | MIT |
-| R6 motion and scenes, (c) 2026 Temicide, https://github.com/Temicide/r6-cinematic | MIT |
-| Roblox Pro Skills, (c) 2026 asdgjklnbl, https://github.com/asdgjklnbl/roblox-pro-skills | MIT |
-| EasyVFX notes, (c) 2026 VuxSussy, https://github.com/VuxSussy/EasyVFX | MIT |
-| Roblox AI VFX, (c) dan-calin, https://github.com/dan-calin/roblox-ai-vfx | MIT |
-| wakuVFX notes, (c) Waku Worldwide, https://github.com/retrospec13/waku-vfx-roblox | MIT |
-| Fire and wind skills, (c) 2026 Sncwwy, https://github.com/Sncwwy/Roblox-AI-Development-Skills | MIT |
-| gamestack, (c) 2026 Arcos Labs, https://github.com/rondorkerin/gamestack | MIT |
-| Lessons from shipped games, (c) 2026 rodrigo-guerraa, https://github.com/rodrigo-guerraa/roblox-hub | MIT |
-| Thumbnail findings, (c) 2026 Intelfy, https://github.com/Intelfy-Co/virality-skills | MIT |
 
 CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 

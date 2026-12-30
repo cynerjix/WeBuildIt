@@ -22,56 +22,9 @@ import skillscan  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "library" / "reference"
 
-# Only vaults that passed a quality read (28 Dec 2026): specific numbers, tested in real games, original work. Looked at and left
-# out: zawarudoovaheaven/roblox-dev-vault (says it is not fact-checked), kaffeins-dev-vault (code marked untested),
-# MintCodes (generic), Filhao2019 (repeats the docs + a copy of LihFolk), dosetapped (a copy of LihFolk).
+# Vaults to put on the shelf that ships with the app. None ship: add your own in the app (Dashboard > References > Knowledge vaults).
 # id, repo, title, license, folder with the notes, what to keep, what to skip (regex on the path)
-VAULTS = [
-    ("lihfolk", "lihfolk-cy/v2-vault", "LihFolk Vault V2", "CC BY 4.0", "LihFolk Vault V2",
-     r"^(SYMPTOMS|Glossary)\.md$|^\d\d ", r"^(15|16|17|18|19|26|28|46|50|57) |/images/|^_"),
-    ("gamedev", "zawarudoovaheaven/gamedev-vault", "Game-dev vault (zawarudoovaheaven)", "CC BY 4.0", "",
-     r"^0[35] ", r"[Aa]gent|[Mm]emory|[Ww]orkflow -"),
-    ("hydra", "HydraStomper/roblox-dev-vault-public", "Roblox Dev Vault by HydraStomper", "CC BY 4.0", "",
-     r"^0[23] ", r"KAMELVAUL|[Aa]gents?/|[Cc]laude|[Hh]andoff|Skills/"),
-    ("design", "filnik/game-design", "Game Design knowledge base by filnik", "MIT", "",
-     r"^(topics/(game-design|psychology|ethics)|gallery/games|synthesis|playbook)/", r"README|resource-index|templates/|indie-production"),
-    ("idle", "jmyoon1/awesome-incremental-games-analysis", "Incremental games analysis (2,052 games)", "CC BY 4.0", "",
-     r"^analysis/(games|patterns|synthesis)/", r"README|_INDEX|platform-playbooks|multi-platform-ship|book-chapter|micronation|save-string-export|rewrite-graveyard|"
-     r"games/(css-clicker|godot-project-zero|break-eternity|profectus|the-modding-tree|uclicker|merchant-js)\."),
-    # added 28 Dec 2026 with tools/vault_score.py (score in brackets) and a read of samples
-    ("vfxcraft", "KanzeroG/roblox-vfx-animation", "Roblox VFX and animation by KanzeroG", "MIT", "",          # 75
-     r"^references/", r"tools|playback|asset-library|critic|hollow|README"),
-    ("roclicks", "zriptic/roclicks-skills", "RoClicks skills (zriptic)", "MIT", "",                            # 75
-     r"^(meshlab|roblox-game-pipeline/references|roblox-ui-maker|roblox-trailer/references|studify/references/style)", r"lanes|SKILL|REVIEW_LOOP|worked|README|luau-api"),
-    ("rsix", "XyzinNyan/Xyzins-R6-Animation-skill", "R6 animation notes by Xyzin", "MIT", "", r"^references/", r"$^"),      # 75
-    ("rodesigner", "RoDesignerAI/roblox-skills", "RoDesigner Roblox skills", "MIT", "plugins/roblox-skills/skills",         # 74
-     r"", r"sources\.md|assets/|game-pipeline|project-intake|dev-workflow|market-research|10-rodesigner"),
-    ("impact", "lazyboy1234/roblox-vfx", "Combat VFX timing by lazyboy1234", "MIT", "", r"^references/", r"packs|capture|proof|sources"),   # 74
-    ("gamestack", "rondorkerin/gamestack", "gamestack design guides", "MIT", "plugins/gamestack/skills", r"GUIDE\.md$", r"^ai-|headless|engine-router|shaders-and-vfx|3d-graphics"),  # 66
-    ("shipped", "rodrigo-guerraa/roblox-hub", "Lessons from shipped games (rodrigo-guerraa)", "MIT", "",       # 62, own part only
-     r"^skills/roblox-lessons/references/", r"ai-workflow|studio-mcp"),
-    ("intelfy", "Intelfy-Co/virality-skills", "What works in thumbnails (Intelfy)", "MIT", "", r"what-works", r"$^"),       # 61
-    # Owner's rule (28 Dec 2026): nothing that can't be used in Roblox. So: no web/Steam/app-store business, other engines, own shaders.
-    ("flowrpot", "Flowerpotqq/Flowrpot-Roblox-Skills", "Roblox model and motion skills by Flowrpot", "MIT", "",        # 65
-     r"^skills/[^/]+/references/", r"brainstorm|video-references|lessons|LOCAL|README"),
-    # 29 Dec 2026, approved by the owner from picture sheets
-    ("vfxstandard", "TwitchFizzyyyz/roblox-vfx-skill", "Anime VFX for Roblox by TwitchFizzyyyz (our standard)", "MIT", "skills/roblox-vfx",   # 78
-     r"^(SKILL|references/)", r"eyes|reference-library"),
-    ("mobileui", "16kfrosty123-eng/roblox-mobile-ui-skills", "Phone UI size and overlap by 16kfrosty123", "MIT", "skills", r"SKILL\.md$", r"$^"),   # 77
-    ("studmaps", "SkidderPROMAX/roblox-skills", "Stud models, maps and tycoons by SkidderPROMAX", "MIT", "skills", r"SKILL\.md$", r"business|test-jeu"),   # 76
-    ("gamesmith", "ishsharm0/roblox-gamesmith", "Roblox Gamesmith guides", "MIT", "references", r"",                      # 76
-     r"^(blender-|assets-pipeline|open-cloud|open-modules|studio-mcp|tooling|research|testing|architecture|visual-review|ui-image-assets|reference-game)"),
-    ("importkit", "HonzaVCX/roblox-blender-import-kit", "Blender to Studio without surprises by HonzaVCX", "MIT", "", r"^(SKILL|references/symptoms)", r"$^"),   # 65
-    # 29 Dec 2026, second round: animation. Tool commands we can't run are left out
-    ("r6cinema", "Temicide/r6-cinematic", "R6 motion and scenes by Temicide", "MIT", "references", r"",                     # 70
-     r"^(visual-results|human-benchmark|source-review|production|capture|trackers|benchmark|playback|scene-review|decisions)"),
-    ("proanim", "asdgjklnbl/roblox-pro-skills", "Pro animation and creatures by asdgjklnbl", "MIT", "skills", r"references/", r"studio|video|drawing"),   # 63
-    ("easyvfx", "VuxSussy/EasyVFX", "Sharp VFX notes by VuxSussy", "MIT", "docs", r"^(sharp-vfx|vfx-grammar|dark-fantasy-vfx|impact|refs/(lotus|dissection|twist|genshin))", r"$^"),   # 71
-    ("freevfx", "dan-calin/roblox-ai-vfx", "Roblox VFX first aid by dan-calin", "MIT", "", r"^skills/.*(SKILL|properties)\.md$|^docs/how-to", r"$^"),   # 58
-    ("wakunotes", "retrospec13/waku-vfx-roblox", "wakuVFX effect notes by Waku Worldwide", "MIT", "docs", r"^(SET|NEW)", r"$^"),   # 46, goes with the kit
-    ("flameskills", "Sncwwy/Roblox-AI-Development-Skills", "Fire and wind skills by Sncwwy", "MIT", "docs", r"^skills", r"$^"),   # 50, goes with A25-A27
-    ("luauref", "OnaticDev/Roblox-Luau-Reference", "Roblox Luau Reference by OnaticDev", "MIT", "", r"^README\.md$", r"$^"),
-]
+VAULTS = []
 DOCS_SKIP = (r"^(education|includes|videos|ip-licensing|creator-programs|assistant|ai|onboarding|get-started|reference|cloud|"
              r"avatar-setup|learn)/|^(affiliates|ai-data-sharing|releases|discovery-faq|creator-rewards|creator-hub|"
              r"early-access-programs|what-is-roblox|platform|creation|generative-AI)\.md$")

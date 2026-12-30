@@ -91,32 +91,8 @@ games, your stated likes and dislikes). It lives in `knowledge/library.db` and c
   Roblox game whose name doesn't match what you typed is never used as evidence.
 - **⚙️ Use in this game…** on any mechanic: the Planner adapts it to the current game and sends you a normal plan to
   approve. Nothing is built until you approve. The result (worked / failed) is recorded back on the mechanic.
-- **Starter knowledge: the Roblox front page (Nov 2026).** The Library comes pre-filled with a sourced study of
-  why the top games win: the top chart, how Roblox's home-page algorithm ranks games (long-term retention), shared
-  design patterns, traffic patterns, how long hits last, the "Steal a ___" clone waves, monetization, a checklist for
-  our games, 11 game studies (facts *observed*, explanations *inferred*) and 20 reusable mechanics. It loads by itself
-  on start (`library/knowledge-seed/`), never duplicates, and pages you delete stay deleted.
-  Rebuild it with `python tools/build_frontpage_pack.py`.
-- **More starter knowledge (Dec 2026), 55 more sourced pages:**
-  - **AI-made Roblox hits**: the games Roblox itself says were made almost entirely with AI (Break and Steal an
-    Egg, Huss Valley) plus Paint To Hide as a cautionary example: numbers, how each plays, why it took off, the shared
-    recipe, risks, and 6 build blueprints. `python tools/build_ai_hits_pack.py`
-  - **📘 Handbooks** (own shelf): Roblox development (never trust the client, remotes, data store limits, session
-    locking, ProcessReceipt, memory stores, performance budget, Parallel Luau, mobile safe areas, animation, 2026
-    age-check rules, Studio's MCP), Blender for Roblox (FBX settings, 20K-triangle meshes, PBR, rigs, cages, kits,
-    Blender MCP), Figma for Roblox UI (Figma MCP, mapping auto layout to Roblox, scaling, 9-slice, import tools,
-    tokens) and Game design (core loops, onboarding, KPIs, live ops, economy, Roblox-friendly monetization, game
-    feel). Each ends with a checklist. `python tools/build_dev_packs.py`
-  - **📘 Roblox VFX & cinematics** (handbook): which effect object to use, ParticleEmitter settings that matter
-    (additive glow, Squash, ZOffset, 400/s cap, 100/s on mobile), flipbook sizes, beams and trails, Highlights (255
-    limit and cost), lighting and post effects, VFX on phones (`:Emit()` skips quality scaling), an impact-effect
-    blueprint, cutscene camera (Scriptable + tweens), Moon Animator 2, a cutscene system blueprint and a checklist.
-    Read by the VFX & Animation and Cinematic helpers. `python tools/build_vfx_pack.py`
-  - **📘 Claude Design models** (handbook, from a creator's video): give the design AI Roblox's limits first, the
-    two-pass baby/adult creature prompt, CONTEXT/REPORT memory files, a prototype viewer with part/joint budgets,
-    feedback written as rules, and the handoff package. `python tools/build_design_pack.py`
-  - Each helper gets the pages for its job (the Modeler gets Blender, the UI Builder gets Figma, the Scripter gets
-    security/data/performance…). Packs link into each other (`pack:key`) and load in dependency order (`requires`).
+- The Library starts empty and fills up as you work: research, tips and lessons you save, and vaults you add. To ship your own starter pages, put
+  packs in `library/knowledge-seed/*.json` (loaded on start, never duplicated, and pages you delete stay deleted).
 - **📚 Librarian** (17th helper, Library Isle): organizes new research, merges duplicates, flags stale guesses.
   No Studio access; only it may merge or remove pages.
 - **📊 Stats** and **📚 Ask the Librarian to tidy** (under *More*): stats are plain database counts. Tidy finds problems
@@ -670,7 +646,7 @@ Settings in `config.json`: `quality_checks` (default `true`), `quality_check_rol
    The link changes every time; for a permanent one, set up a named Cloudflare tunnel.
 Your PC has to stay on with Studio open, because the agents run there.
 
-## Round 3 videos (notes in `workspace/vault/research/video-notes-round3.md`)
+## Round 3 videos
 | Video | Became |
 |---|---|
 | AI agents build my game while I sleep | Night shift, “need you”, Critic, `sticky-game-patterns` |
@@ -820,9 +796,8 @@ a simulation.
 
 ## Reference shelf, cloud library and your quality bar
 
-- **Reference shelf** (`shelf.py`, `library/reference/`, 8.2 MB): Roblox's official docs and API plus 26 hand-picked vaults (building,
-  UI, animation, VFX, game logic, game design, incremental games, lessons from shipped games). Helpers use it through `search_knowledge` / `read_knowledge`; two
-  matching lines come with each job. It works offline. Switch: `"reference_shelf": false`.
+- **Reference shelf** (`shelf.py`, `library/reference/`): Roblox's official docs and API. Helpers use it through `search_knowledge` /
+  `read_knowledge`; two matching lines come with each job. It works offline. Add vaults of your own below. Switch: `"reference_shelf": false`.
 - **Cloud library** (`cloud.py`, `library/cloud/`): 2,500 checked pictures, 2,180 sounds and 2,242 free 3D model files (20 of them animated monsters) stay on GitHub. A file is
   downloaded when it's needed, checked against its git id, and kept in `knowledge/cloud` (300 MB at most, `"cloud_cache_mb"`).
   Switch: `"refs_cloud": false`. If you have the old 1 GB copy, Dashboard > References has a button to remove it.

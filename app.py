@@ -3121,7 +3121,7 @@ def pack_order(packs):
 
 
 def kb_seed_packs():
-    """curated knowledge that ships with the app (library/knowledge-seed/*.json), e.g. the front-page study.
+    """starter knowledge you ship with the app (library/knowledge-seed/*.json); the public version has none.
     Idempotent: unchanged pages are skipped, improved pages are updated, pages you deleted stay deleted."""
     out, packs = {}, []
     for f in sorted((ROOT / "library" / "knowledge-seed").glob("*.json")):
