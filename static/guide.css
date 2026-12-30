@@ -1,0 +1,59 @@
+/* guide.css - the first game guide: one card, one thing to do. Colours come from the app's own look (day, night, flat) */
+#guide { position:fixed; inset:0; z-index:85; background:rgba(12,12,24,.66); display:grid; place-items:center; padding:16px; }
+#guide.hidden { display:none; }
+.gcard { position:relative; display:flex; width:min(920px,100%); height:min(680px,100%); background:var(--cream); color:var(--ink); border:1px solid var(--edge); border-radius:20px; overflow:hidden; box-shadow:0 24px 70px rgba(0,0,0,.4); }
+.gx { position:absolute; top:10px; right:10px; z-index:2; width:36px; height:36px; border:0; border-radius:10px; background:transparent; }
+.grail { flex:0 0 212px; margin:0; padding:18px 10px; list-style:none; overflow:auto; background:var(--paper); border-right:1px solid var(--edge); }
+.grail .gsec { font:700 12px var(--hfont); color:var(--dim); padding:10px 10px 4px; } .grail .gsec:first-child { padding-top:0; }
+.grail button { display:flex; align-items:center; gap:10px; width:100%; min-height:38px; padding:6px 10px; border:0; border-radius:10px; background:transparent; text-align:left; font-weight:700; }
+.grail button i { flex:0 0 24px; height:24px; display:grid; place-items:center; border-radius:50%; border:2px solid var(--line); font:700 12px var(--hfont); }
+.grail button.on { background:var(--soft); } .grail button.on i { border-color:var(--ink); }
+.grail button.ok i { background:var(--ok); border-color:var(--ok); color:#fff; }
+.gright { flex:1; display:flex; flex-direction:column; min-width:0; }
+.gprog { height:5px; background:var(--soft); } .gprog i { display:block; height:100%; background:var(--ok); transition:width .4s; }
+.gmain { flex:1; overflow:auto; padding:22px 28px 14px; font-size:16px; }
+.gmain h2 { font:700 27px/1.15 var(--hfont); margin:2px 0 6px; padding-right:36px; } .gmain h2:focus { outline:none; }
+.gpart { margin:0; font:700 13px var(--hfont); color:var(--dim); } .gwhy { margin:0 0 12px; color:var(--dim); }
+.gdo { margin:0 0 14px; padding:0; list-style:none; counter-reset:g; }
+.gdo li { counter-increment:g; position:relative; padding:5px 0 5px 38px; font-weight:600; min-height:34px; }
+#guide code, #guide kbd { padding:1px 7px; border:1px solid var(--line); border-radius:6px; background:var(--soft); color:var(--ink); font:700 .92em ui-monospace,Consolas,monospace; }
+.gdo li::before { content:counter(g); position:absolute; left:0; top:4px; width:26px; height:26px; border-radius:50%; background:var(--ink); color:var(--cream); display:grid; place-items:center; font:700 14px var(--hfont); }
+.gleft { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; } .gleft button { min-height:44px; }
+.gbig { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:10px 22px; font-size:17px; border-radius:12px; text-decoration:none; } #guide a.gbig { color:#17101f; } .gbig:disabled { opacity:.6; }
+.gsmall { font-size:14px; color:var(--dim); margin:10px 0 0; } .glink { border:0; background:none; padding:6px; text-decoration:underline; color:inherit; font-weight:700; }
+.gmsg { margin:12px 0 0; padding:9px 12px; border-radius:10px; background:var(--soft); font-weight:600; } .gmsg.bad { box-shadow:inset 4px 0 0 var(--bad); }
+.gstate { display:flex; gap:10px; align-items:center; margin:14px 0 0; padding:11px 14px; border:2px dashed var(--line); border-radius:12px; }
+.gstate.ok { border:2px solid var(--ok); } .gico { flex:0 0 22px; display:grid; place-items:center; }
+.gspin { width:16px; height:16px; border-radius:50%; border:3px solid var(--line); border-top-color:var(--ink); animation:gspin 1s linear infinite; } @keyframes gspin { to { transform:rotate(1turn); } }
+.ghelp { margin:12px 0 0; } .ghelp summary { cursor:pointer; font-weight:800; min-height:32px; } .ghelp ul { margin:4px 0 0; padding-left:20px; } .ghelp li { margin:4px 0; }
+.gfoot { display:flex; gap:10px; align-items:center; padding:12px 20px; border-top:1px solid var(--edge); } .gfoot .gold, .gfoot .ghost { min-height:44px; min-width:92px; } .gfoot .gold:disabled { opacity:.4; cursor:default; }
+.gyes { display:flex; gap:10px; flex-wrap:wrap; }
+.gmain label { display:flex; flex-direction:column; gap:4px; margin:10px 0; font-weight:800; }
+.gmain input, .gmain textarea { width:100%; border:1px solid var(--edge); border-radius:10px; padding:10px 12px; background:var(--paper); font:600 16px var(--bfont); resize:vertical; } .gmain > textarea { margin:0 0 12px; }
+.gideas { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 6px; }
+.gideas button { text-align:left; padding:10px 12px; border:2px solid var(--line); border-radius:12px; background:var(--paper); display:flex; flex-direction:column; gap:2px; } .gideas button.on { border-color:var(--ink); }
+.gideas span { font-size:13px; color:var(--dim); }
+.ghello { max-width:540px; margin:0 auto; padding:14px 0; } .gcard:not(:has(.grail)) { width:min(640px,100%); height:auto; max-height:100%; } .gwave { font-size:46px; line-height:1; }
+.gneed { list-style:none; padding:0; margin:14px 0 18px; } .gneed li { padding:5px 0; font-weight:700; } .gwarn { padding:10px 12px; border-radius:10px; box-shadow:inset 4px 0 0 var(--warn); background:var(--soft); }
+.gnext { padding-left:22px; } .gnext li { margin:9px 0; } .gtips { margin:14px 0; padding:4px 14px; border-radius:12px; background:var(--soft); font-size:14px; }
+/* the little drawings */
+.gpic { margin:0 0 14px; max-width:520px; border:1px solid #3a3d4a; border-radius:12px; overflow:hidden; background:#23252e; color:#e8e9f0; font:600 13px var(--bfont); }
+.gbar { display:flex; align-items:center; gap:12px; padding:8px 12px; background:#191b22; } .gbar > i { width:9px; height:9px; margin-right:-6px; border-radius:50%; background:#4a4e5e; } .gbar .gsp { flex:1; }
+.gview { min-height:96px; padding:14px; display:flex; gap:14px; align-items:center; justify-content:center; flex-wrap:wrap; }
+.gmenu { display:flex; flex-direction:column; gap:9px; padding:11px 14px; border-radius:9px; background:#31343f; } .gcards { display:flex; gap:12px; align-items:center; }
+.ghot { position:relative; display:inline-flex; align-items:center; gap:6px; padding:3px 9px; border-radius:7px; background:#f5c518; color:#1b1b2b; font-weight:800; animation:gpulse 1.8s ease-in-out infinite; }
+.ghot b { width:17px; height:17px; border-radius:50%; background:#1b1b2b; color:#fff; display:grid; place-items:center; font:700 11px var(--hfont); }
+.ghot u { display:block; width:26px; height:14px; border-radius:8px; background:#16a34a; box-shadow:inset -12px 0 0 -2px #fff; }
+@keyframes gpulse { 50% { box-shadow:0 0 0 5px rgba(245,197,24,.28); } }
+.gpic pre { margin:0; padding:12px 14px; font:13px/1.7 ui-monospace,Consolas,monospace; white-space:pre-wrap; } .gpic em { color:#a5a8b8; font-style:normal; }
+.gview small { color:#a5a8b8; }
+.gblock { width:92px; height:92px; background:#f5c518; border-radius:6px; display:grid; place-items:center; box-shadow:14px 12px 0 -2px #c79a06; } .gblock span { color:#fff; text-shadow:0 2px 0 #1b1b2b,0 0 4px #1b1b2b; font:700 16px var(--hfont); white-space:nowrap; }
+.gpic.flow { display:flex; align-items:center; justify-content:space-between; gap:6px; padding:14px; } .flow > span { flex:1; display:flex; flex-direction:column; align-items:center; text-align:center; gap:4px; font-size:22px; } .flow b { all:unset; font:700 12px/1.25 var(--bfont); } .flow .ghot { padding:7px 4px; } .flow > i { font-style:normal; color:#a5a8b8; }
+.cheer .gstate { animation:gyay .45s ease-out; } @keyframes gyay { 40% { transform:scale(1.03); } }
+.guidelink { width:100%; margin:0 0 12px; }
+@media (max-width:720px) {
+  #guide { padding:0; } .gcard, .gcard:not(:has(.grail)) { flex-direction:column; width:100%; height:100%; border-radius:0; border:0; }
+  .grail { flex:none; display:flex; gap:4px; padding:10px 48px 8px 12px; border-right:0; border-bottom:1px solid var(--edge); overflow-x:auto; } .grail .gsec { display:none; }
+  .grail button { width:auto; min-width:44px; min-height:44px; padding:4px; justify-content:center; font-size:0; gap:0; } .gmain { padding:16px; } .gideas { grid-template-columns:1fr; } .gright { min-height:0; }
+}
+@media (prefers-reduced-motion:reduce) { .ghot, .gspin, .cheer .gstate { animation:none; } }

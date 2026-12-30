@@ -1,0 +1,7 @@
+{"game": {"id": 111, "rootPlaceId": 222, "name": "Test Lootbox Simulator", "creator": {"name": "TestStudio"}, "genre_l1": "Simulation",
+  "created": "2025-03-01T00:00:00Z", "updated": "2026-11-20T00:00:00Z", "playing": 4200, "visits": 9100000, "favoritedCount": 88000,
+  "maxPlayers": 12, "description": "Open crates, collect rare pets, trade with friends."},
+ "votes": {"upVotes": 9000, "downVotes": 1000},
+ "passes": [{"name": "2x Luck", "price": 199, "isForSale": true}, {"name": "VIP", "price": 499, "isForSale": true}],
+ "products": [{"Name": "100 Gems", "PriceInRobux": 49, "IsForSale": true}],
+ "badges": [{"name": "First Legendary", "statistics": {"awardedCount": 1200, "winRatePercentage": 1.3}}]}

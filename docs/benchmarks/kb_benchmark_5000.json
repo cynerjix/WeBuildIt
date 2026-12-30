@@ -1,0 +1,77 @@
+{
+  "machine": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "sqlite": "3.53.1",
+    "fts5": true
+  },
+  "entries": 5000,
+  "games": 5,
+  "add": {
+    "total_s": 8.87,
+    "per_entry_ms": 1.774
+  },
+  "search_top40": {
+    "p50_ms": 12.25,
+    "p95_ms": 15.565,
+    "max_ms": 20.433,
+    "runs": 200
+  },
+  "search_filtered": {
+    "p50_ms": 9.677,
+    "p95_ms": 14.141,
+    "max_ms": 15.129,
+    "runs": 200
+  },
+  "packet_1800": {
+    "p50_ms": 12.219,
+    "p95_ms": 17.614,
+    "max_ms": 26.644,
+    "runs": 200
+  },
+  "read_entry": {
+    "p50_ms": 0.051,
+    "p95_ms": 0.075,
+    "max_ms": 0.232,
+    "runs": 200
+  },
+  "books": {
+    "p50_ms": 4.769,
+    "p95_ms": 5.803,
+    "max_ms": 5.803,
+    "runs": 20
+  },
+  "graph_1500": {
+    "p50_ms": 10.993,
+    "p95_ms": 15.992,
+    "max_ms": 15.992,
+    "runs": 10
+  },
+  "analytics": {
+    "p50_ms": 12.812,
+    "p95_ms": 15.237,
+    "max_ms": 15.237,
+    "runs": 10
+  },
+  "reconcile": {
+    "p50_ms": 17.81,
+    "p95_ms": 23.09,
+    "max_ms": 23.09,
+    "runs": 5
+  },
+  "packet_chars": {
+    "avg": 850,
+    "max": 982,
+    "budget": 1800,
+    "approx_tokens_avg": 213
+  },
+  "backup": {
+    "ms": 127.2,
+    "bytes": 17346560
+  },
+  "export_zip": {
+    "ms": 368.6,
+    "bytes": 2279735
+  },
+  "db_bytes": 17321984
+}

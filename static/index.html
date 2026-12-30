@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WeBuildIt</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🏝️%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/flat.css">
+<link rel="stylesheet" href="/static/team.css">
+<link rel="stylesheet" href="/static/guide.css">
+<script type="importmap">
+{ "imports": { "three": "/static/three.module.js", "three/addons/": "/static/addons/" } }
+</script>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<main id="flat" class="hidden" tabindex="0" aria-label="Your helpers. Tab moves between them, arrow keys move the canvas, plus and minus zoom"></main>
+<nav id="side" aria-label="Main menu"></nav>
+<div id="overWrap"><div id="overview" class="hidden" role="region" aria-label="Overview"></div><button type="button" id="overClose" class="ghost sm">Close</button></div>
+<div id="dash" class="hidden" role="region" aria-label="Dashboard"></div>
+<div id="libHost" class="hidden" role="region" aria-label="The Library">
+  <div class="libbar"><button type="button" class="gold" id="libBack">‹ Back</button>
+    <span class="libtitle">📚 The Library <small id="libCount"></small></span>
+    <button type="button" class="ghost sm" id="libMode" aria-pressed="false">🌌 Star map</button>
+    <button type="button" class="ghost sm" id="libPanelBtn">📖 Books list</button></div>
+  <div id="libLive" class="liblive hidden" aria-live="polite"><b>● Live now</b><div id="libLiveList"></div></div>
+  <p class="libhint small">Click a book to open it · drag to look around · Esc to leave</p>
+</div>
+<div id="labels"></div>
+
+<div id="offline" class="hidden" role="alertdialog" aria-labelledby="offT"><div><h2 id="offT">Can't reach the village</h2>
+  <p>The host PC may be asleep, or the app isn't running. Nothing was lost. This page opens by itself when it answers.</p>
+  <button type="button" class="gold" id="offTry">Try again</button> <a href="/?demo">Open the demo instead</a></div></div>
+<div id="syncBar" class="hidden" role="status"><span id="syncText"></span><button type="button" id="syncTry" class="ghost sm">Try now</button></div>
+<!-- top bar: two quiet corners -->
+<header id="top">
+  <div class="brand">
+    <span class="logo">🏝️</span>
+    <div class="btext"><button type="button" id="gameMenuBtn" class="gamebtn" aria-haspopup="true" aria-expanded="false" title="Switch game"><b id="projName">My Roblox Game</b><i>▾</i></button>
+      <div class="bline"><small id="studioLine">…</small><button type="button" id="updPill" class="updpill hidden" title="A newer version of the village is ready">⬆️ Update</button>
+        <div id="stats">
+          <span class="stat"><b id="sWorking">0</b><small>working</small></span>
+          <span class="stat"><b id="sTasks">0</b><small>done</small></span>
+          <span class="stat hidden"><b id="sCost">$0.00</b></span>
+          <span class="stat hidden"><b id="sTools">0</b></span><span class="stat hidden"><b id="sPerf">60</b></span>
+        </div>
+      </div>
+      <div id="usageBar" class="usage nolimit"><div class="utrack"><div id="usageFill"></div></div><small id="usageText">usage</small></div>
+    </div>
+  </div>
+  <div class="tright">
+    <div class="mission" id="missionChip"><span class="mi">🎯</span><b id="mText"></b><span class="mtime" id="mTime"></span></div>
+    <button type="button" id="online" class="online" title="Who's here. Opens Team" aria-label="Who's here. Opens Team"></button>
+    <button id="needsYou" class="needs hidden" title="Things waiting for you"><b id="needsN">0</b> need you</button>
+    <nav class="navbtns">
+      <button data-panel="plan" class="nb main" aria-label="Plan"><span>🧭</span><em>Plan</em><i class="badge hidden" id="planBadge">!</i></button>
+      <button data-panel="team" class="nb" id="teamNav" aria-label="Team"><span>👥</span><em>Team</em><i class="badge hidden" id="teamBadge">0</i></button>
+      <button type="button" id="dashBtn" class="nb" aria-label="Dashboard: my games, research and planning" data-tip="Dashboard"><span>📊</span><em>Dashboard</em></button>
+      <button data-panel="knowledge" class="nb" aria-label="Knowledge library" data-tip="Knowledge"><span>📚</span><em>Knowledge</em><i class="badge hidden" id="kbBadge">•</i></button>
+      <div class="morewrap">
+        <button type="button" id="moreBtn" class="nb" aria-haspopup="true" aria-expanded="false" aria-label="More"><span>☰</span><em>More</em><i class="badge hidden" id="moreBadge">•</i></button>
+        <div id="moreMenu" class="hidden" role="menu">
+          <button type="button" class="nb" id="view2dBtn" title="A light, flat view of your helpers. Easy on the graphics card."><span>🗂️</span><em>2D view</em></button>
+          <button type="button" class="nb" id="overBtn"><span>📈</span><em>Overview</em></button>
+          <button data-panel="board" class="nb" aria-label="Tasks"><span>📋</span><em>Tasks</em><i class="badge hidden" id="boardBadge">0</i></button>
+          <button data-panel="assets" class="nb" aria-label="Things only you can do"><span>🎨</span><em>Asset requests</em><i class="badge hidden" id="assetBadge">0</i></button>
+          <button data-panel="create" class="nb" aria-label="Create"><span>🪄</span><em>Create</em><i class="badge hidden" id="createBadge">0</i></button>
+          <button data-panel="feed" class="nb" aria-label="Activity"><span>📡</span><em>Activity feed</em></button>
+          <button data-panel="library" class="nb" aria-label="Asset library"><span>📦</span><em>Asset library</em></button>
+          <button class="nb" id="handoffBtn" title="Import a model handoff .zip from Claude Design. The Planner turns it into a build plan for you to approve."><span>🧩</span><em>Import design handoff</em></button><input type="file" id="handoffFile" accept=".zip" hidden>
+          <button class="nb night" id="nightBtn" aria-label="Night shift"><span>🌙</span><em>Night shift</em></button>
+          <button id="autoPilot" class="nb autopill" title="Autopilot: when you're away, the Director answers questions, approves plans and previews, and unblocks tasks. Every call is written to vault/decisions.md."><span>🤖</span><em>Autopilot</em></button>
+          <button id="qualityBtn" class="nb" title="How sharp the 3D office is drawn"><span>🎛️</span><em>3D quality: Auto</em></button>
+          <button id="themeBtn" class="nb themebtn" title="Day / night look. Auto follows your clock (night 7pm-7am)"><span>🌗</span><em>Look</em></button>
+          <button data-panel="setup" class="nb" aria-label="Setup"><span>🔌</span><em>Setup</em><i class="badge warn hidden" id="setupBadge">!</i></button>
+          <button class="nb" id="guideBtn" title="Set everything up and start your first game, step by step"><span>🚀</span><em>First game</em></button>
+          <button class="nb help" id="helpBtn" aria-label="Tutorial"><span>❓</span><em>Help</em></button>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<nav id="gameTabs" aria-label="Your games"></nav>
+<div id="gameMenu" class="hidden" role="menu"></div>
+<div id="newGameModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="ngTitle">
+  <form id="newGameCard">
+    <h2 id="ngTitle">🎮 New game</h2>
+    <p class="dim small">Every game gets its own files, plan, tasks and chats. The helpers and your skills come along.</p>
+    <label class="small"><b>Name</b><input id="ngName" maxlength="60" placeholder="e.g. Fishing Simulator" required></label>
+    <label class="small"><b>Pitch</b> <span class="dim">(optional: the Planner turns it into round 1)</span>
+      <textarea id="ngPitch" rows="4" maxlength="2000" placeholder="Catch fish, sell them, upgrade your rod, unlock new lakes. Bright and cartoony."></textarea></label>
+    <div class="cbtns"><button type="button" class="ghost" id="ngCancel">Cancel</button><button type="submit" class="gold grow">Create game</button></div>
+  </form>
+</div>
+<div id="ticker"><span id="tickerText">Talk to the 🧭 Planner to start. Nothing gets built until you approve a plan.</span></div>
+
+<!-- side panel -->
+<aside id="panel" class="hidden">
+  <div class="phead"><b id="panelTitle">Panel</b><button class="x" id="panelClose" aria-label="Close">✕</button></div>
+  <div class="pbody">
+    <section data-p="plan">
+      <div id="planBox"></div>
+      <details class="studioControls editorControl"><summary>Genre templates and references</summary>
+        <label>Genre<select id="genreSelect"><option>Simulator</option><option>Tycoon</option><option>Obby</option><option>Tower defense</option><option>Horror</option></select></label>
+        <label>Style guide lighting<select id="lightingSelect"><option>Daylight</option><option>Sunset</option><option>Moonlight</option></select></label>
+        <button class="gold sm" id="makeTemplate">Create plan for review</button>
+        <label>Reference game<input type="url" id="refLink" placeholder="Game URL"></label>
+        <label>Reference screenshots<input id="refImages" type="file" accept="image/*" multiple></label>
+        <button class="ghost sm" id="studyReference">Ask Scout to analyze</button>
+        <button class="gold sm" id="reaReference" title="rea-games: works out the game's rules and numbers into a spec (GAME.md), then the Planner plans a clean rebuild with tests that prove it matches. Behavior only, your own name and look.">🔍 Reverse-engineer it</button></details>
+      <h3 class="sect">📅 Live events</h3>
+      <p class="dim small">Weekend boosts, limited items, holiday themes. The schedule ships with your game and switches itself on and off by the clock, so publish once after it's built.</p>
+      <div id="eventList"></div>
+      <form id="eventForm" class="eventform editorControl">
+        <div class="row"><input id="evName" maxlength="60" placeholder="Event name, e.g. 2x Coins Weekend" required>
+          <select id="evKind"><option value="double_coins">💰 Double coins</option><option value="limited_item">⏳ Limited-time item</option><option value="holiday">🎃 Holiday theme</option><option value="custom">✨ Custom</option></select></div>
+        <textarea id="evWhat" rows="2" maxlength="600" placeholder="What happens? (optional) e.g. a golden turkey you can only get this weekend"></textarea>
+        <div class="row"><label class="small">Starts<input type="datetime-local" id="evStart" required></label><label class="small">Ends<input type="datetime-local" id="evEnd" required></label></div>
+        <label class="small dim evbuild"><input type="checkbox" id="evBuild" checked> Have the helpers build it now</label>
+        <button class="gold" type="submit">📅 Schedule event</button>
+      </form>
+      <h3 class="sect">🗣️ Team debate</h3>
+      <p class="dim small">Three helpers argue a question from different sides, the Director judges and gives 3 features you could build.</p>
+      <form id="debateForm" class="debateform">
+        <div class="examples" id="debatePresets"></div>
+        <textarea id="debateQ" rows="2" placeholder="e.g. How should our game make Robux?"></textarea>
+        <div class="row3"><select id="dA1"></select><select id="dA2"></select><select id="dA3"></select></div>
+        <button class="gold" type="submit">Start debate</button>
+      </form>
+      <div id="debateList"></div>
+    </section>
+    <section data-p="team"><div id="teamBox"></div></section>
+    <section data-p="create">
+      <div class="seg" id="createKind" role="group" aria-label="What to make"><button type="button" data-k="assets" class="on">🧱 Assets</button><button type="button" data-k="vfx">✨ VFX</button><button type="button" data-k="thumbnails">🖼️ Thumbnails</button><button type="button" data-k="promos">🎬 Promos</button></div>
+      <p class="dim small createhint" id="createHint"></p>
+      <form id="createForm" class="createform editorControl">
+        <textarea id="createPrompt" rows="3" maxlength="1200"></textarea>
+        <input id="thumbWords" class="hidden" maxlength="60" placeholder="Words on it (optional), like 1 IN 10,000">
+        <div id="promoOpts" class="hidden">
+          <div class="stylegrid" id="promoStyles"></div>
+          <div class="row"><div class="seg sm" id="promoFormat"><button type="button" data-v="vertical" class="on">📱 9:16</button><button type="button" data-v="wide">🖥️ 16:9</button></div>
+            <div class="seg sm" id="promoLength"><button type="button" data-v="15">15s</button><button type="button" data-v="30" class="on">30s</button><button type="button" data-v="60">60s</button></div></div>
+        </div>
+        <div class="atray hidden" id="createAtt"></div>
+        <div class="row"><button type="button" class="ghost sm" id="createRef" title="Pictures or short videos that show what you mean">📎 Add pictures / video</button>
+          <button type="submit" class="gold grow">✨ Make it</button></div>
+        <small class="dim droptip">Tip: paste a screenshot (Ctrl+V) or drop pictures here. Up to 8.</small>
+        <input type="file" id="createRefFile" accept="image/*,video/*" multiple class="hidden">
+      </form>
+      <h3 class="sect">Your creations</h3>
+      <div id="createList"></div>
+    </section>
+    <section data-p="board">
+      <div class="quickbar">
+        <div class="qrow"><span>Helpers at once</span>
+          <div class="seg sm" id="atOnce" role="group" aria-label="Helpers working at once"><button data-n="0">Auto</button><button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="5">5</button></div></div>
+        <button class="ghost sm" id="pauseAll">⏸️ Pause all</button>
+      </div>
+      <div class="seg tfilter" id="taskFilter" role="group" aria-label="Show tasks">
+        <button data-f="now" class="on">Working <i></i></button><button data-f="next">Up next <i></i></button><button data-f="look">Needs a look <i></i></button><button data-f="done">Done <i></i></button>
+      </div>
+      <input id="taskSearch" class="tsearch" placeholder="Search tasks…" autocomplete="off">
+      <div id="taskList"></div>
+      <div class="boardtools"><button class="ghost sm" id="clearDone">Clear done</button></div>
+    </section>
+    <section data-p="knowledge">
+      <div class="seg kbtabs" role="tablist" aria-label="Library type"><button data-go="knowledge" class="on" role="tab" aria-selected="true">📚 Knowledge</button><button data-go="library" role="tab" aria-selected="false">📦 Assets</button></div>
+      <div id="kbStats" class="kbstats small dim"></div>
+      <div class="kbbar">
+        <button type="button" id="kbEnter" class="gold sm">🏛️ Walk into the Library</button>
+        <button type="button" id="kbResearchBtn" class="ghost sm" title="Research now lives in the 📊 Dashboard">🔭 Research games</button>
+      </div>
+      <form id="kbResearchForm" class="kbform hidden" onsubmit="return false">
+        <b>🔭 Research a game</b>
+        <small class="dim">A Roblox game name or link, a gameplay video, an article, or screenshots. The Scout gathers public facts first (no AI), then studies how it plays. It never changes your game.</small>
+        <input id="kbRef" maxlength="500" placeholder="e.g. Pet Simulator 99, or https://www.roblox.com/games/…">
+        <input id="kbQ" maxlength="500" placeholder="Optional: a specific mechanic or question">
+        <label class="small"><input type="checkbox" id="kbDeep"> Comprehensive (all areas, takes longer)</label>
+        <label class="small" title="Steam, mobile, console or PC games: the Scout studies the original and nothing is looked up on Roblox"><input type="checkbox" id="kbOutside"> Not a Roblox game</label>
+        <div class="row"><label class="ghost sm attachbtn" title="Screenshots or a gameplay video">📎 Add pictures/video<input type="file" id="kbFiles" accept="image/*,video/*" multiple hidden></label><span id="kbFileN" class="small dim"></span></div>
+        <div class="row"><button type="button" class="gold sm" id="kbResearchGo">Start research</button><button type="button" class="ghost sm" id="kbResearchX">Cancel</button></div>
+      </form>
+      <div id="kbJobs"></div>
+      <div class="libsearch" role="search"><input id="kbQuery" placeholder="Search everything the team knows…" autocomplete="off" enterkeyhint="search"><button type="button" class="gold sm" id="kbGo">Search</button></div>
+      <details class="kbfilt"><summary class="small">Filters</summary>
+      <div class="kbfilters">
+        <select id="kbCat" aria-label="Category"><option value="">All categories</option></select>
+        <select id="kbScope" aria-label="Scope"><option value="">Everything</option><option value="global">Reusable (all games)</option><option value="game">This game only</option><option value="preference">Your preferences</option><option value="lesson">Verified lessons</option><option value="agent">Role lessons</option></select>
+        <select id="kbStatus" aria-label="Evidence"><option value="">Any evidence</option><option value="verified_live">✅ Verified in Studio</option><option value="tested_sim">🧪 Tested (simulation)</option><option value="observed">👁️ Observed</option><option value="inferred">💭 Inferred</option><option value="proposed">💡 Proposed</option><option value="outdated">🕰️ Outdated</option><option value="rejected">⛔ Rejected</option></select>
+        <button type="button" class="ghost sm" id="kbFav" aria-pressed="false">☆ Saved</button>
+      </div></details>
+      <div id="kbView" aria-live="polite"></div>
+      <div class="kbquick">
+        <button type="button" class="ghost sm" id="kbPlayersBtn">📈 Player stats</button>
+        <button type="button" class="ghost sm" id="kbImproveBtn">🎓 Training & exam</button>
+        <button type="button" class="ghost sm" id="kbDigestBtn">📰 Weekly digest</button>
+      </div>
+      <details id="kbTools"><summary class="small">More tools</summary>
+        <div class="kbtools">
+          <button type="button" id="kbSide" class="ghost sm" title="Wider side view: browse books while you watch the village">↔ Side view</button>
+          <button type="button" class="ghost sm" id="kbAddNote">✏️ Add a note</button>
+          <button type="button" class="ghost sm" id="kbAddPref">❤️ Add a preference</button>
+          <button type="button" class="ghost sm" id="kbImport" title="Copies this game's vault/research notes into the library. Safe to run twice; originals untouched.">📥 Import this game's research</button>
+          <button type="button" class="ghost sm" id="kbStatsBtn">📊 Stats</button>
+          <button type="button" class="ghost sm" id="kbDupBtn">🧹 Duplicates & stale</button>
+          <button type="button" class="ghost sm" id="kbRecBtn">🎬 Recordings</button>
+          <button type="button" class="ghost sm" id="kbTidyBtn" title="Code finds duplicates, stale guesses and contradictions first. The Librarian only runs if something needs judging.">📚 Ask the Librarian to tidy</button>
+          <button type="button" class="ghost sm" id="kbActBtn">🕘 Recent activity</button>
+          <button type="button" class="ghost sm" id="kbBackupBtn">💾 Back up now</button>
+          <button type="button" class="ghost sm" id="kbRestoreBtn">♻️ Restore…</button>
+          <a class="ghost sm btnlink" id="kbExport" href="/knowledge/export.zip" download>⬇️ Export (zip)</a>
+        </div>
+      </details>
+    </section>
+    <section data-p="library">
+      <div class="seg kbtabs" role="tablist" aria-label="Library type"><button data-go="knowledge" role="tab" aria-selected="false">📚 Knowledge</button><button data-go="library" class="on" role="tab" aria-selected="true">📦 Assets</button></div>
+      <p class="dim small libintro">Everything your helpers build with. Press <b>Add</b> and a helper puts it in your game.</p>
+      <div class="seg" id="libSource" role="group" aria-label="Library source"><button data-s="own" class="on">⭐ Your assets <i id="libOwnN"></i></button><button data-s="store">🛒 Creator Store</button></div>
+      <div id="libForm" class="libsearch" role="search"><input id="libQuery" placeholder="Search your assets…" autocomplete="off" enterkeyhint="search"><button type="button" class="gold sm" id="libGo">Search</button></div>
+      <div class="chips" id="libKind"><button data-k="all" class="on">Everything</button><button data-k="models">🧱 Models</button><button data-k="pictures">🖼️ Pictures</button><button data-k="audio">🔊 Audio</button></div>
+      <div class="chips hidden" id="libStyle"><button data-st="" class="on">Every style</button><button data-st="stud">Stud</button><button data-st="stylized">Stylized</button><button data-st="realistic">Realistic</button></div>
+      <div id="libGrid" class="libgrid"></div>
+    </section>
+    <section data-p="assets">
+      <p class="dim small">Agents ask for things they can't make with code: textures, flipbooks, icons, sounds, 3D models, animations.
+        Copy the prompt into your AI generator, upload the result in Roblox (Creator Hub or Studio's Asset Manager), then paste its asset id here.</p>
+      <h3 class="sect">👀 Previews to review</h3>
+      <p class="dim small">Weapons, effects and characters get a 3D preview page first. Open it, try every move, then approve or ask for changes. Nothing goes into Studio before you approve.</p>
+      <div id="previewList"></div><section class="studioControls"><h3 class="sect">Shared parts library</h3><div id="partList"></div></section>
+      <h3 class="sect">🎨 Asset requests</h3>
+      <label class="autoup"><input type="checkbox" id="autoUp"> <span><b>Upload to my Roblox account automatically</b><small class="dim">When a helper makes a model, picture, sound or video file, the app puts it on your account through Studio and wires it in. Needs one setting in Studio: Assistant settings › MCP Permissions › allow <b>asset:read</b> + <b>asset:write</b> and approve your game folder. Animations from Blender still need one import in Studio.</small></span></label>
+      <div id="assetList"></div>
+    </section>
+    <section data-p="feed">
+      <div class="feedtools"><select id="feedFilter"><option value="">Everyone</option></select></div>
+      <div id="feedList" class="feed"></div>
+    </section>
+    <section data-p="setup">
+      <div id="brainAll">
+        <div class="vhead"><b>🧠 Brain for every helper</b><span id="brainNow" class="dim small"></span></div>
+        <div class="seg" role="group" aria-label="Engine for all helpers">
+          <button data-all="claude">✳️ All Claude</button><button data-all="codex">🟢 All ChatGPT · Codex</button>
+        </div>
+        <small class="dim">You can still change one helper on its card. Each helper keeps its memory for both, so switching back continues the conversation.</small>
+      </div>
+      <div id="updBox">
+        <div class="vhead"><b>⬆️ Updates</b><span id="updWhen" class="dim small"></span></div>
+        <p id="updText" class="small">Checking for a newer version…</p>
+        <div class="cbtns"><button class="gold grow hidden" id="updGo">⬆️ Update now</button><button class="ghost" id="updCheck">Check now</button></div>
+        <details id="updKey"><summary class="small">🔑 Update key <span id="updKeyState" class="dim"></span></summary>
+          <small class="dim">Your app's repo is private, so this PC needs a read-only GitHub key. On GitHub: Settings › Developer settings › Fine-grained tokens › Generate, pick only the <b>roblox-agent-village</b> repo, Contents: <b>Read-only</b>. Paste it here. It stays on this PC (never in config.json).</small>
+          <div class="row"><input id="updTok" type="password" placeholder="github_pat_…" autocomplete="off" maxlength="300"><button class="ghost sm" id="updTokSave">Save</button></div>
+        </details>
+      </div>
+      <div id="verifyBox">
+        <div class="vhead"><b>🔌 Live connection test</b><span id="verifyWhen" class="dim small"></span></div>
+        <div id="verifyList"><p class="dim small">Starts every MCP server and asks Studio / Blender a harmless question, so you know they really answer.</p></div>
+        <div class="cbtns"><button class="gold grow" id="verifyBtn">🔌 Test connections</button><button class="ghost" id="fullCheckBtn" title="Also makes and deletes a test part in Studio, runs the phone audit, the code build and the game logic tests">🧪 Full Studio check</button>
+          <label class="small dim vclaude"><input type="checkbox" id="verifyClaude"> also ping Claude (&lt;1¢)</label></div>
+      </div>
+      <div id="checkBox">
+        <button type="button" class="gold guidelink" onclick="document.getElementById('guideBtn').click()">🚀 New here? Set up step by step</button>
+        <div class="vhead"><b>✅ Setup checklist</b><button class="ghost sm" id="checkAgain">Check again</button></div>
+        <div id="checkList"><p class="dim small">Checking…</p></div>
+      </div>
+      <details id="moreSetup"><summary class="small dim">More about your game setup</summary><div id="setupList"></div></details>
+      <button class="ghost" id="runChecks">Run code checks (rojo build + lint)</button>
+      <pre id="checksOut" class="hidden"></pre>
+    </section>
+  </div>
+</aside>
+
+<!-- agent card -->
+<div id="card" class="hidden">
+  <div class="chead"><span id="cTitle">Agent</span><button class="x" id="cClose" aria-label="Close">✕</button></div>
+  <div class="cid">
+    <div class="avatar" id="cAvatar">A</div>
+    <div class="cname"><b id="cName"></b><span><span id="cRole"></span></span><span><i class="status" id="cStatus">idle</i> <i class="access" id="cAccess"></i></span></div>
+    <div class="perf"><b id="cPerf">60</b><small>PERF</small></div>
+  </div>
+  <div class="engine" role="group" aria-label="AI engine">
+    <span>Brain:</span><button data-eng="claude">✳️ Claude</button><button data-eng="codex">🟢 ChatGPT · Codex</button><a href="#" id="engAll" class="engall">use for everyone</a>
+  </div>
+  <div class="tabs">
+    <button data-tab="overview" class="on">Overview</button>
+    <button data-tab="messages">Messages</button>
+    <button data-tab="live">Live</button>
+    <button data-tab="work">Work</button>
+    <button data-tab="role">Role</button>
+    <button data-tab="score" class="mt">Score</button>
+    <button data-tab="rules" class="mt">Rules</button>
+    <button data-tab="gallery" class="mt">Gallery</button>
+    <button data-tab="skills" class="mt">Skills</button>
+    <button data-tab="memory" class="mt">Memory</button>
+    <button data-tab="prompt" class="mt">Prompt</button>
+    <button type="button" class="moretab" id="moreTab" aria-expanded="false">More ▾</button>
+  </div>
+  <div class="tabbody">
+    <div data-pane="work" class="hidden"></div>
+    <div data-pane="score" class="hidden"></div>
+    <div data-pane="rules" class="hidden"></div>
+    <div data-pane="gallery" class="hidden"></div>
+    <div data-pane="role" class="hidden"></div>
+    <div data-pane="overview">
+      <p id="cBlurb"></p>
+      <h4>Now</h4><p id="cNow" class="dim">Idle</p>
+      <h4>Lane: can write to</h4><div id="cLane" class="chips"></div>
+      <h4>Stats</h4>
+      <div class="mini"><span>Tasks <b id="cTasks">0</b></span><span>Actions <b id="cTools">0</b></span><span>Blocked <b id="cBlocked">0</b></span><span>Errors <b id="cErr">0</b></span><span>Cost <b id="cCost">$0</b></span></div>
+      <h4>Skills</h4><div id="cSkillChips" class="chips"></div>
+    </div>
+    <div data-pane="live" class="hidden"><div id="cLive" class="log"></div></div>
+    <div data-pane="messages" class="hidden"><div id="cMsgs" class="log"></div></div>
+    <div data-pane="skills" class="hidden"><div id="cSkills"></div></div>
+    <div data-pane="memory" class="hidden"><pre id="cMem"></pre></div>
+    <div data-pane="prompt" class="hidden"><pre id="cPrompt"></pre></div>
+  </div>
+  <form id="cForm">
+    <div id="cExamples" class="examples"></div>
+    <div id="cAttach" class="attachrow hidden"></div>
+    <textarea id="cInput" placeholder="Tell them what to do…"></textarea>
+    <div id="cRoute" class="croute hidden"><span>Needs more than one helper?</span><button type="button" class="linkbtn" id="toDirector">👑 Send to the Director instead</button></div>
+    <div class="cbtns"><label class="ghost attachbtn" title="Attach screenshots or videos">📎<input type="file" id="cFile" accept="image/*,video/*" multiple hidden></label><button type="submit" class="gold grow">Send</button><button type="button" class="ghost" id="cStop">Stop</button><button type="button" class="ghost" id="cReset">Reset</button></div>
+  </form>
+</div>
+
+<!-- team dock -->
+<div id="gateCard" class="hidden" role="alert"></div>
+<div id="askStack" class="hidden" role="region" aria-label="Questions from helpers" aria-live="polite"></div>
+<div id="liveBar" class="hidden" aria-live="polite"><span class="lvhead"><i class="lvdot"></i><b>Live now</b></span><div id="liveList"></div><button class="lvpause" id="livePause" title="Pause all helpers">⏸️</button></div>
+<div id="dock"><div id="dockBar"><button class="walk" id="exploreBtn"><span>🚪</span><em>Enter office</em></button><button class="walk find" id="findBtn"><span>🔎</span><em>Find helper</em></button><i class="dsep"></i><div id="dockRow"></div></div></div>
+<div id="toasts"></div>
+
+<!-- explore mode -->
+<div id="talkHint" class="hidden"></div>
+<div id="exploreUI" class="hidden">
+  <button id="floorChip" title="Elevator: pick a floor"></button>
+  <button id="dirBtn" class="ghost">🔎 Find</button>
+  <div class="ehelp"><b>Explore mode</b> · <kbd>WASD</kbd> walk · <kbd>Shift</kbd> run · <kbd>Space</kbd> jump · drag to look · <kbd>E</kbd> talk</div>
+  <button class="gold" id="exitExplore">✕ <em>Leave office</em></button>
+  <div id="joy"><div id="joyKnob"></div></div>
+  <button id="jumpBtn" aria-label="Jump">⤒</button>
+  <button id="talkBtn" class="hidden" aria-label="Talk">💬</button>
+</div>
+
+<!-- "are you sure?" (never a browser pop-up: those silently do nothing in sandboxed frames) -->
+<div id="yesModal" class="hidden" role="alertdialog" aria-modal="true" aria-labelledby="yesTitle" aria-describedby="yesText">
+  <div class="yescard"><h2 id="yesTitle"></h2><p id="yesText"></p>
+    <div class="cbtns"><button type="button" class="ghost" id="yesNo">Cancel</button><button type="button" class="gold grow" id="yesYes"></button></div></div>
+</div>
+
+<!-- welcome back -->
+<div id="resumeModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="resumeTitle">
+  <div id="resumeCard">
+    <h2 id="resumeTitle">👋 Welcome back</h2>
+    <p id="resumeText"></p>
+    <p class="dim small">Everything else was saved: chats, the plan, the board, assets, and each helper's memory of your conversation.</p>
+    <div class="cbtns"><button class="ghost" id="resumeNo">Not now</button><button class="gold grow" id="resumeYes">▶️ Resume work</button></div>
+    <button class="ghost hidden" id="resumeNight" style="margin-top:4px">🌙 Restart the night shift</button>
+  </div>
+</div>
+
+<!-- night shift -->
+<div id="nightModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="nightTitle">
+  <form id="nightCard">
+    <h2 id="nightTitle">🌙 Night shift</h2>
+    <p class="dim">The team keeps working the board while you sleep. The Director queues small, safe jobs when they run out. It stops at whichever limit comes first, then writes a morning report.</p>
+    <div class="nrow"><label>Hours<input id="nHours" type="number" min="0.5" max="12" step="0.5" value="8"></label>
+    <label>Max spend ($)<input id="nBudget" type="number" min="0" step="0.5" value="5"></label>
+    <label>Max tasks<input id="nTasks" type="number" min="1" max="200" value="25"></label></div>
+    <p class="dim small">They never approve plans, upload assets or publish. Those wait for you in “need you”.</p>
+    <div class="cbtns"><button type="button" class="ghost" id="nCancel">Cancel</button><button class="gold grow" type="submit" id="nGo">Start night shift</button></div>
+  </form>
+</div>
+
+<!-- join -->
+<div id="join" class="hidden" role="dialog" aria-modal="true" aria-labelledby="joinTitle">
+  <form id="joinCard">
+    <h2 id="joinTitle">Join the studio</h2>
+    <p class="dim">Your name shows above your avatar and next to everything you do, so teammates know who did what.</p>
+    <label for="joinName">Your name</label>
+    <input id="joinName" maxlength="20" autocomplete="nickname" placeholder="e.g. Neo" required>
+    <label>Avatar color</label>
+    <div id="joinColors" class="swatches"></div>
+    <button class="gold" type="submit">Enter the village</button>
+  </form>
+</div>
+
+<!-- tutorial -->
+<div id="tour" class="hidden" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+  <div id="tourSpot"></div>
+  <div id="tourCard">
+    <div class="tstep" id="tourStep">1 / 9</div>
+    <h2 id="tourTitle"></h2>
+    <div id="tourBody"></div>
+    <div class="tbtns"><button class="ghost" id="tourSkip">Skip tour</button><span class="grow"></span><button class="ghost" id="tourBack">Back</button><button class="gold" id="tourNext">Next</button></div>
+  </div>
+</div>
+<div id="markupModal" class="hidden" role="dialog" aria-modal="true" aria-label="Draw on the picture">
+  <div id="markupCard">
+    <div class="mhead"><b>🖍️ Draw what you want changed</b>
+      <div class="pens" id="markupPens"><button type="button" data-c="#ef4444" class="on" aria-label="Red"></button><button type="button" data-c="#facc15" aria-label="Yellow"></button><button type="button" data-c="#3b82f6" aria-label="Blue"></button><button type="button" data-c="#ffffff" aria-label="White"></button>
+        <button type="button" class="ghost sm" id="markupUndo">↶ Undo</button><button type="button" class="ghost sm" id="markupClear">Clear</button></div></div>
+    <div class="mcanvas"><canvas id="markupCanvas"></canvas></div>
+    <div class="cbtns"><button type="button" class="ghost" id="markupCancel">Cancel</button><button type="button" class="gold grow" id="markupSave">Use this drawing</button></div>
+  </div>
+</div>
+<div id="lightbox" class="hidden"><img id="lightImg" alt=""></div>
+<div id="demo" class="hidden">DEMO · simulated agents · run it on your PC to build for real</div>
+<script type="module" src="/static/village.js"></script>
+</body>
+</html>

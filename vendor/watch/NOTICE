@@ -1,0 +1,5 @@
+Vendored from https://github.com/bradautomates/claude-video (skills/watch/scripts), commit 03ceb42 (2026-09-25),
+MIT License, Copyright (c) 2026 Bradley Bonanno. Modified for safety (2026-12-03): removed setup.py (it ran
+an internet installer via `irm ... | iex`) and local_whisperx.py (needs that installer); removed every cookie option
+so yt-dlp is always run with --no-cookies --no-cookies-from-browser and can never read a browser's cookie store. The village runs watch.py as a subprocess to turn a
+video link into timestamped frames + captions (local engine) or Gemini's timestamped notes (gemini engine).

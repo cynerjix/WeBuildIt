@@ -1,0 +1,6 @@
+claude-agent-sdk
+fastapi
+uvicorn[standard]
+pillow>=10.1
+discord.py>=2.4
+segno>=1.6

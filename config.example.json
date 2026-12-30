@@ -1,0 +1,111 @@
+{
+  "project_name": "My Roblox Game",
+  "mission": "Ship the first playable version",
+  "mission_hours": 72,
+  "model": "",
+  "max_turns": 40,
+  "password": "",
+  "viewer_password": "",
+  "lan": false,
+  "team_max_people": 4,
+  "team_max_jobs": 4,
+  "_team_note": "Playing together (Team panel): how many people may join, the owner included, and how many jobs may run on friends' computers at the same time.",
+  "mcp_servers": {
+    "Roblox_Studio": {
+      "type": "stdio",
+      "command": "PASTE THE COMMAND FROM STUDIO (Assistant > ... > Manage MCP Servers)",
+      "args": [
+        "--stdio"
+      ]
+    },
+    "robloxstudio": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@chrrxs/robloxstudio-mcp@3.7.0",
+        "--auto-install-plugin"
+      ]
+    },
+    "blender": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "mcp-for-blender==2.7.0"
+      ]
+    }
+  },
+  "_notes": "Roblox_Studio = Roblox's built-in MCP (building, scripts). robloxstudio = github.com/Chrrxs/robloxstudio-mcp (playtests, multiplayer tests, screenshots, input, logs). Keep both. Versions are pinned on purpose (an @latest update could change tools or ship something bad); bump them by hand after a scan. On Windows use the npx.cmd path if npx isn't found.",
+  "daily_helper_jobs": {
+    "default": 0
+  },
+  "gemini_api_key": "",
+  "_gemini_note": "Optional, for research only: a free key from aistudio.google.com/apikey. When set, Gemini also watches gameplay videos the Scout studies and adds timestamped notes (YouTube links are sent to Google). Leave empty to use only local frames + captions.",
+  "image_engine": "chatgpt",
+  "openai_api_key": "",
+  "openai_image_model": "gpt-image-2",
+  "_images_note": "Images and mockups (3D reference sheets, UI mockups, thumbnails, icons, textures, flipbooks) are made by ChatGPT. image_engine: chatgpt = Codex's built-in image generator on your ChatGPT plan (needs Codex installed and signed in; no key), api = OpenAI Images API with your own openai_api_key (pay per image, for big batches), off = helpers draw SVGs and write prompts for you. The key is only sent to api.openai.com.",
+  "_usage_note": "The usage bar shows your real Claude plan limit (5-hour and weekly windows) as Claude reports it. Nothing to set.",
+  "daily_helper_usd": {
+    "default": 0
+  },
+  "job_models": {
+    "claude": {
+      "simple": "haiku",
+      "strong": "sonnet"
+    },
+    "codex": {
+      "simple": "gpt-5.4-mini",
+      "strong": "gpt-5.4"
+    }
+  },
+  "lean_tools": true,
+  "role_skills": true,
+  "short_results": true,
+  "fresh_tasks": true,
+  "strong_roles": ["planner", "critic", "scripter", "security"],
+  "_lean_note": "Fewer tokens per job. lean_tools = helpers only get the Claude tools they use. role_skills = each helper sees only its own skills. short_results = long Studio logs and big screenshots are cut (full copy in vault/state/tool-output). fresh_tasks = a new board task starts a new conversation with a short summary. strong_roles = who always gets the strong model; a task that failed once gets it too. Set one to false if quality drops.",
+  "ui_review": true,
+  "_ui_review_note": "After a UI task passes its checks, the Critic compares real screenshots (phone + PC) with the approved mockup in vault/design/mockups. Two fix rounds, then you decide with buttons. Costs one Critic job per round; only runs when a mockup exists.",
+  "default_engine": "claude",
+  "agent_engines": {},
+  "codex_model": "",
+  "codex_command": "codex",
+  "agent_models": {
+    "critic": ""
+  },
+  "_agent_models_note": "Optional per-agent Claude model, e.g. put a stronger model name for the critic (like the 'Fable 5.2 critic' idea). Empty = default.",
+  "_blender_note": "Optional. Install Blender + uv, run `uvx mcp-for-blender==2.7.0 setup` once (installs the Blender addon), open Blender and click Connect in its MCP panel. Windows may need command 'cmd' with args ['/c','uvx','mcp-for-blender==2.7.0'].",
+  "mcp_access": {
+    "blender": [
+      "modeler",
+      "artist",
+      "vfx"
+    ]
+  },
+  "exclusive_mcp": [
+    "blender"
+  ],
+  "roblox_api_key": "",
+  "_library_note": "Library search uses Roblox's public Creator Store API. Leave roblox_api_key empty unless Roblox starts asking for a key (Open Cloud key, sent as x-api-key).",
+  "update_repo": "cynerjix/WeBuildIt",
+  "update_branch": "main",
+  "update_check": true,
+  "_discord_note": "Optional Discord bot: see README 'Discord bot'. Paste YOUR bot token below (never share it). discord_owner_id = your Discord user ID (the bot tells you it when you DM it).",
+  "discord_bot_token": "",
+  "discord_owner_id": "",
+  "discord_channel_id": "",
+  "_stats_note": "Optional: roblox_analytics_key = an Open Cloud API key with ONLY universe-analytics -> universe.analytics:read, for daily players/retention/revenue in Player stats.",
+  "roblox_analytics_key": "",
+  "record_playtests": true,
+  "weekly_digest": true,
+  "self_improve": true,
+  "sfx_enabled": true,
+  "sfx_access": [
+    "sound",
+    "ui",
+    "vfx",
+    "cinematic"
+  ],
+  "sfxmint_key": ""
+}

@@ -1,0 +1,58 @@
+{
+ "label": "modeler_new",
+ "date": "2026-12-28",
+ "helper": "modeler",
+ "tasks": 6,
+ "requests": 38,
+ "models": [
+  "claude-haiku-5-5"
+ ],
+ "tokens_estimate": {
+  "reused": 359846,
+  "new": 78158,
+  "total": 438004
+ },
+ "per_task": {
+  "reused": 59974,
+  "new": 13026,
+  "total": 73001
+ },
+ "price_weighted_per_task": 22280,
+ "per_job": {
+  "0": {
+   "reused": 51246,
+   "new": 16809,
+   "requests": 6
+  },
+  "1": {
+   "reused": 56071,
+   "new": 12167,
+   "requests": 6
+  },
+  "2": {
+   "reused": 55262,
+   "new": 11956,
+   "requests": 6
+  },
+  "3": {
+   "reused": 28821,
+   "new": 719,
+   "requests": 2
+  },
+  "4": {
+   "reused": 56380,
+   "new": 12229,
+   "requests": 6
+  },
+  "5": {
+   "reused": 55449,
+   "new": 11993,
+   "requests": 6
+  },
+  "6": {
+   "reused": 56617,
+   "new": 12285,
+   "requests": 6
+  }
+ }
+}

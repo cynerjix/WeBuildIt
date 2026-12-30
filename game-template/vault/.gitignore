@@ -1,0 +1,5 @@
+uploads/*
+!uploads/.keep
+screens/*
+!screens/.keep
+.obsidian/workspace*.json

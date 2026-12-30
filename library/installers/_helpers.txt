@@ -1,0 +1,2 @@
+Every installer builds its model in Edit mode, parents it to Workspace.Library and selects it.
+Run one with the Studio MCP run-code tool. Each returns a short message.

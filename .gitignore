@@ -1,0 +1,30 @@
+# your own stuff - never in the repo, never touched by updates
+config.json
+knowledge/
+workspace/vault/knowledge/
+prefs.json
+.update-token
+.update-state.json
+.venv/
+__pycache__/
+workspace/vault/state/
+workspace/vault/board.json
+workspace/vault/creations.json
+workspace/vault/liveops.json
+workspace/vault/library.json
+workspace/vault/uploads/
+workspace/vault/create/
+workspace/.village-build.rbxl
+games/
+games.json
+checkpoints/
+team/
+backups/
+library/mine/*
+!library/mine/README.txt
+*.updating
+*.next
+*.anim.project.json
+
+# roblox-ai reference library (about 1 GB, downloaded by Setup, checked on download)
+library/roblox-ai/

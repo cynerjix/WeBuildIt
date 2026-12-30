@@ -1,0 +1,44 @@
+/* Team panel, guest mode and the "can't reach the host" page. Colors come from the view that is open. */
+#teamBox { display:grid; gap:10px; font-size:14px; }
+#teamBox > div:empty { display:none; }
+.tmhead { display:flex; justify-content:space-between; gap:10px; margin:0; flex-wrap:wrap; }
+.tmhead span { color:var(--dim); }
+.tmlist { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+.tmcard { border:1px solid var(--edge); border-radius:12px; padding:12px; background:var(--paper); display:grid; gap:9px; }
+.tmcard p { margin:0; } .tmcard.hot { border-color:var(--gold); border-width:2px; }
+.tmrow { display:flex; align-items:center; gap:10px; min-height:36px; } .tmrow > .grow { flex:1; min-width:0; display:grid; }
+#teamBox .pp { width:32px; height:32px; border-radius:50%; display:grid; place-items:center; color:#fff; font-weight:800; flex:none; margin:0; text-shadow:0 1px 2px rgba(0,0,0,.5); }
+.tmset { flex-wrap:wrap; } #teamBox label { display:grid; gap:4px; font-size:13px; font-weight:600; }
+#teamBox input, #teamBox select, #teamBox textarea { font:inherit; font-weight:400; font-size:15px; color:var(--ink); background:var(--soft); border:1px solid var(--edge); border-radius:9px; padding:9px 10px; width:100%; min-height:42px; }
+#teamBox textarea { resize:vertical; }
+.tmform { display:grid; gap:10px; } #teamBox .row { display:flex; gap:8px; align-items:end; flex-wrap:wrap; } #teamBox .row > .grow { flex:1 1 130px; }
+#teamBox button { min-height:40px; } #teamBox summary { cursor:pointer; padding:8px 0; color:var(--dim); }
+#teamBox .danger { color:var(--bad); } body.flat #teamBox .danger { color:var(--f-bad); } #teamBox [data-s=more] { display:grid; gap:10px; }
+.tmcode { font:800 34px/1.1 var(--hfont); letter-spacing:.2em; text-align:center; }
+.tmqr { width:170px; height:170px; border-radius:10px; justify-self:center; background:#fff; }
+.tmst { font-weight:700; font-size:12.5px; white-space:nowrap; } .tmst.ok { color:var(--ok); } .tmst.bad { color:var(--bad); } .tmst.off { color:var(--dim); }
+body.flat .tmst.ok, body.dark .tmst.ok { color:var(--f-ok); } body.flat .tmst.bad, body.dark .tmst.bad { color:var(--f-bad); } body.flat .tmst.wait, body.dark .tmst.wait { color:var(--f-wait); }
+.tmstate { font-size:13px; } .tmcheck { display:flex !important; align-items:center; gap:10px !important; font-weight:400 !important; min-height:40px; } #teamBox .tmcheck input { width:20px; min-height:20px; height:20px; accent-color:var(--gold); }
+.tmframe { width:100%; height:300px; border:1px solid var(--edge); border-radius:10px; background:#fff; } #teamBox button[aria-pressed=true] { outline:2px solid var(--gold); outline-offset:-2px; }
+#syncBar { position:fixed; left:50%; transform:translateX(-50%); top:max(8px, env(safe-area-inset-top)); z-index:200; display:flex; gap:12px; align-items:center; background:#3b1d1d; color:#ffe4e4; border:1px solid #7f3a3a; border-radius:12px; padding:8px 8px 8px 14px; font:600 14px/1.3 system-ui, sans-serif; width:max-content; max-width:calc(100vw - 24px); }
+#syncBar button { background:#ffe4e4; color:#3b1d1d; min-height:36px; flex:none; border:0; }
+.nhere { position:absolute; right:7px; bottom:7px; display:flex; } .nhere i { width:24px; height:24px; border-radius:50%; border:2px solid var(--f-bg); display:grid; place-items:center; font:800 12px/1 system-ui, sans-serif; color:#fff; background:var(--c); margin-left:-6px; text-shadow:0 1px 1px #0008; font-style:normal; }
+.tmtext { white-space:pre-wrap; overflow-wrap:anywhere; }
+#teamBox .dot { display:inline-block; position:static; width:9px; height:9px; border-radius:50%; background:var(--dim); margin-right:5px; flex:none; } #teamBox .dot.ok { background:var(--f-ok); }
+button.online { background:none; border:0; cursor:pointer; padding:0; }
+/* a guest only sees what belongs to the shared game */
+body.guest :is(#usageBar, #dashBtn, #needsYou, #studioLine, .nb[data-panel=knowledge], .nb[data-panel=library], .nb[data-panel=setup], .nb[data-panel=assets], #nightBtn, #autoPilot, #handoffBtn, .quickbar, .boardtools, #gameMenuBtn i,
+  .sb[data-go=knowledge], .sb[data-go=library], .sb[data-go=research], .sb[data-go=setup], .sb[data-go=assets], .sb[data-go=night], .sb[data-go=autopilot], .sb[data-go=handoff], .sb[data-go=overview]) { display:none !important; }
+body.guest #askStack { display:none; }
+body.guest :is(#cStop, #cReset, #cAttach, .engsel) { display:none; }
+#offline:not(.hidden) { position:fixed; inset:0; z-index:500; background:#0f0f14; color:#f3f2f7; display:grid; place-items:center; padding:20px; font:16px/1.5 system-ui, sans-serif; }
+#offline > div { max-width:420px; display:grid; gap:12px; justify-items:start; } #offline h2, #offline p { margin:0; } #offline p { color:#aaa8b5; } #offline a { color:#c3a8ff; }
+#offline .gold { min-height:46px; background:#a37bff; color:#17101f; }
+@media (max-width:699px) { #side .sb { width:46px !important; flex:0 1 54px !important; } }
+#teamBox .sect { border-top:0; margin-top:6px !important; padding-top:4px; }
+
+.tmfiles { margin:0; padding:0; list-style:none; display:grid; gap:4px; font-size:13px; } #teamBox code { font:12.5px/1.45 ui-monospace, Consolas, monospace; background:none; padding:0; overflow-wrap:anywhere; }
+.tmdiff { display:grid; gap:6px; } .tmdiff pre { margin:0; max-height:340px; overflow:auto; font:12px/1.5 ui-monospace, Consolas, monospace; background:#0d0d11; color:#e8e6ef; border-radius:9px; padding:8px 0; } .tmdiff pre span { display:block; padding:0 10px; width:max-content; min-width:100%; box-sizing:border-box; }
+.tmdiff .add { background:#12341f; color:#b6f0c8; } .tmdiff .del { background:#3d1a1e; color:#ffc9ce; } .tmdiff .at { color:#a79fc4; }
+.tmroles { border:1px solid var(--edge); border-radius:10px; padding:4px 12px; margin:0; display:grid; grid-template-columns:1fr 1fr; } .tmroles legend { font-size:13px; font-weight:600; padding:0 4px; }
+.tmst.busy { color:var(--ok); } body.flat .tmst.busy, body.dark .tmst.busy { color:var(--f-ok); }

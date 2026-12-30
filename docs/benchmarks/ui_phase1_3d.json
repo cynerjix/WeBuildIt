@@ -1,0 +1,104 @@
+{
+ "label": "phase1_3d",
+ "view": "3d",
+ "date": "2026-12-28",
+ "machine": "Linux 2 cores, no GPU (SwiftShader)",
+ "idle_seconds": 30,
+ "sizes": {
+  "1280x800": {
+   "page_kb": 2292,
+   "requests": 27,
+   "three_js_kb": 1347,
+   "biggest_files_kb": {
+    "static/three.module.js": 1284,
+    "static/demo.js": 466,
+    "static/village.js": 166,
+    "static/style.css": 90,
+    "static/world.js": 48,
+    "static/dashboard.js": 33
+   },
+   "idle": {
+    "seconds": 30.3,
+    "frames": 119,
+    "fps": 3.9,
+    "frame_ms_median": 233.4,
+    "frame_ms_p95": 350.1,
+    "frame_js_ms_avg": 19.05,
+    "draw_calls_per_frame": 2469.5,
+    "main_thread_ms": 30319,
+    "script_ms": 2271,
+    "layout_style_ms": 56,
+    "layouts": 0,
+    "repaints": 0,
+    "style_updates": 121,
+    "helpers_shown_working": 0
+   },
+   "helpers_working": 17,
+   "all_working": {
+    "seconds": 30.0,
+    "frames": 101,
+    "fps": 3.4,
+    "frame_ms_median": 283.3,
+    "frame_ms_p95": 416.6,
+    "frame_js_ms_avg": 22.47,
+    "draw_calls_per_frame": 3490.6,
+    "main_thread_ms": 30033,
+    "script_ms": 2288,
+    "layout_style_ms": 16,
+    "layouts": 0,
+    "repaints": 0,
+    "style_updates": 101,
+    "helpers_shown_working": 17
+   },
+   "page_errors": []
+  },
+  "390x844": {
+   "page_kb": 2292,
+   "requests": 27,
+   "three_js_kb": 1347,
+   "biggest_files_kb": {
+    "static/three.module.js": 1284,
+    "static/demo.js": 466,
+    "static/village.js": 166,
+    "static/style.css": 90,
+    "static/world.js": 48,
+    "static/dashboard.js": 33
+   },
+   "idle": {
+    "seconds": 30.1,
+    "frames": 309,
+    "fps": 10.3,
+    "frame_ms_median": 83.5,
+    "frame_ms_p95": 133.3,
+    "frame_js_ms_avg": 11.95,
+    "draw_calls_per_frame": 1349.7,
+    "main_thread_ms": 30070,
+    "script_ms": 3710,
+    "layout_style_ms": 127,
+    "layouts": 0,
+    "repaints": 368,
+    "style_updates": 310,
+    "helpers_shown_working": 0
+   },
+   "helpers_working": 17,
+   "all_working": {
+    "seconds": 30.1,
+    "frames": 246,
+    "fps": 8.2,
+    "frame_ms_median": 116.7,
+    "frame_ms_p95": 166.5,
+    "frame_js_ms_avg": 15.94,
+    "draw_calls_per_frame": 2495.2,
+    "main_thread_ms": 30097,
+    "script_ms": 3938,
+    "layout_style_ms": 38,
+    "layouts": 0,
+    "repaints": 275,
+    "style_updates": 247,
+    "helpers_shown_working": 17
+   },
+   "page_errors": []
+  }
+ },
+ "browser": "159.0.8154.112"
+}

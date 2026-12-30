@@ -1,0 +1,10 @@
+{
+  "note": "Starter pack that comes with app updates. installer = Luau in library/installers, store = Creator Store asset id.",
+  "items": [
+    {"source": "starter", "id": "lowpoly-tree", "name": "Low-poly tree", "kind": "models", "description": "Trunk with 3 stacked leaf blocks. Good for filling a map fast."},
+    {"source": "starter", "id": "rock-cluster", "name": "Rock cluster", "kind": "models", "description": "3 slate rocks of different sizes."},
+    {"source": "starter", "id": "spinning-coin", "name": "Spinning coin", "kind": "models", "description": "Neon coin that spins and adds 1 to leaderstats.Coins on touch, respawns after 5s."},
+    {"source": "starter", "id": "lamp-post", "name": "Lamp post", "kind": "models", "description": "Metal street lamp with a warm light, nice for night maps."},
+    {"source": "starter", "id": "wooden-fence", "name": "Wooden fence", "kind": "models", "description": "16-stud fence section with 4 posts and 2 rails."}
+  ]
+}

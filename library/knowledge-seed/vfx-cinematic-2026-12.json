@@ -1,0 +1,625 @@
+{
+ "id": "vfx-cinematic-2026-12",
+ "version": 1,
+ "title": "Roblox VFX & cinematics (Dec 2026)",
+ "researched": "2026-12-02",
+ "requires": [
+  "roblox-dev-2026-12",
+  "game-design-2026-12",
+  "creator-tips-2026-12",
+  "blender-roblox-2026-12"
+ ],
+ "books": [
+  {
+   "key": "vfx-cinematic-2026-12",
+   "title": "Roblox VFX & cinematics (Dec 2026)",
+   "meta": {
+    "pack": "vfx-cinematic-2026-12",
+    "shelf": "handbook"
+   }
+  }
+ ],
+ "entries": [
+  {
+   "key": "vfx-toolbox",
+   "book": "vfx-cinematic-2026-12",
+   "title": "Roblox VFX toolbox: which object for which effect",
+   "summary": "Particles for fire/smoke/sparks, beams between two attachments, trails behind moving things, highlights for outlines, lights and post effects for mood.",
+   "body": "| Want | Use | Notes |\n|---|---|---|\n| Fire, smoke, sparks, magic dust, explosions | **ParticleEmitter** (2D images emitted into the world) | parent to a part or an Attachment (spawns at the attachment) |\n| Lasers, waterfalls, force fields, guide beams | **Beam** between `Attachment0` and `Attachment1` | texture + color gradient, transparency fade, width and curve per end |\n| Sword slashes, projectile streaks, footprints | **Trail** between two attachments on a moving part | texture length/mode, color, lifetime |\n| \"This is important / interactive\" outline | **Highlight** | outline + fill, AlwaysOnTop or Occluded |\n| Lamps, torches, screens | **PointLight / SpotLight / SurfaceLight** | color, brightness, shadows |\n| Mood for everyone / one player | **Post effects** (Bloom, Blur, ColorCorrection, DepthOfField, SunRays) in Lighting / Camera | don't affect UI |\nEffects are made by parenting effect objects to other objects or attachments.",
+   "category": "vfx",
+   "status": "observed",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Roblox Creator Docs: Effects overview",
+     "url": "https://create.roblox.com/docs/en-us/effects.md",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: Particle emitters",
+     "url": "https://create.roblox.com/docs/effects/particle-emitters",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: Beams",
+     "url": "https://create.roblox.com/docs/effects/beams.md",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: Trails",
+     "url": "https://create.roblox.com/docs/en-us/effects/trails.md",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: Highlighting objects",
+     "url": "https://create.roblox.com/docs/effects/highlighting",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: Light sources",
+     "url": "https://create.roblox.com/docs/en-us/effects/light-sources",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: Post-processing effects",
+     "url": "https://create.roblox.com/docs/en-us/environment/post-processing-effects",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "vfx-cinematic-2026-12",
+    "vfx"
+   ]
+  },
+  {
+   "key": "vfx-particles",
+   "book": "vfx-cinematic-2026-12",
+   "title": "ParticleEmitter: the properties that matter",
+   "summary": "LightEmission 1 = additive glow, LightInfluence 0 = ignores world light, Squash for stretch, ZOffset for layering; max 400 particles/s per emitter (100 on mobile).",
+   "body": "- **Rate** = particles per second; one emitter can make **up to 400 per second (100 on mobile)**. Or emit bursts with `:Emit(n)`.\n- **Speed** (random min-max, studs/s) along **EmissionDirection**; **SpreadAngle**; **Acceleration**, **Drag**; **LockedToPart** / **VelocityInheritance** make particles move with their parent.\n- **Lifetime**, **Size**, **Transparency**, **Color** can change over life (NumberSequence / ColorSequence). Transparency is one of the most important properties: fade in and out.\n- **LightEmission**: 0 = normal blending, **1 = additive** (glows, brightens where particles overlap). A grayscale texture with no alpha looks right with LightEmission 1 (dark areas vanish).\n- **LightInfluence 0** = not affected by world lighting (for glowing magic). **Brightness** sets emitted-light strength when LightInfluence is 0.\n- **Squash**: non-uniform scaling over life (stretch sparks, squash impacts).\n- **Orientation**: FacingCamera (default), FacingCameraWorldUp, VelocityParallel (streaks along motion), VelocityPerpendicular.\n- **ZOffset**: moves particles toward/away from the camera without changing screen size, to layer several emitters or draw in front of / behind the parent.\n- Textures: PNG with transparent background.",
+   "category": "vfx",
+   "status": "observed",
+   "kind": "guide",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Roblox Creator Docs: Particle emitters",
+     "url": "https://create.roblox.com/docs/effects/particle-emitters",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: Particle emitters (LightEmission)",
+     "url": "https://create.roblox.com/docs/en-us/effects/particle-emitters",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: Particle emitters (textures)",
+     "url": "https://create.roblox.com/docs/en-us/effects/particle-emitters.md",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: Particle emitters (Brightness, ZOffset)",
+     "url": "https://create.roblox.com/docs/zh-tw/effects/particle-emitters",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: ParticleEmitter reference",
+     "url": "https://create.roblox.com/docs/en-us/reference/engine/classes/ParticleEmitter.md",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "vfx-cinematic-2026-12",
+    "vfx",
+    "particles"
+   ]
+  },
+  {
+   "key": "vfx-flipbooks",
+   "book": "vfx-cinematic-2026-12",
+   "title": "Flipbooks: animated particle textures",
+   "summary": "Sprite sheets in 2x2, 4x4, 8x8 (or custom) grids; in a 1024 texture frames are 512, 256 or 128 px; keep art ~8 px from frame edges.",
+   "body": "- A flipbook animates a particle's texture over its life. **FlipbookLayout**: None, Grid2x2 (4 frames), Grid4x4 (16), Grid8x8 (64), or **Custom** (FlipbookSizeX × FlipbookSizeY).\n- **FlipbookMode**: Loop, OneShot, PingPong, Random. **FlipbookFramerate** = frames per second. **FlipbookStartRandom** starts each particle on a random frame; with framerate 0 that turns one sheet into many static variations.\n- Texture size: square power of two from 8×8 to 1024×1024 for the fixed grids. In a 1K sheet, frames are **512 px (2×2), 256 px (4×4), 128 px (8×8)**. More frames = smaller, blurrier frames.\n- Custom layouts (client beta, 2026): non-square grids and non-square textures, e.g. 4×8 frames, to save memory.\n- Keep each frame's art away from the frame edge (about 8 px on an 8×8 sheet), or neighbouring frames bleed in.\n**Pick (inferred):** 4×4 at 1024 for hero explosions/impacts (256 px frames, 16 frames), 8×8 only for small or fast effects.",
+   "category": "vfx",
+   "status": "observed",
+   "kind": "guide",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Roblox Creator Docs: Particle emitters",
+     "url": "https://create.roblox.com/docs/effects/particle-emitters",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: ParticleEmitter (flipbook properties)",
+     "url": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter#FlipbookLayout",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum (Roblox staff): Particles' Flipbook release",
+     "url": "https://devforum.roblox.com/t/particles%E2%80%99-flipbook-release/2029388",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum (Roblox staff): flipbook frame sizes",
+     "url": "https://devforum.roblox.com/t/particles%E2%80%99-flipbook-release/2029388/60",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum: [Client Beta] custom flipbook layouts",
+     "url": "https://devforum.roblox.com/t/client-beta-optimize-your-particle-animations-with-custom-flipbook-layouts/4005128",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum (Roblox staff): Particle Flipbooks beta",
+     "url": "https://devforum.roblox.com/t/animated-particles-with-the-particle-flipbooks-beta/1718023",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum: flipbook frame edges",
+     "url": "https://devforum.roblox.com/t/animated-particles-with-the-particle-flipbooks-beta/1718023?page=4",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "vfx-cinematic-2026-12",
+    "vfx",
+    "flipbook"
+   ]
+  },
+  {
+   "key": "vfx-beams-trails",
+   "book": "vfx-cinematic-2026-12",
+   "title": "Beams and trails",
+   "summary": "Beams draw a texture along a Bezier curve between two attachments (lasers, waterfalls, guide lines); trails follow moving attachments (slashes, projectiles).",
+   "body": "**Beams**\n- A Beam connects two Attachments and draws a texture between them; texture, color gradient, transparency, width per end and curve.\n- The curve is a cubic Bezier: CurveSize0/CurveSize1 and the attachments' orientation bend it.\n- Uses: lasers (with a hitbox script for damage), waterfalls, force fields, obstacle paths, **tutorial guide beams** to a target.\n- Visual quality can change with the player's graphics settings.\n**Trails**\n- Two attachments on a moving part; the trail draws behind them. Width = distance between the attachments.\n- Uses: sword slashes, projectiles flying to targets, footprints. Set texture length/mode, color, lifetime.\n**Recipe (inferred):** a tutorial \"go here\" beam: Attachment in the player's HumanoidRootPart → Attachment on the target, scrolling arrow texture (TextureSpeed), LightEmission 1, removed when the step is done.",
+   "category": "vfx",
+   "status": "observed",
+   "kind": "guide",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Roblox Creator Docs: Beams",
+     "url": "https://create.roblox.com/docs/effects/beams.md",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: Beams (quality by device)",
+     "url": "https://create.roblox.com/docs/en-us/effects/beams.md",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: Beam reference (curves)",
+     "url": "https://create.roblox.com/docs/en-us/reference/engine/classes/Beam.md",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: Create laser beams with VFX",
+     "url": "https://create.roblox.com/docs/tutorials/use-case-tutorials/vfx/laser-traps-with-beams",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: Trails",
+     "url": "https://create.roblox.com/docs/en-us/effects/trails.md",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "vfx-cinematic-2026-12",
+    "vfx",
+    "beams"
+   ]
+  },
+  {
+   "key": "vfx-highlights",
+   "book": "vfx-cinematic-2026-12",
+   "title": "Highlights: outlines and limits",
+   "summary": "Up to 255 Highlights per experience since Nov 2025 (old docs say 31); each costs a draw call and visible ones add a post-processing pass; on mobile cost grows with screen coverage.",
+   "body": "- A Highlight draws an outline and fill on a Model or part; **DepthMode** AlwaysOnTop (seen through walls) or Occluded.\n- Limit: Roblox raised it to **255 Highlight instances per experience (from 31) on 10 Nov 2025**. Older docs still say 31, and the limit counts disabled ones too.\n- Cost: each highlighted object is drawn separately (draw calls), and any visible highlight adds a post-processing pass. On mobile, cost rises with how much of the screen it covers; hidden/disabled highlights cost nothing to draw.\n- Adding or removing a Highlight can trigger a geometry rebuild (spikes); toggle **Enabled** instead.\n**Use (inferred):** one Highlight on a parent Model to outline many parts; reuse one highlight object and move its Adornee for \"hover/selected\" effects.",
+   "category": "vfx",
+   "status": "observed",
+   "kind": "guide",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Roblox Creator Docs: Highlighting objects",
+     "url": "https://create.roblox.com/docs/effects/highlighting",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum (Roblox Rendering): Lights, camera, more highlights (Nov 2025)",
+     "url": "https://devforum.roblox.com/t/lights-camera-more-highlights/4061534",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum (Roblox): Highlights support outlines on mobile",
+     "url": "https://devforum.roblox.com/t/highlights-now-support-outlines-on-mobile-client-beta/3059061",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "vfx-cinematic-2026-12",
+    "vfx",
+    "highlight"
+   ]
+  },
+  {
+   "key": "vfx-lighting-post",
+   "book": "vfx-cinematic-2026-12",
+   "title": "Lighting and post-processing for mood",
+   "summary": "Post effects in Lighting affect everyone, in the Camera only that player; they don't touch UI and may switch off on low quality. Local lights can cast shadows.",
+   "body": "- Post effects: **Bloom** (glow of bright light), **Blur**, **ColorCorrection** (brightness, contrast, saturation, TintColor), **DepthOfField** (blur what's out of focus), **SunRays**.\n- In **Lighting** they show for every player (global mood); in **Workspace.CurrentCamera** only for that player (e.g. blur the world while a menu is open, a red tint when hurt).\n- They change the 3D render only, not GUI. Some work differently or not at all at low graphics quality; set Studio's editor quality to max to preview.\n- A Tonemapper preset can make the modern look (Default) or a pre-2019 look (Retro, with light brightness ≤ 1).\n- Local lights: **PointLight** (sphere: bulbs, torches, fireballs), **SpotLight** (cone), **SurfaceLight** (from a face: screens, signs); all share Color, Brightness and **Shadows**.\n**Use (inferred):** keep a \"mood kit\" per area (ColorCorrection + Atmosphere + one Bloom) and tween between kits when players enter zones; camera-local effects for hits, low health and menus.",
+   "category": "vfx",
+   "status": "observed",
+   "kind": "guide",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Roblox Creator Docs: Post-processing effects",
+     "url": "https://create.roblox.com/docs/en-us/environment/post-processing-effects",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox docs: Post-processing effects (Lighting vs Camera)",
+     "url": "https://developer.roblox.com/articles/post-processing-effects",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: PostEffect",
+     "url": "https://create.roblox.com/docs/reference/engine/classes/PostEffect.md",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: Light sources",
+     "url": "https://create.roblox.com/docs/en-us/effects/light-sources",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "vfx-cinematic-2026-12",
+    "vfx",
+    "lighting"
+   ]
+  },
+  {
+   "key": "vfx-performance",
+   "book": "vfx-cinematic-2026-12",
+   "title": "VFX performance on phones",
+   "summary": ":Emit() skips Roblox's automatic quality scaling, so scale bursts by the player's graphics level; keep bursts small (tens, not hundreds); client-only effects.",
+   "body": "**Facts and reports:**\n- Enabled emitters are scaled down automatically at lower graphics levels; **`:Emit()` ignores that**, so emit counts should be scaled by the player's quality level in your own VFX module.\n- One emitter makes at most 400 particles/s (100/s on mobile).\n- A developer measured that ~200-300 static particles from `:Emit()` could drop a test below 10 FPS; a common community rule of thumb is ~10-25 particles per burst per emitter.\n- Off-screen particles aren't rendered.\n**Rules for our VFX helper (inferred):**\n1. All effects play on clients: the server fires one remote (\"play effect X at Y\"), each client builds/pools it.\n2. A `VFX` module with `Emit(emitter, n)` that scales n by `UserSettings().GameSettings.SavedQualityLevel` (at least 1).\n3. Pool effect models; don't Instance.new on every hit. Disable/destroy after Lifetime.Max.\n4. Prefer fewer, bigger, well-textured particles (flipbooks) over many tiny ones.\n5. Test on a phone preset in the emulator and a real low-end phone; stay inside the draw-call budget.",
+   "category": "performance",
+   "status": "observed",
+   "kind": "guide",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "DevForum: Performance considerations (Emit and quality)",
+     "url": "https://devforum.roblox.com/t/performance-considerations-improvements-and-optimizations-when-making-a-game/817499",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum: How to optimize VFX at low graphics",
+     "url": "https://devforum.roblox.com/t/how-to-optimize-vfx-and-retain-quality-at-low-graphics/2804870",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum: Particle FPS drop (particle counts)",
+     "url": "https://devforum.roblox.com/t/2640095",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum: Improve the performance of ParticleEmitters",
+     "url": "https://devforum.roblox.com/t/improve-the-performance-of-particleemitters/3547121",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: Particle emitters",
+     "url": "https://create.roblox.com/docs/effects/particle-emitters",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "vfx-cinematic-2026-12",
+    "vfx",
+    "performance"
+   ]
+  },
+  {
+   "key": "vfx-ability-blueprint",
+   "book": "vfx-cinematic-2026-12",
+   "title": "Blueprint: an impact/ability effect players feel",
+   "summary": "Anticipation → impact (flash, sparks, ring, camera kick, hit stop, sound) → linger; server says what happened, clients draw it.",
+   "body": "Built from the game-feel guide and Roblox's effect objects (inferred):\n1. **Anticipation (0.1-0.3 s):** charge glow (particles with LightEmission 1 + a PointLight ramping up), wind-up animation at Action priority.\n2. **Impact (one frame + 0.2 s):** white flash (Highlight fill or a quick ColorCorrection on the target's client), spark burst `:Emit(12-20)`, a flipbook impact (4×4), a shockwave ring (a MeshPart scaled up with TweenService while fading), camera kick of 0.1-0.3 s, hit stop (pause attacker/target animations ~50-80 ms), layered sound.\n3. **Linger (0.5-1 s):** smoke/dust with low LightEmission, embers, decal scorch that fades.\n**Netcode:** client predicts its own cosmetic effect instantly; server validates the hit and broadcasts to others (UnreliableRemoteEvent is fine for pure cosmetics).\n**Tests:** effect cleans itself up; no errors when the target dies mid-effect; under the particle budget at quality 1.",
+   "category": "vfx",
+   "status": "inferred",
+   "kind": "mechanic",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Roblox Creator Docs: Particle emitters",
+     "url": "https://create.roblox.com/docs/effects/particle-emitters",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum (Roblox staff): Particles' Flipbook release",
+     "url": "https://devforum.roblox.com/t/particles%E2%80%99-flipbook-release/2029388",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: Highlighting objects",
+     "url": "https://create.roblox.com/docs/effects/highlighting",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: Post-processing effects",
+     "url": "https://create.roblox.com/docs/en-us/environment/post-processing-effects",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "vfx-cinematic-2026-12",
+    "vfx",
+    "blueprint"
+   ]
+  },
+  {
+   "key": "cin-camera-basics",
+   "book": "vfx-cinematic-2026-12",
+   "title": "Camera control for cinematics",
+   "summary": "Set CameraType to Scriptable, tween Camera.CFrame/FieldOfView with TweenService, then tween back and restore Custom.",
+   "body": "- While **CameraType = Scriptable**, Roblox's default camera scripts stop updating the camera, so your script owns it. That's the simplest and recommended way. (Attach/other types still let the player module move it.)\n- Move it with `TweenService:Create(camera, TweenInfo.new(t, style, dir), {CFrame = target})`; wait for `.Completed` before the next shot. Tween **FieldOfView** for zooms (default 70).\n- To follow an animated part (a camera rig or Moon export), set `camera.CFrame = part.CFrame` every `RenderStepped` while the cutscene runs.\n- Save `camera.CameraType` and the camera's offset from the character first; at the end tween back to the saved CFrame, then set CameraType back to **Custom**, so there's no jump.\n- Common extras: cinematic letterbox bars (two black frames tweening in), disabling player controls during the shot, a sound cue.",
+   "category": "animation",
+   "status": "observed",
+   "kind": "guide",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Roblox docs: Camera (Scriptable + TweenService)",
+     "url": "https://developer.roblox.com/api-reference/class/Camera",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum: How to create camera cutscenes",
+     "url": "https://devforum.roblox.com/t/how-to-create-camera-cutscenes/1629318",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum: Smooth transition from Scriptable back to Custom",
+     "url": "https://devforum.roblox.com/t/smooth-transition-from-camera-type-scriptable-to-custom/2311593",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum: Making a cutscene intro (Scriptable vs Attach)",
+     "url": "https://devforum.roblox.com/t/help-on-making-a-cutscene-intro/457786",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum: Rotating camera to object (cinematic bars, FOV tween)",
+     "url": "https://devforum.roblox.com/t/rotating-camera-to-object/3593417",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "vfx-cinematic-2026-12",
+    "cinematic",
+    "camera"
+   ]
+  },
+  {
+   "key": "cin-moon-animator",
+   "book": "vfx-cinematic-2026-12",
+   "title": "Moon Animator 2 for cutscenes",
+   "summary": "Moon Animator 2 animates rigs, parts and the camera; its export gives camera CFrame/FOV keyframes; runtime modules (Moon2Cutscene, Moon2Module) play them in-game.",
+   "body": "- Moon Animator 2 (Studio plugin) can animate the camera; **File → Export** produces KeyframeSequences plus a folder of camera **CFrame and FOV** values that you play back with a script.\n- Rig animations: export, then save to Roblox (you can set priority in Roblox's Animation Editor before publishing).\n- It doesn't export **property animations** (transparency etc.) as playable data; community tools fill the gap: **Moon2Cutscene** (free, open source; plays Moon files in-game including rigs, parts, models, camera + FOV, vignette), **Moon2Module** (exports Moon projects to ModuleScripts), MoonLite.\n- Camera data is in world space, so animate relative to a **reference part** if the cutscene has to play in different places.\n- Blender → Moon is possible through community add-ons (version-sensitive).",
+   "category": "animation",
+   "status": "observed",
+   "kind": "guide",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "DevForum: Moon Animator 2 exports camera movement",
+     "url": "https://devforum.roblox.com/t/how-do-i-play-moon-2-files-effects-and-camera-movement/2878483",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum: Moon Animator 2 property animations",
+     "url": "https://devforum.roblox.com/t/moon-animator-2-how-can-i-play-added-properties-in-game/3642565",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum: Moon2Cutscene (play Moon Animator 2 files)",
+     "url": "https://devforum.roblox.com/t/moon2cutscene-play-moon-animator-2-files/3001411",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum: Moon2Module",
+     "url": "https://devforum.roblox.com/t/moon2module-plugin-that-converts-your-moon-animator-projects-into-modulescripts/2975574",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum: Playing a camera animation (reference part)",
+     "url": "https://devforum.roblox.com/t/how-do-i-play-a-camera-animation/3618444",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum: Getting started with Moon Animator 2",
+     "url": "https://devforum.roblox.com/t/getting-started-with-moon-animator-2-unofficial/476330?page=2",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "vfx-cinematic-2026-12",
+    "cinematic",
+    "moon"
+   ]
+  },
+  {
+   "key": "cin-cutscene-blueprint",
+   "book": "vfx-cinematic-2026-12",
+   "title": "Blueprint: a cutscene system that doesn't hurt retention",
+   "summary": "Short, skippable, client-side, once per player, never in the first minute; letterbox + sound; always gives the camera back.",
+   "body": "(inferred, built on the camera and onboarding pages)\n- **When:** after the first reward (not before), on big moments (new area unlock, boss, event start). The first minutes decide retention, so an intro pan must be ≤ 5 s and skippable.\n- **Where it runs:** only on the client of the player who should see it; the server just fires \"play cutscene X\".\n- **Shape:** `Cutscene.Play(name)` → disable controls, letterbox in, camera shots (tweens or a Moon export relative to a reference part), sound/music cue, optional VFX → letterbox out, tween back, restore CameraType Custom and controls.\n- **Skip:** a Skip button (tap/click/gamepad) jumps to the end state immediately.\n- **Once:** remember \"seen\" in the player's profile; replay from a menu.\n- **Fail-safe:** if the character dies or respawns mid-scene, or the player leaves the area, abort and restore the camera; cap total length.\n- **Mobile:** text and Skip button inside the safe area; no tiny subtitles.\n**Tests:** plays once, skip works, camera always returns, no errors on respawn, works on phone.",
+   "category": "animation",
+   "status": "inferred",
+   "kind": "mechanic",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Roblox docs: Camera (Scriptable + TweenService)",
+     "url": "https://developer.roblox.com/api-reference/class/Camera",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum: Smooth transition from Scriptable back to Custom",
+     "url": "https://devforum.roblox.com/t/smooth-transition-from-camera-type-scriptable-to-custom/2311593",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum: Moon2Cutscene (play Moon Animator 2 files)",
+     "url": "https://devforum.roblox.com/t/moon2cutscene-play-moon-animator-2-files/3001411",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "vfx-cinematic-2026-12",
+    "cinematic",
+    "blueprint"
+   ]
+  },
+  {
+   "key": "vfx-cin-checklist",
+   "book": "vfx-cinematic-2026-12",
+   "title": "VFX & cinematics checklist",
+   "summary": "Right object for the effect, additive glow done right, flipbook sizes sane, emits scaled by quality, highlights grouped, cutscenes short/skippable/client-side.",
+   "body": "- [ ] Particles for volume, beams for connections, trails for motion, highlights for focus.\n- [ ] Glows use LightEmission 1 + LightInfluence 0; textures have alpha or are grayscale.\n- [ ] Flipbooks: 4×4 at 1024 for big effects; art kept off frame edges.\n- [ ] Every `:Emit()` goes through the VFX module that scales by graphics quality; effects pooled and cleaned up.\n- [ ] Effects play on clients; the server only says what happened.\n- [ ] Highlights grouped on models; toggled with Enabled, not created per frame.\n- [ ] Post effects: global mood in Lighting, personal effects on the Camera.\n- [ ] Cutscenes: after the first reward, ≤ 5 s intro, skippable, once per player, camera always restored.\n- [ ] Tested at graphics quality 1 on a phone preset.",
+   "category": "vfx",
+   "status": "inferred",
+   "kind": "guide",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Roblox Creator Docs: Particle emitters",
+     "url": "https://create.roblox.com/docs/effects/particle-emitters",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum: Performance considerations (Emit and quality)",
+     "url": "https://devforum.roblox.com/t/performance-considerations-improvements-and-optimizations-when-making-a-game/817499",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum (Roblox Rendering): Lights, camera, more highlights (Nov 2025)",
+     "url": "https://devforum.roblox.com/t/lights-camera-more-highlights/4061534",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: Post-processing effects",
+     "url": "https://create.roblox.com/docs/en-us/environment/post-processing-effects",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox docs: Camera (Scriptable + TweenService)",
+     "url": "https://developer.roblox.com/api-reference/class/Camera",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "vfx-cinematic-2026-12",
+    "checklist"
+   ]
+  }
+ ],
+ "links": [
+  [
+   "vfx-particles",
+   "vfx-toolbox",
+   "related"
+  ],
+  [
+   "vfx-flipbooks",
+   "vfx-particles",
+   "extends"
+  ],
+  [
+   "vfx-beams-trails",
+   "creator-tips-2026-12:tip-tutorial-show-dont-tell",
+   "related"
+  ],
+  [
+   "vfx-performance",
+   "roblox-dev-2026-12:rd-performance-budget",
+   "related"
+  ],
+  [
+   "vfx-ability-blueprint",
+   "game-design-2026-12:gd-game-feel",
+   "uses"
+  ],
+  [
+   "vfx-ability-blueprint",
+   "vfx-performance",
+   "uses"
+  ],
+  [
+   "vfx-ability-blueprint",
+   "roblox-dev-2026-12:rd-remotes",
+   "related"
+  ],
+  [
+   "cin-moon-animator",
+   "cin-camera-basics",
+   "extends"
+  ],
+  [
+   "cin-moon-animator",
+   "blender-roblox-2026-12:bl-rig-plugin",
+   "related"
+  ],
+  [
+   "cin-cutscene-blueprint",
+   "cin-camera-basics",
+   "uses"
+  ],
+  [
+   "cin-cutscene-blueprint",
+   "game-design-2026-12:gd-onboarding",
+   "related"
+  ],
+  [
+   "cin-cutscene-blueprint",
+   "creator-tips-2026-12:tip-first-5-minutes",
+   "related"
+  ],
+  [
+   "cin-cutscene-blueprint",
+   "roblox-dev-2026-12:rd-mobile-ui-safe-areas",
+   "related"
+  ],
+  [
+   "vfx-cin-checklist",
+   "vfx-particles",
+   "summarizes"
+  ],
+  [
+   "vfx-cin-checklist",
+   "vfx-flipbooks",
+   "summarizes"
+  ],
+  [
+   "vfx-cin-checklist",
+   "vfx-performance",
+   "summarizes"
+  ],
+  [
+   "vfx-cin-checklist",
+   "vfx-highlights",
+   "summarizes"
+  ],
+  [
+   "vfx-cin-checklist",
+   "cin-cutscene-blueprint",
+   "summarizes"
+  ]
+ ]
+}

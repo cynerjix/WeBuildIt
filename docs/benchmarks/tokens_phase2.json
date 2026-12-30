@@ -1,0 +1,739 @@
+{
+ "label": "phase2",
+ "date": "2026-12-28",
+ "job": "[Task T1 from planner]\nMake the coin shop button bounce when it is pressed and write down what you changed.",
+ "note": "characters are exact, tokens are estimated as characters / 4; Roblox Studio's built-in tools are not included",
+ "average_chars": 28712,
+ "average_tokens_estimate": 7178,
+ "average_parts": {
+  "builtin_tools": 11186,
+  "role_prompt": 6515,
+  "tool_name_list": 3067,
+  "role_skill_list": 2778,
+  "mcp_instructions": 2095,
+  "library_pages": 1659,
+  "other_notes": 992,
+  "job_text": 219,
+  "other_system": 135,
+  "claude_code_skill_list": 65,
+  "team_tools": 0,
+  "studio_tools": 0,
+  "blender_tools": 0,
+  "other_mcp_tools": 0,
+  "unused_skill_list": 0,
+  "agent_types": 0,
+  "rules": 0
+ },
+ "second_job_same_helper": {
+  "messages_chars_first": 12922,
+  "messages_chars_second": 14782,
+  "cost_first": 0.006,
+  "cost_second": 0.006,
+  "split_second": {
+   "input": 100,
+   "cache_write": 2000,
+   "cache_read": 3000,
+   "output": 50
+  },
+  "cost_after_resume": 0.006
+ },
+ "helpers": {
+  "planner": {
+   "model": "claude-sonnet-5-5",
+   "chars": 31550,
+   "tokens_estimate": 7888,
+   "parts": {
+    "role_prompt": 8924,
+    "other_system": 135,
+    "builtin_tools": 11186,
+    "team_tools": 0,
+    "studio_tools": 0,
+    "blender_tools": 0,
+    "other_mcp_tools": 0,
+    "role_skill_list": 3836,
+    "unused_skill_list": 0,
+    "claude_code_skill_list": 65,
+    "tool_name_list": 2869,
+    "agent_types": 0,
+    "mcp_instructions": 1866,
+    "other_notes": 944,
+    "rules": 0,
+    "library_pages": 1618,
+    "job_text": 107
+   },
+   "tools_sent": 8,
+   "game_skills_shown": 14,
+   "other_skills_shown": [],
+   "skills_role_lists": 14,
+   "logged": {
+    "status": "ok",
+    "model": "sonnet",
+    "turns": 1,
+    "cost": 0.006,
+    "tokens": 5150,
+    "token_split": {
+     "input": 100,
+     "cache_write": 2000,
+     "cache_read": 3000,
+     "output": 50
+    }
+   }
+  },
+  "artist": {
+   "model": "claude-haiku-5-5",
+   "chars": 31676,
+   "tokens_estimate": 7919,
+   "parts": {
+    "role_prompt": 7411,
+    "other_system": 135,
+    "builtin_tools": 11186,
+    "team_tools": 0,
+    "studio_tools": 0,
+    "blender_tools": 0,
+    "other_mcp_tools": 0,
+    "role_skill_list": 3012,
+    "unused_skill_list": 0,
+    "claude_code_skill_list": 65,
+    "tool_name_list": 3332,
+    "agent_types": 0,
+    "mcp_instructions": 3787,
+    "other_notes": 993,
+    "rules": 0,
+    "library_pages": 1648,
+    "job_text": 107
+   },
+   "tools_sent": 8,
+   "game_skills_shown": 12,
+   "other_skills_shown": [],
+   "skills_role_lists": 12,
+   "logged": {
+    "status": "ok",
+    "model": "haiku",
+    "turns": 1,
+    "cost": 0.00032,
+    "tokens": 5150,
+    "token_split": {
+     "input": 100,
+     "cache_write": 2000,
+     "cache_read": 3000,
+     "output": 50
+    }
+   }
+  },
+  "critic": {
+   "model": "claude-sonnet-5-5",
+   "chars": 27155,
+   "tokens_estimate": 6789,
+   "parts": {
+    "role_prompt": 6177,
+    "other_system": 135,
+    "builtin_tools": 11186,
+    "team_tools": 0,
+    "studio_tools": 0,
+    "blender_tools": 0,
+    "other_mcp_tools": 0,
+    "role_skill_list": 2180,
+    "unused_skill_list": 0,
+    "claude_code_skill_list": 65,
+    "tool_name_list": 2851,
+    "agent_types": 0,
+    "mcp_instructions": 1866,
+    "other_notes": 944,
+    "rules": 0,
+    "library_pages": 1644,
+    "job_text": 107
+   },
+   "tools_sent": 8,
+   "game_skills_shown": 9,
+   "other_skills_shown": [],
+   "skills_role_lists": 9,
+   "logged": {
+    "status": "ok",
+    "model": "sonnet",
+    "turns": 1,
+    "cost": 0.006,
+    "tokens": 5150,
+    "token_split": {
+     "input": 100,
+     "cache_write": 2000,
+     "cache_read": 3000,
+     "output": 50
+    }
+   }
+  },
+  "director": {
+   "model": "claude-haiku-5-5",
+   "chars": 27253,
+   "tokens_estimate": 6813,
+   "parts": {
+    "role_prompt": 6453,
+    "other_system": 135,
+    "builtin_tools": 11186,
+    "team_tools": 0,
+    "studio_tools": 0,
+    "blender_tools": 0,
+    "other_mcp_tools": 0,
+    "role_skill_list": 1889,
+    "unused_skill_list": 0,
+    "claude_code_skill_list": 65,
+    "tool_name_list": 2890,
+    "agent_types": 0,
+    "mcp_instructions": 1866,
+    "other_notes": 993,
+    "rules": 0,
+    "library_pages": 1669,
+    "job_text": 107
+   },
+   "tools_sent": 8,
+   "game_skills_shown": 8,
+   "other_skills_shown": [],
+   "skills_role_lists": 8,
+   "logged": {
+    "status": "ok",
+    "model": "haiku",
+    "turns": 1,
+    "cost": 0.00032,
+    "tokens": 5150,
+    "token_split": {
+     "input": 100,
+     "cache_write": 2000,
+     "cache_read": 3000,
+     "output": 50
+    }
+   }
+  },
+  "modeler": {
+   "model": "claude-haiku-5-5",
+   "chars": 35343,
+   "tokens_estimate": 8836,
+   "parts": {
+    "role_prompt": 7250,
+    "other_system": 135,
+    "builtin_tools": 11186,
+    "team_tools": 0,
+    "studio_tools": 0,
+    "blender_tools": 0,
+    "other_mcp_tools": 0,
+    "role_skill_list": 6826,
+    "unused_skill_list": 0,
+    "claude_code_skill_list": 65,
+    "tool_name_list": 3321,
+    "agent_types": 0,
+    "mcp_instructions": 3787,
+    "other_notes": 993,
+    "rules": 0,
+    "library_pages": 1673,
+    "job_text": 107
+   },
+   "tools_sent": 8,
+   "game_skills_shown": 20,
+   "other_skills_shown": [],
+   "skills_role_lists": 20,
+   "logged": {
+    "status": "ok",
+    "model": "haiku",
+    "turns": 1,
+    "cost": 0.00032,
+    "tokens": 5150,
+    "token_split": {
+     "input": 100,
+     "cache_write": 2000,
+     "cache_read": 3000,
+     "output": 50
+    }
+   }
+  },
+  "scripter": {
+   "model": "claude-sonnet-5-5",
+   "chars": 31058,
+   "tokens_estimate": 7764,
+   "parts": {
+    "role_prompt": 7124,
+    "other_system": 135,
+    "builtin_tools": 11186,
+    "team_tools": 0,
+    "studio_tools": 0,
+    "blender_tools": 0,
+    "other_mcp_tools": 0,
+    "role_skill_list": 5171,
+    "unused_skill_list": 0,
+    "claude_code_skill_list": 65,
+    "tool_name_list": 2823,
+    "agent_types": 0,
+    "mcp_instructions": 1866,
+    "other_notes": 944,
+    "rules": 0,
+    "library_pages": 1637,
+    "job_text": 107
+   },
+   "tools_sent": 8,
+   "game_skills_shown": 18,
+   "other_skills_shown": [],
+   "skills_role_lists": 18,
+   "logged": {
+    "status": "ok",
+    "model": "sonnet",
+    "turns": 1,
+    "cost": 0.006,
+    "tokens": 5150,
+    "token_split": {
+     "input": 100,
+     "cache_write": 2000,
+     "cache_read": 3000,
+     "output": 50
+    }
+   }
+  },
+  "ui": {
+   "model": "claude-haiku-5-5",
+   "chars": 31690,
+   "tokens_estimate": 7922,
+   "parts": {
+    "role_prompt": 6965,
+    "other_system": 135,
+    "builtin_tools": 11186,
+    "team_tools": 0,
+    "studio_tools": 0,
+    "blender_tools": 0,
+    "other_mcp_tools": 0,
+    "role_skill_list": 4433,
+    "unused_skill_list": 0,
+    "claude_code_skill_list": 65,
+    "tool_name_list": 3819,
+    "agent_types": 0,
+    "mcp_instructions": 1866,
+    "other_notes": 993,
+    "rules": 0,
+    "library_pages": 1644,
+    "job_text": 584
+   },
+   "tools_sent": 8,
+   "game_skills_shown": 17,
+   "other_skills_shown": [],
+   "skills_role_lists": 17,
+   "logged": {
+    "status": "ok",
+    "model": "haiku",
+    "turns": 1,
+    "cost": 0.00032,
+    "tokens": 5150,
+    "token_split": {
+     "input": 100,
+     "cache_write": 2000,
+     "cache_read": 3000,
+     "output": 50
+    }
+   }
+  },
+  "vfx": {
+   "model": "claude-haiku-5-5",
+   "chars": 32183,
+   "tokens_estimate": 8046,
+   "parts": {
+    "role_prompt": 6473,
+    "other_system": 135,
+    "builtin_tools": 11186,
+    "team_tools": 0,
+    "studio_tools": 0,
+    "blender_tools": 0,
+    "other_mcp_tools": 0,
+    "role_skill_list": 3054,
+    "unused_skill_list": 0,
+    "claude_code_skill_list": 65,
+    "tool_name_list": 4228,
+    "agent_types": 0,
+    "mcp_instructions": 3787,
+    "other_notes": 993,
+    "rules": 0,
+    "library_pages": 1678,
+    "job_text": 584
+   },
+   "tools_sent": 8,
+   "game_skills_shown": 13,
+   "other_skills_shown": [],
+   "skills_role_lists": 13,
+   "logged": {
+    "status": "ok",
+    "model": "haiku",
+    "turns": 1,
+    "cost": 0.00032,
+    "tokens": 5150,
+    "token_split": {
+     "input": 100,
+     "cache_write": 2000,
+     "cache_read": 3000,
+     "output": 50
+    }
+   }
+  },
+  "bugtester": {
+   "model": "claude-haiku-5-5",
+   "chars": 26640,
+   "tokens_estimate": 6660,
+   "parts": {
+    "role_prompt": 5746,
+    "other_system": 135,
+    "builtin_tools": 11186,
+    "team_tools": 0,
+    "studio_tools": 0,
+    "blender_tools": 0,
+    "other_mcp_tools": 0,
+    "role_skill_list": 2022,
+    "unused_skill_list": 0,
+    "claude_code_skill_list": 65,
+    "tool_name_list": 2842,
+    "agent_types": 0,
+    "mcp_instructions": 1866,
+    "other_notes": 993,
+    "rules": 0,
+    "library_pages": 1678,
+    "job_text": 107
+   },
+   "tools_sent": 8,
+   "game_skills_shown": 8,
+   "other_skills_shown": [],
+   "skills_role_lists": 8,
+   "logged": {
+    "status": "ok",
+    "model": "haiku",
+    "turns": 1,
+    "cost": 0.00032,
+    "tokens": 5150,
+    "token_split": {
+     "input": 100,
+     "cache_write": 2000,
+     "cache_read": 3000,
+     "output": 50
+    }
+   }
+  },
+  "playtester": {
+   "model": "claude-haiku-5-5",
+   "chars": 26728,
+   "tokens_estimate": 6682,
+   "parts": {
+    "role_prompt": 5810,
+    "other_system": 135,
+    "builtin_tools": 11186,
+    "team_tools": 0,
+    "studio_tools": 0,
+    "blender_tools": 0,
+    "other_mcp_tools": 0,
+    "role_skill_list": 2036,
+    "unused_skill_list": 0,
+    "claude_code_skill_list": 65,
+    "tool_name_list": 2861,
+    "agent_types": 0,
+    "mcp_instructions": 1866,
+    "other_notes": 993,
+    "rules": 0,
+    "library_pages": 1669,
+    "job_text": 107
+   },
+   "tools_sent": 8,
+   "game_skills_shown": 9,
+   "other_skills_shown": [],
+   "skills_role_lists": 9,
+   "logged": {
+    "status": "ok",
+    "model": "haiku",
+    "turns": 1,
+    "cost": 0.00032,
+    "tokens": 5150,
+    "token_split": {
+     "input": 100,
+     "cache_write": 2000,
+     "cache_read": 3000,
+     "output": 50
+    }
+   }
+  },
+  "librarian": {
+   "model": "claude-haiku-5-5",
+   "chars": 22078,
+   "tokens_estimate": 5520,
+   "parts": {
+    "role_prompt": 6464,
+    "other_system": 135,
+    "builtin_tools": 11186,
+    "team_tools": 0,
+    "studio_tools": 0,
+    "blender_tools": 0,
+    "other_mcp_tools": 0,
+    "role_skill_list": 377,
+    "unused_skill_list": 0,
+    "claude_code_skill_list": 65,
+    "tool_name_list": 983,
+    "agent_types": 0,
+    "mcp_instructions": 0,
+    "other_notes": 1083,
+    "rules": 0,
+    "library_pages": 1678,
+    "job_text": 107
+   },
+   "tools_sent": 8,
+   "game_skills_shown": 2,
+   "other_skills_shown": [],
+   "skills_role_lists": 2,
+   "logged": {
+    "status": "ok",
+    "model": "haiku",
+    "turns": 1,
+    "cost": 0.00032,
+    "tokens": 5150,
+    "token_split": {
+     "input": 100,
+     "cache_write": 2000,
+     "cache_read": 3000,
+     "output": 50
+    }
+   }
+  },
+  "scout": {
+   "model": "claude-haiku-5-5",
+   "chars": 28040,
+   "tokens_estimate": 7010,
+   "parts": {
+    "role_prompt": 5929,
+    "other_system": 135,
+    "builtin_tools": 11186,
+    "team_tools": 0,
+    "studio_tools": 0,
+    "blender_tools": 0,
+    "other_mcp_tools": 0,
+    "role_skill_list": 2914,
+    "unused_skill_list": 0,
+    "claude_code_skill_list": 65,
+    "tool_name_list": 3126,
+    "agent_types": 0,
+    "mcp_instructions": 1866,
+    "other_notes": 1083,
+    "rules": 0,
+    "library_pages": 1629,
+    "job_text": 107
+   },
+   "tools_sent": 8,
+   "game_skills_shown": 10,
+   "other_skills_shown": [],
+   "skills_role_lists": 10,
+   "logged": {
+    "status": "ok",
+    "model": "haiku",
+    "turns": 1,
+    "cost": 0.00032,
+    "tokens": 5150,
+    "token_split": {
+     "input": 100,
+     "cache_write": 2000,
+     "cache_read": 3000,
+     "output": 50
+    }
+   }
+  },
+  "gamepass": {
+   "model": "claude-haiku-5-5",
+   "chars": 27210,
+   "tokens_estimate": 6802,
+   "parts": {
+    "role_prompt": 6332,
+    "other_system": 135,
+    "builtin_tools": 11186,
+    "team_tools": 0,
+    "studio_tools": 0,
+    "blender_tools": 0,
+    "other_mcp_tools": 0,
+    "role_skill_list": 2033,
+    "unused_skill_list": 0,
+    "claude_code_skill_list": 65,
+    "tool_name_list": 2823,
+    "agent_types": 0,
+    "mcp_instructions": 1866,
+    "other_notes": 993,
+    "rules": 0,
+    "library_pages": 1670,
+    "job_text": 107
+   },
+   "tools_sent": 8,
+   "game_skills_shown": 8,
+   "other_skills_shown": [],
+   "skills_role_lists": 8,
+   "logged": {
+    "status": "ok",
+    "model": "haiku",
+    "turns": 1,
+    "cost": 0.00032,
+    "tokens": 5150,
+    "token_split": {
+     "input": 100,
+     "cache_write": 2000,
+     "cache_read": 3000,
+     "output": 50
+    }
+   }
+  },
+  "sound": {
+   "model": "claude-haiku-5-5",
+   "chars": 27948,
+   "tokens_estimate": 6987,
+   "parts": {
+    "role_prompt": 6017,
+    "other_system": 135,
+    "builtin_tools": 11186,
+    "team_tools": 0,
+    "studio_tools": 0,
+    "blender_tools": 0,
+    "other_mcp_tools": 0,
+    "role_skill_list": 1597,
+    "unused_skill_list": 0,
+    "claude_code_skill_list": 65,
+    "tool_name_list": 3827,
+    "agent_types": 0,
+    "mcp_instructions": 1866,
+    "other_notes": 993,
+    "rules": 0,
+    "library_pages": 1678,
+    "job_text": 584
+   },
+   "tools_sent": 8,
+   "game_skills_shown": 7,
+   "other_skills_shown": [],
+   "skills_role_lists": 7,
+   "logged": {
+    "status": "ok",
+    "model": "haiku",
+    "turns": 1,
+    "cost": 0.00032,
+    "tokens": 5150,
+    "token_split": {
+     "input": 100,
+     "cache_write": 2000,
+     "cache_read": 3000,
+     "output": 50
+    }
+   }
+  },
+  "cinematic": {
+   "model": "claude-haiku-5-5",
+   "chars": 29288,
+   "tokens_estimate": 7322,
+   "parts": {
+    "role_prompt": 6102,
+    "other_system": 135,
+    "builtin_tools": 11186,
+    "team_tools": 0,
+    "studio_tools": 0,
+    "blender_tools": 0,
+    "other_mcp_tools": 0,
+    "role_skill_list": 2749,
+    "unused_skill_list": 0,
+    "claude_code_skill_list": 65,
+    "tool_name_list": 3951,
+    "agent_types": 0,
+    "mcp_instructions": 1866,
+    "other_notes": 993,
+    "rules": 0,
+    "library_pages": 1657,
+    "job_text": 584
+   },
+   "tools_sent": 8,
+   "game_skills_shown": 11,
+   "other_skills_shown": [],
+   "skills_role_lists": 11,
+   "logged": {
+    "status": "ok",
+    "model": "haiku",
+    "turns": 1,
+    "cost": 0.00032,
+    "tokens": 5150,
+    "token_split": {
+     "input": 100,
+     "cache_write": 2000,
+     "cache_read": 3000,
+     "output": 50
+    }
+   }
+  },
+  "economy": {
+   "model": "claude-haiku-5-5",
+   "chars": 26569,
+   "tokens_estimate": 6642,
+   "parts": {
+    "role_prompt": 5698,
+    "other_system": 135,
+    "builtin_tools": 11186,
+    "team_tools": 0,
+    "studio_tools": 0,
+    "blender_tools": 0,
+    "other_mcp_tools": 0,
+    "role_skill_list": 2091,
+    "unused_skill_list": 0,
+    "claude_code_skill_list": 65,
+    "tool_name_list": 2770,
+    "agent_types": 0,
+    "mcp_instructions": 1866,
+    "other_notes": 993,
+    "rules": 0,
+    "library_pages": 1658,
+    "job_text": 107
+   },
+   "tools_sent": 8,
+   "game_skills_shown": 7,
+   "other_skills_shown": [],
+   "skills_role_lists": 7,
+   "logged": {
+    "status": "ok",
+    "model": "haiku",
+    "turns": 1,
+    "cost": 0.00032,
+    "tokens": 5150,
+    "token_split": {
+     "input": 100,
+     "cache_write": 2000,
+     "cache_read": 3000,
+     "output": 50
+    }
+   }
+  },
+  "security": {
+   "model": "claude-sonnet-5-5",
+   "chars": 25694,
+   "tokens_estimate": 6424,
+   "parts": {
+    "role_prompt": 5886,
+    "other_system": 135,
+    "builtin_tools": 11186,
+    "team_tools": 0,
+    "studio_tools": 0,
+    "blender_tools": 0,
+    "other_mcp_tools": 0,
+    "role_skill_list": 1004,
+    "unused_skill_list": 0,
+    "claude_code_skill_list": 65,
+    "tool_name_list": 2823,
+    "agent_types": 0,
+    "mcp_instructions": 1866,
+    "other_notes": 944,
+    "rules": 0,
+    "library_pages": 1678,
+    "job_text": 107
+   },
+   "tools_sent": 8,
+   "game_skills_shown": 4,
+   "other_skills_shown": [],
+   "skills_role_lists": 4,
+   "logged": {
+    "status": "ok",
+    "model": "sonnet",
+    "turns": 1,
+    "cost": 0.006,
+    "tokens": 5150,
+    "token_split": {
+     "input": 100,
+     "cache_write": 2000,
+     "cache_read": 3000,
+     "output": 50
+    }
+   }
+  }
+ }
+}

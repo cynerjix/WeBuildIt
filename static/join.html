@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Join · WeBuildIt</title>
+<style>
+:root{color-scheme:dark;--bg:#0f0f14;--card:#1b1b22;--line:#33333e;--text:#f3f2f7;--dim:#aaa8b5;--go:#a78bfa}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:20px;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(420px,100%);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:14px}
+h1{font-size:22px;line-height:1.25;margin:0}p{margin:0;color:var(--dim)}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}dt{color:var(--dim)}dd{margin:0;overflow-wrap:anywhere}
+label{display:grid;gap:6px;font-weight:600}
+input{font:inherit;color:inherit;background:#101016;border:1px solid var(--line);border-radius:10px;padding:12px;width:100%}
+button{font:inherit;font-weight:700;min-height:48px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer}
+button.go{background:var(--go);border-color:var(--go);color:#17112b}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.colors{display:flex;gap:6px;flex-wrap:wrap}.colors button{width:44px;min-height:44px;border-radius:50%;border:3px solid transparent}.colors .on{border-color:#fff}
+.code{font-size:40px;font-weight:800;letter-spacing:.2em;text-align:center}.err{color:#fda4af}.hidden{display:none}
+</style></head>
+<body><main id="box" aria-live="polite"><h1>Opening your invite…</h1></main>
+<script src="/static/join.js"></script></body></html>

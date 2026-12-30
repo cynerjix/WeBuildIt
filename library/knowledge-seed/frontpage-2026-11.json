@@ -1,0 +1,2142 @@
+{
+ "id": "frontpage-2026-11",
+ "version": 1,
+ "title": "Roblox front page study (Nov 2026)",
+ "researched": "2026-11-30",
+ "books": [
+  {
+   "key": "frontpage-2026-11",
+   "title": "Roblox front page: why the top games win (Nov 2026)",
+   "meta": {
+    "pack": "frontpage-2026-11"
+   }
+  },
+  {
+   "key": "fp-steal-an-egg",
+   "title": "Steal An Egg (front-page study)",
+   "meta": {
+    "pack": "frontpage-2026-11"
+   }
+  },
+  {
+   "key": "fp-throw-food",
+   "title": "Throw Food For Animals (front-page study)",
+   "meta": {
+    "pack": "frontpage-2026-11"
+   }
+  },
+  {
+   "key": "fp-brookhaven",
+   "title": "Brookhaven RP (front-page study)",
+   "meta": {
+    "pack": "frontpage-2026-11"
+   }
+  },
+  {
+   "key": "fp-blox-fruits",
+   "title": "Blox Fruits (front-page study)",
+   "meta": {
+    "pack": "frontpage-2026-11"
+   }
+  },
+  {
+   "key": "fp-adopt-me",
+   "title": "Adopt Me! (front-page study)",
+   "meta": {
+    "pack": "frontpage-2026-11"
+   }
+  },
+  {
+   "key": "fp-99-nights",
+   "title": "99 Nights in the Forest (front-page study)",
+   "meta": {
+    "pack": "frontpage-2026-11"
+   }
+  },
+  {
+   "key": "fp-rivals",
+   "title": "RIVALS (front-page study)",
+   "meta": {
+    "pack": "frontpage-2026-11"
+   }
+  },
+  {
+   "key": "fp-dandys-world",
+   "title": "Dandy's World (front-page study)",
+   "meta": {
+    "pack": "frontpage-2026-11"
+   }
+  },
+  {
+   "key": "fp-mm2",
+   "title": "Murder Mystery 2 (front-page study)",
+   "meta": {
+    "pack": "frontpage-2026-11"
+   }
+  },
+  {
+   "key": "fp-steal-a-brainrot",
+   "title": "Steal a Brainrot (front-page study)",
+   "meta": {
+    "pack": "frontpage-2026-11"
+   }
+  },
+  {
+   "key": "fp-grow-a-garden",
+   "title": "Grow a Garden (front-page study)",
+   "meta": {
+    "pack": "frontpage-2026-11"
+   }
+  }
+ ],
+ "entries": [
+  {
+   "key": "top-chart",
+   "book": "frontpage-2026-11",
+   "title": "Who is on top of Roblox (late Nov 2026)",
+   "summary": "Steal An Egg leads by far; Brookhaven, Blox Fruits, Throw Food For Animals and Adopt Me! follow.",
+   "body": "Snapshot from trackers that read Roblox's public API (late November 2026). Numbers move daily; treat them as an order of magnitude.\n\n| # | Game | Typical players online | Likes | Genre |\n|---|---|---|---|---|\n| 1 | Steal An Egg | ~0.8M average in Nov, peaks in the millions | ~91% | Simulation / tycoon |\n| 2 | Brookhaven RP | ~360K average | ~86% | Roleplay |\n| 3 | Blox Fruits | ~300K | ~92% | RPG |\n| 4 | Throw Food For Animals | ~220K average (was ~13K in Oct) | ~94% | Simulation / tycoon |\n| 5 | Adopt Me! | ~200K | ~86% | Roleplay / pets |\n| 6 | 99 Nights in the Forest | ~150-250K | ~91% | Survival |\n| 7 | RIVALS | ~150-180K | ~94% | Shooter |\n| 8 | Dandy's World [1.0] | ~140K (new record ~800K at its 1.0 launch) | ~89% | Survival / horror |\n| 9 | Murder Mystery 2 | ~100-200K | ~91% | Social deduction |\n| 10 | Anime Adventures | ~80-90K | ~92% | Strategy / tower defense |\n\nAlso near the top: Hyper Realistic Ragdoll, Jujutsu Shenanigans, Break and Steal an Egg, Steal a Brainrot.\nFast risers that week: Kit PVP FFA, Shoot Arrows For Animals!, Warnetopia: Internet Cafe, Break and Steal.\nThe top 10 spans six genres: no single genre owns the front page.",
+   "category": "research",
+   "status": "observed",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "RoStats: Top Roblox games, November 2026",
+     "url": "https://rostats.io/charts/2026-11",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Trendoday: Roblox Most Played, 26 Nov 2026",
+     "url": "https://trendoday.com/roblox/playing-now/2026/11/26",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RblxStat weekly report, 16-22 Nov 2026",
+     "url": "https://rblxstat.com/blog/roblox-weekly-report-2026-11-22",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RblxStat: most played right now",
+     "url": "https://rblxstat.com/lists/most-played-roblox-games",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Endgame Tools: most played, 18 Nov 2026",
+     "url": "https://endgametools.com/en/roblox/charts",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "charts"
+   ]
+  },
+  {
+   "key": "discovery-algorithm",
+   "book": "frontpage-2026-11",
+   "title": "How Roblox decides what goes on the home page",
+   "summary": "Recommended For You ranks games by long-term retention (D1, D2-7, D8-28), play-through, session quality and spend of players it sent.",
+   "body": "**What Roblox says (official, 2026):**\n- The home page's *Recommended For You* works in two stages: it first picks candidate games for each player, then ranks them.\n- In June 2026 it moved from a 7-day view to a **28-day view** of retention: Day 1, Day 2-7 and Day 8-28.\n- The old \"qualified play-through rate\" was split into **play-through behavior**, **session quality** and **spend**.\n- Roblox said the 7-day view let eye-catching thumbnails beat games with lasting value; the change was made to reward games players keep coming back to.\n- It measures players **per user**, not in total, so a small game with very engaged players isn't disadvantaged.\n- Only players who arrived *from Recommended For You* count in the ranking stage. Ads, search, friends, sponsored slots and social media can get you *considered*, but they don't count toward the ranking itself.\n- Your distribution can drop even if your numbers hold steady, if other games engage players better (it's relative).\n- Seasonality (summer, back to school, holidays) moves everyone's numbers.\n\n**What it means for us (inferred):**\n- A flashy thumbnail gets a first look; only retention keeps you on the page. Spend the effort on D1 and week-2 reasons to return.\n- Measure retention of home-page players separately in Creator Analytics (Acquisition → Home recommendations).\n- The first session decides D1: make the first minute rewarding (see \"First reward within 60 seconds\").",
+   "category": "retention",
+   "status": "observed",
+   "kind": "guide",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Roblox newsroom: Optimizing Discovery (June 2026)",
+     "url": "https://about.roblox.com/newsroom/2026/06/optimizing-discovery-great-games-reach-millions-players-roblox",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Roblox Creator Docs: Discovery",
+     "url": "https://create.roblox.com/docs/discovery",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "DevForum: Recommended For You values long-term retention",
+     "url": "https://devforum.roblox.com/t/recommended-for-you-algorithm-improvements-that-better-value-long-term-retention/4684575",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "discovery",
+    "algorithm"
+   ]
+  },
+  {
+   "key": "shared-patterns",
+   "book": "frontpage-2026-11",
+   "title": "Nine things top games all do",
+   "summary": "Fast first reward, busy servers, reasons to bring friends, visible next goal, fair monetization, updates as events, seasonal events, creators, 2+ kinds of progress per session.",
+   "body": "From a design analysis of the top-100 games (examples are theirs, wording ours):\n1. **A reward inside 60 seconds.** Pet Simulator 99 hatches an egg in under 30 s; Blox Fruits spawns a guaranteed fruit near the start. Openings with dialogue or long loading screens lose players early.\n2. **Land in a busy world.** Adopt Me! gives a free starter pet and drops you into a full server, which removes the \"empty start\".\n3. **Make bringing friends the smart move.** Blox Fruits gives 20-50% party XP; Pet Simulator 99's best co-op rewards need group bosses; Brookhaven has no progression at all, so friends *are* the game.\n4. **Always show the next goal.** Exact XP numbers, visible locked units, pity counters on screen, unlock costs on every skill-tree node, rewards visible levels ahead.\n5. **Sell desire, not friction.** Arsenal and RIVALS sell cosmetics; Blox Fruits can be finished without paying; luck boosts of a few percent don't lock free players out.\n6. **Updates are scheduled events.** Blox Fruits' big updates act like holidays (players spike several times over on the day); Adopt Me! ships nearly weekly with a public roadmap. A gap of 4-6 weeks without a meaningful update tends to start a decline, so teams ship small things in between.\n7. **Seasonal events bring lapsed players back.** MM2's Halloween and Christmas updates are yearly traditions.\n8. **Creators amplify updates.** Dozens of YouTube/TikTok videos within a day of a release.\n9. **At least two kinds of progress in a 20-30 minute session** (level, drop, co-op clear, PvP win). One kind feels thin.",
+   "category": "retention",
+   "status": "observed",
+   "kind": "guide",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "RoWatcher: What every top-100 game gets right",
+     "url": "https://rowatcher.com/news/what-every-top-100-roblox-game-gets-right-a-design-analysis",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "design"
+   ]
+  },
+  {
+   "key": "traffic-patterns",
+   "book": "frontpage-2026-11",
+   "title": "When players show up: weekends, holidays and updates",
+   "summary": "Weekends ~50% busier than weekdays; Halloween lifted survival games; an update helps only if it's good.",
+   "body": "- October 2026: weekend days averaged about 14.5M players on Roblox vs about 9.7M on weekdays; the busiest day was a Saturday (Oct 25).\n- Survival games jumped in mid-October with Halloween events; sports & racing climbed steadily since late August.\n- Updates are not automatic wins: in one November week Adopt Me! (+47%) and Dandy's World (+41%) grew after updates, while Blox Fruits (-15%) and MM2 (-61%) fell despite updating. Blox Fruits more than doubled after its Oct 31 update, though.\n- A high like ratio doesn't guarantee a top spot (+1 Speed Keyboard Escape fell from #4 to #20 in a month).\n- Average minutes per visit across the top 100 was about 14.6 in October.\n\n**Use it (inferred):** release on Friday/Saturday, run limited events on weekends, prepare a seasonal event 2-3 weeks ahead of Halloween/Christmas, and judge an update by the week after it, not the day.",
+   "category": "retention",
+   "status": "observed",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Bloxodes: Roblox in October 2026",
+     "url": "https://bloxodes.com/stats/reports/roblox-october-2026",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RblxStat weekly report, 16-22 Nov 2026",
+     "url": "https://rblxstat.com/blog/roblox-weekly-report-2026-11-22",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "liveops"
+   ]
+  },
+  {
+   "key": "hit-lifespan",
+   "book": "frontpage-2026-11",
+   "title": "Most hits fade within weeks; a few last a decade",
+   "summary": "New top-100 entrants usually last weeks. Blox Fruits, Adopt Me!, MM2 and Bee Swarm survived through trading economies, events and steady updates.",
+   "body": "- The median stay of a new game in the top 100 is measured in weeks.\n- Long-lived exceptions (Blox Fruits, Adopt Me!, Murder Mystery 2, Bee Swarm Simulator) share: a player economy (trading), recurring events that create scarcity, broad appeal, and a reliable update rhythm.\n- October 2026 genre shares of the top 100: Simulation ~37%, Survival ~15%, Roleplay ~11%, Action ~7%, Obby ~4%, RPG ~4% (Blox Fruits alone is ~41% of RPG players).\n- Steal An Egg was still #1 in October but lost ~500K average players that month and another ~40% in November: even the biggest hit bleeds without depth.\n\n**Use it (inferred):** a viral loop gets you in; trading, events and a content pipeline keep you there. Plan the second month before launch.",
+   "category": "retention",
+   "status": "observed",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "RoWatcher: why most top-100 games fade within a year",
+     "url": "https://rowatcher.com/news/the-lifespan-of-a-hit-why-90-of-roblox-s-top-100-games-fade-within-a-year",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Bloxodes: Roblox in October 2026",
+     "url": "https://bloxodes.com/stats/reports/roblox-october-2026",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoStats: Top Roblox games, November 2026",
+     "url": "https://rostats.io/charts/2026-11",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "liveops"
+   ]
+  },
+  {
+   "key": "clone-waves",
+   "book": "frontpage-2026-11",
+   "title": "Trend: 'Steal a ___' and 'Throw ___ for Animals' waves",
+   "summary": "One simple viral loop spawns a wave of variations; the first few with a twist win, late copies rarely do.",
+   "body": "**Observed:** Steal a Brainrot (2025) → Steal An Egg (July 2026, #1 by September) → Break and Steal an Egg (debuted #12 in Oct) → Break and Steal (fast riser in Nov). Throw Food For Animals (Sept 2026, +1,689% in November) → Shoot Arrows For Animals! (top riser the next week), with Jump for Animals and Lasso Animals around it.\n\n**Inferred:**\n- Each wave keeps the same skeleton (collect creatures → they earn passive money → a simple stat to train → spend → bigger creatures) and changes the *verb* (steal, throw, jump, lasso, shoot).\n- The verb is the hook for short videos: it's instantly understood in a 5-second clip.\n- Winners added a real twist (stealing from other players, a physical skill like throw distance). Pure reskins appear and vanish.\n- Being early matters more than polish in a wave; being *different* matters more than being early once a wave is crowded.\n- Developer forums debate where \"inspired by\" ends and copying begins. Copy the mechanic's idea, never the names, art or characters.",
+   "category": "mechanics",
+   "status": "inferred",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "RblxStat weekly report, 16-22 Nov 2026",
+     "url": "https://rblxstat.com/blog/roblox-weekly-report-2026-11-22",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Bloxodes: Roblox in October 2026",
+     "url": "https://bloxodes.com/stats/reports/roblox-october-2026",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoStats: Top Roblox games, November 2026",
+     "url": "https://rostats.io/charts/2026-11",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Player.One: Steal An Egg beating the biggest games",
+     "url": "https://www.player.one/robloxs-steal-egg-beating-some-platforms-biggest-games-164086",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "AxeeTech: Throw Food For Animals guide (Nov 2026)",
+     "url": "https://axeetech.com/?p=120541",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "trends"
+   ]
+  },
+  {
+   "key": "monetization-2026",
+   "book": "frontpage-2026-11",
+   "title": "How the top games make money (2026)",
+   "summary": "Cosmetics lead the top earners; simulators sell luck/speed boosts and server-wide boosts; a few new games charge paid access.",
+   "body": "- Top earners lean on cosmetics: RIVALS (weapon skins, battle passes), Dress to Impress (outfits), Brookhaven (houses, vehicles, music pass).\n- Blox Fruits earns through gamepasses and update-driven spending cycles (seasonal rotations).\n- Simulators sell speed/luck boosts and \"server luck\" that boosts everyone in the server (it turns one buyer into a party for the whole server).\n- Some new games charge Robux for access (e.g. Survive Your Ideas, Ragdoll Physics were top paid-access games in Nov 2026).\n- Critics call steal/gacha loops pay-to-win when the best items are mainly bought; RIVALS deliberately sells nothing that affects combat.\n\n**Inferred:** pick one model that fits the genre. Competitive → cosmetics only. Collection/tycoon → boosts and convenience that free players can also earn slowly. Never let paid items decide PvP fights.",
+   "category": "monetization",
+   "status": "observed",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "RoWatcher: highest-earning Roblox games 2026",
+     "url": "https://rowatcher.com/news/the-10-highest-earning-roblox-games-in-2026-and-what-they-mean-for-the-platform",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoLearn case study: RIVALS",
+     "url": "https://rolearn.dev/case-studies/fps-rivals-competitive-shooter-growth",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Bloxrant: new & trending, top paid-access games",
+     "url": "https://bloxrant.com/roblox-trending-games",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Wikipedia: Steal a Brainrot",
+     "url": "https://en.wikipedia.org/wiki/Steal_a_Brainrot",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "AxeeTech: Throw Food For Animals guide (Nov 2026)",
+     "url": "https://axeetech.com/?p=120541",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Sportskeeda: why Brookhaven RP is popular",
+     "url": "https://sportskeeda.com/roblox-news/what-popular-roblox-game-2024",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "monetization"
+   ]
+  },
+  {
+   "key": "our-checklist",
+   "book": "frontpage-2026-11",
+   "title": "Front-page checklist for our games",
+   "summary": "What to build in, based on the front-page study: a 60-second reward, a verb you can show in 5 seconds, a reason to return tomorrow and next week, friends, events, fair spend.",
+   "body": "Use this when planning a new game or an update (all inferred from the pages in this book):\n- [ ] A visible reward in the first 60 seconds, no long tutorial.\n- [ ] One clear *verb* (steal, throw, survive, duel) that reads in a 5-second clip and a thumbnail.\n- [ ] Passive or overnight progress so there's a reason to come back tomorrow (D1).\n- [ ] A week-2 reason: collection index, rare variants, events, trading, ranks (D2-7, D8-28).\n- [ ] Friends make you stronger or are required for the best rewards.\n- [ ] Busy servers: match new players into populated servers.\n- [ ] The next goal always on screen (costs, progress bars, pity counters).\n- [ ] Two kinds of progress per 20-minute session.\n- [ ] Monetization that free players don't resent; nothing paid decides PvP.\n- [ ] A content calendar: something new every 1-3 weeks, a bigger update monthly, seasonal events booked ahead.\n- [ ] Weekend events and Friday/Saturday releases.\n- [ ] Track Day-1 / Day-7 retention of home-page players (📈 Player stats) and judge updates a week later.",
+   "category": "first-minute",
+   "status": "inferred",
+   "kind": "guide",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Roblox newsroom: Optimizing Discovery (June 2026)",
+     "url": "https://about.roblox.com/newsroom/2026/06/optimizing-discovery-great-games-reach-millions-players-roblox",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoWatcher: What every top-100 game gets right",
+     "url": "https://rowatcher.com/news/what-every-top-100-roblox-game-gets-right-a-design-analysis",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Bloxodes: Roblox in October 2026",
+     "url": "https://bloxodes.com/stats/reports/roblox-october-2026",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoWatcher: why most top-100 games fade within a year",
+     "url": "https://rowatcher.com/news/the-lifespan-of-a-hit-why-90-of-roblox-s-top-100-games-fade-within-a-year",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "checklist"
+   ]
+  },
+  {
+   "key": "steal-an-egg-facts",
+   "book": "fp-steal-an-egg",
+   "title": "Steal An Egg: how it plays",
+   "summary": "Released July 2026; #1 on Roblox from September to November 2026 (about 1.3M players at its September peak, ~0.8M average in November; record ~12M).",
+   "body": "Released July 2026; #1 on Roblox from September to November 2026 (about 1.3M players at its September peak, ~0.8M average in November; record ~12M).\n- Loop: run out into biomes, grab an egg from a guarded nest, carry it home, hatch it into a pet that earns money over time, upgrade your base and speed, go again. Other players can steal eggs from you.\n- Carrying is risky: lose the egg on the way back and the run earns nothing.\n- Speed is the main stat (a treadmill you unlock in your garden, plus trails); each biome has a speed check.\n- Pets come in rarities, sizes and mutations; three identical pets fuse into a higher rarity; a pet index pays out for collecting.\n- Eggs in your pen grow on a timer that runs much faster at night (about 30x).\n- Counter-play items: a bat and bear traps make carriers drop their egg (a trap holds a player for about 5 s).\n- Eggs respawn on resets; players server-hop into near-empty servers to grab the biggest eggs.",
+   "category": "core-loops",
+   "status": "observed",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Player.One: Steal An Egg beating the biggest games",
+     "url": "https://www.player.one/robloxs-steal-egg-beating-some-platforms-biggest-games-164086",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "GAMES.GG: Steal An Egg overview",
+     "url": "https://games.gg/steal-an-egg/",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Allthings.how: Steal An Egg hidden mechanics",
+     "url": "https://allthings.how/steal-an-egg-every-hidden-secret-worth-knowing-roblox/",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Allthings.how: bat and bear traps in Steal An Egg",
+     "url": "https://allthings.how/how-to-use-the-bat-and-bear-traps-in-steal-an-egg-roblox/",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "TechWiser: Steal an Egg beginner guide",
+     "url": "https://techwiser.com/steal-an-egg-beginner-guide/",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Allthings.how: server hopping in Steal An Egg",
+     "url": "https://allthings.how/?p=160272",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoStats: Top Roblox games, November 2026",
+     "url": "https://rostats.io/charts/2026-11",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Bloxodes: Roblox in October 2026",
+     "url": "https://bloxodes.com/stats/reports/roblox-october-2026",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "game-study"
+   ]
+  },
+  {
+   "key": "steal-an-egg-why",
+   "book": "fp-steal-an-egg",
+   "title": "Steal An Egg: why it's on top",
+   "summary": "A one-sentence loop anyone understands in five seconds, plus real tension from other players.",
+   "body": "A one-sentence loop anyone understands in five seconds, plus real tension from other players.\n- Stealing turns an idle tycoon into a chase: every run can be lost, every egg can be taken, which is exciting to play and to watch.\n- Passive income + night growth = reasons to stay and to come back.\n- Fusion, sizes and mutations give a long collection tail on a tiny mechanic set.\n- It rode the \"Steal a ___\" wave with a cleaner theme (pets instead of memes), so it reached a broader audience.\n- Risk: the depth is thin; it lost roughly 40% of its players from October to November. Hits like this need a content pipeline fast.",
+   "category": "research",
+   "status": "inferred",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Player.One: Steal An Egg beating the biggest games",
+     "url": "https://www.player.one/robloxs-steal-egg-beating-some-platforms-biggest-games-164086",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "GAMES.GG: Steal An Egg overview",
+     "url": "https://games.gg/steal-an-egg/",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Allthings.how: Steal An Egg hidden mechanics",
+     "url": "https://allthings.how/steal-an-egg-every-hidden-secret-worth-knowing-roblox/",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Allthings.how: bat and bear traps in Steal An Egg",
+     "url": "https://allthings.how/how-to-use-the-bat-and-bear-traps-in-steal-an-egg-roblox/",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "TechWiser: Steal an Egg beginner guide",
+     "url": "https://techwiser.com/steal-an-egg-beginner-guide/",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Allthings.how: server hopping in Steal An Egg",
+     "url": "https://allthings.how/?p=160272",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoStats: Top Roblox games, November 2026",
+     "url": "https://rostats.io/charts/2026-11",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Bloxodes: Roblox in October 2026",
+     "url": "https://bloxodes.com/stats/reports/roblox-october-2026",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "game-study"
+   ]
+  },
+  {
+   "key": "throw-food-facts",
+   "book": "fp-throw-food",
+   "title": "Throw Food For Animals: how it plays",
+   "summary": "Released 18 Sept 2026 by Goofy Chupacabra; ~13K average players in October → ~220K in November (one of the biggest monthly gains); ~94% likes.",
+   "body": "Released 18 Sept 2026 by Goofy Chupacabra; ~13K average players in October → ~220K in November (one of the biggest monthly gains); ~94% likes.\n- Loop: throw food down a lane, the animal that comes to eat it is yours, place it on your plot to earn money (also offline), buy better food, train throw distance, repeat.\n- Throw Power is trained on pull-up bars (each level adds distance); distance decides which of the ~15-17 biomes you reach, and later biomes hold rarer, richer animals.\n- Food is a price ladder from a free carrot up to absurd late-game prices.\n- Animals have an index, mutations and levels; you can sell animals you don't want.\n- A purchasable Server Luck boost applies to everyone in the server.",
+   "category": "core-loops",
+   "status": "observed",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Bloxodes: Throw Food for Animals beginner guide",
+     "url": "https://bloxodes.com/articles/throw-food-for-animals-beginners-guide",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Pro Game Guides: Throw Food for Animals",
+     "url": "https://progameguides.com/roblox/complete-throw-food-for-animals-beginners-guide-roblox/",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "AxeeTech: Throw Food For Animals guide (Nov 2026)",
+     "url": "https://axeetech.com/?p=120541",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoStats: Top Roblox games, November 2026",
+     "url": "https://rostats.io/charts/2026-11",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RblxStat weekly report, 16-22 Nov 2026",
+     "url": "https://rblxstat.com/blog/roblox-weekly-report-2026-11-22",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "game-study"
+   ]
+  },
+  {
+   "key": "throw-food-why",
+   "book": "fp-throw-food",
+   "title": "Throw Food For Animals: why it's on top",
+   "summary": "A physical, visible skill-number (\"how far can you throw?\") on top of a proven collect-and-earn loop.",
+   "body": "A physical, visible skill-number (\"how far can you throw?\") on top of a proven collect-and-earn loop.\n- Distance is a perfect progress bar: you literally see yourself getting stronger.\n- Offline income gives a clean Day-1 reason to come back.\n- Server Luck makes one player's purchase a gift to the room, which feels social instead of pay-to-win.\n- The verb \"throw food for animals\" is wholesome and clip-friendly, so it spread with younger players and families.\n- Watch-out: the same skeleton is already being copied (Shoot Arrows For Animals!), so depth and updates will decide how long it stays.",
+   "category": "research",
+   "status": "inferred",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Bloxodes: Throw Food for Animals beginner guide",
+     "url": "https://bloxodes.com/articles/throw-food-for-animals-beginners-guide",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Pro Game Guides: Throw Food for Animals",
+     "url": "https://progameguides.com/roblox/complete-throw-food-for-animals-beginners-guide-roblox/",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "AxeeTech: Throw Food For Animals guide (Nov 2026)",
+     "url": "https://axeetech.com/?p=120541",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoStats: Top Roblox games, November 2026",
+     "url": "https://rostats.io/charts/2026-11",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RblxStat weekly report, 16-22 Nov 2026",
+     "url": "https://rblxstat.com/blog/roblox-weekly-report-2026-11-22",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "game-study"
+   ]
+  },
+  {
+   "key": "brookhaven-facts",
+   "book": "fp-brookhaven",
+   "title": "Brookhaven RP: how it plays",
+   "summary": "Released April 2020; bought by Voldex in Feb 2025; usually #1-2 by players (~360K average in Nov 2026) with ~90B visits, the most visited game on Roblox.",
+   "body": "Released April 2020; bought by Voldex in Feb 2025; usually #1-2 by players (~360K average in Nov 2026) with ~90B visits, the most visited game on Roblox.\n- An open town roleplay sandbox: houses, cars, jobs and places (school, hospital, police, stores), no levels or leaderboards.\n- Players invent the story: families, police chases, school days, skits filmed for TikTok.\n- Customization of outfits, cars and houses; premium houses, vehicles and a music pass are the main purchases.",
+   "category": "world",
+   "status": "observed",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "GAMES.GG: Brookhaven RP overview",
+     "url": "https://games.gg/brookhaven-rp",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Variety via AOL: Voldex acquires Brookhaven",
+     "url": "https://www.aol.com/top-roblox-game-brookhaven-acquired-152500208.html",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Sportskeeda: why Brookhaven RP is popular",
+     "url": "https://sportskeeda.com/roblox-news/what-popular-roblox-game-2024",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoStats: Top Roblox games, November 2026",
+     "url": "https://rostats.io/charts/2026-11",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoWatcher: why most top-100 games fade within a year",
+     "url": "https://rowatcher.com/news/the-lifespan-of-a-hit-why-90-of-roblox-s-top-100-games-fade-within-a-year",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "game-study"
+   ]
+  },
+  {
+   "key": "brookhaven-why",
+   "book": "fp-brookhaven",
+   "title": "Brookhaven RP: why it's on top",
+   "summary": "It's a stage, not a game: players and their friends bring the content, so it never runs out.",
+   "body": "It's a stage, not a game: players and their friends bring the content, so it never runs out.\n- No progression means nothing to finish and nothing to fall behind on; you can join friends instantly.\n- It doubles as a filming set for short videos, which keeps advertising it for free.\n- Spending is about expression (dream house, cool car), which suits a social space.\n- Lesson: social sandboxes win by tools and places for stories, not by systems.",
+   "category": "research",
+   "status": "inferred",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "GAMES.GG: Brookhaven RP overview",
+     "url": "https://games.gg/brookhaven-rp",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Variety via AOL: Voldex acquires Brookhaven",
+     "url": "https://www.aol.com/top-roblox-game-brookhaven-acquired-152500208.html",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Sportskeeda: why Brookhaven RP is popular",
+     "url": "https://sportskeeda.com/roblox-news/what-popular-roblox-game-2024",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoStats: Top Roblox games, November 2026",
+     "url": "https://rostats.io/charts/2026-11",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoWatcher: why most top-100 games fade within a year",
+     "url": "https://rowatcher.com/news/the-lifespan-of-a-hit-why-90-of-roblox-s-top-100-games-fade-within-a-year",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "game-study"
+   ]
+  },
+  {
+   "key": "blox-fruits-facts",
+   "book": "fp-blox-fruits",
+   "title": "Blox Fruits: how it plays",
+   "summary": "Released Jan 2019 by Gamer Robot Inc.; ~300K players, ~60B+ visits; one of the top earners in 2026.",
+   "body": "Released Jan 2019 by Gamer Robot Inc.; ~300K players, ~60B+ visits; one of the top earners in 2026.\n- An anime-inspired action RPG: eat a fruit, gain its powers, level up across seas of islands, fight bosses.\n- Trading of fruits (added in Update 15, 2022) became central; Race awakenings (2023) added a long progression tail.\n- Big numbered updates are teased weeks ahead; players spike several times over on update day. Its Oct 31 2026 update more than doubled its average.\n- Completable without paying; gamepasses and seasonal rotations drive spending.",
+   "category": "progression",
+   "status": "observed",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "RoWatcher: Blox Fruits timeline",
+     "url": "https://rowatcher.com/news/the-blox-fruits-timeline-from-2019-launch-to-60-billion-visits-in-2026",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoWatcher: What every top-100 game gets right",
+     "url": "https://rowatcher.com/news/what-every-top-100-roblox-game-gets-right-a-design-analysis",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Bloxodes: Roblox in October 2026",
+     "url": "https://bloxodes.com/stats/reports/roblox-october-2026",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoWatcher: highest-earning Roblox games 2026",
+     "url": "https://rowatcher.com/news/the-10-highest-earning-roblox-games-in-2026-and-what-they-mean-for-the-platform",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RblxStat weekly report, 16-22 Nov 2026",
+     "url": "https://rblxstat.com/blog/roblox-weekly-report-2026-11-22",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "game-study"
+   ]
+  },
+  {
+   "key": "blox-fruits-why",
+   "book": "fp-blox-fruits",
+   "title": "Blox Fruits: why it's on top",
+   "summary": "A huge, readable power fantasy with a trading economy and updates treated like holidays.",
+   "body": "A huge, readable power fantasy with a trading economy and updates treated like holidays.\n- The fruit is both a power and a currency, so collecting, trading and fighting reinforce each other.\n- Anticipation is designed: teasers and community votes turn updates into events.\n- Being finishable for free keeps the community big; spending speeds you up rather than gating you.\n- Risk shown in Nov 2026: a slow update pace drains players to faster-moving rivals.",
+   "category": "research",
+   "status": "inferred",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "RoWatcher: Blox Fruits timeline",
+     "url": "https://rowatcher.com/news/the-blox-fruits-timeline-from-2019-launch-to-60-billion-visits-in-2026",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoWatcher: What every top-100 game gets right",
+     "url": "https://rowatcher.com/news/what-every-top-100-roblox-game-gets-right-a-design-analysis",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Bloxodes: Roblox in October 2026",
+     "url": "https://bloxodes.com/stats/reports/roblox-october-2026",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoWatcher: highest-earning Roblox games 2026",
+     "url": "https://rowatcher.com/news/the-10-highest-earning-roblox-games-in-2026-and-what-they-mean-for-the-platform",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RblxStat weekly report, 16-22 Nov 2026",
+     "url": "https://rblxstat.com/blog/roblox-weekly-report-2026-11-22",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "game-study"
+   ]
+  },
+  {
+   "key": "adopt-me-facts",
+   "book": "fp-adopt-me",
+   "title": "Adopt Me!: how it plays",
+   "summary": "Released 2017 (now Uplift Games, a 60+ person studio); ~200K average in Nov 2026; once peaked near 1.9M during a 2020 egg event.",
+   "body": "Released 2017 (now Uplift Games, a 60+ person studio); ~200K average in Nov 2026; once peaked near 1.9M during a 2020 egg event.\n- Hatch and raise pets, decorate a home, roleplay family life.\n- Trading is structural: you can't complete a collection alone.\n- Limited-time themed pets and events create scarcity; near-weekly content with a public roadmap and Discord.\n- Neon / Mega Neon upgrades let long-time players combine pets for a new tier.\n- A free starter pet and populated servers on the first join.",
+   "category": "economy",
+   "status": "observed",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "RoWatcher: why most top-100 games fade within a year",
+     "url": "https://rowatcher.com/news/the-lifespan-of-a-hit-why-90-of-roblox-s-top-100-games-fade-within-a-year",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoWatcher: What every top-100 game gets right",
+     "url": "https://rowatcher.com/news/what-every-top-100-roblox-game-gets-right-a-design-analysis",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RblxStat weekly report, 16-22 Nov 2026",
+     "url": "https://rblxstat.com/blog/roblox-weekly-report-2026-11-22",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoStats: Top Roblox games, November 2026",
+     "url": "https://rostats.io/charts/2026-11",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "game-study"
+   ]
+  },
+  {
+   "key": "adopt-me-why",
+   "book": "fp-adopt-me",
+   "title": "Adopt Me!: why it's on top",
+   "summary": "A collection you can only finish with other people, refreshed by scarcity every few weeks.",
+   "body": "A collection you can only finish with other people, refreshed by scarcity every few weeks.\n- Trading makes every player valuable to every other player.\n- Limited pets turn events into \"now or never\", which pulls lapsed players back.\n- Broad, gentle theme reaches young players and families; a free pet in the first minute hooks them.",
+   "category": "research",
+   "status": "inferred",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "RoWatcher: why most top-100 games fade within a year",
+     "url": "https://rowatcher.com/news/the-lifespan-of-a-hit-why-90-of-roblox-s-top-100-games-fade-within-a-year",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoWatcher: What every top-100 game gets right",
+     "url": "https://rowatcher.com/news/what-every-top-100-roblox-game-gets-right-a-design-analysis",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RblxStat weekly report, 16-22 Nov 2026",
+     "url": "https://rblxstat.com/blog/roblox-weekly-report-2026-11-22",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoStats: Top Roblox games, November 2026",
+     "url": "https://rostats.io/charts/2026-11",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "game-study"
+   ]
+  },
+  {
+   "key": "99-nights-facts",
+   "book": "fp-99-nights",
+   "title": "99 Nights in the Forest: how it plays",
+   "summary": "Released 2025 by Grandma's Favourite Games (a lean team); peaked at 14.2M concurrent; ~150-250K in Nov 2026.",
+   "body": "Released 2025 by Grandma's Favourite Games (a lean team); peaked at 14.2M concurrent; ~150-250K in Nov 2026.\n- Co-op survival horror for up to about 25 players: survive 99 days and nights in a hostile forest.\n- Days last only minutes (gather wood, explore, rescue lost children); nights are survival fights. The campfire is your safe zone and keeps the Deer monster away.\n- Threats escalate night by night (cultists, the Deer); teams split roles: gather, build defenses, scout, rescue.\n- The team kept a strict weekly update cadence early on; lighting and sound carry the horror.",
+   "category": "core-loops",
+   "status": "observed",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "PC Gamer: 99 Nights in the Forest and its developers",
+     "url": "https://www.pcgamer.com/games/survival-crafting/with-a-peak-player-count-of-14-2-million-99-nights-in-the-forest-has-an-audience-other-multiplayer-games-would-kill-for-to-find-these-behemoth-playerbases-you-need-to-be-on-a-platform-like-roblox/",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "GAMES.GG: 99 Nights in the Forest overview",
+     "url": "https://games.gg/zh-Hant/99-nights-in-the-forest/",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "DevForum Creator Spotlight: 99 Nights in the Forest",
+     "url": "https://devforum.roblox.com/t/creator-spotlight-the-story-behind-99-nights-in-the-forest/4036940",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Wikipedia: List of Roblox games",
+     "url": "https://en.wikipedia.org/wiki/List_of_Roblox_games",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RblxStat weekly report, 16-22 Nov 2026",
+     "url": "https://rblxstat.com/blog/roblox-weekly-report-2026-11-22",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "game-study"
+   ]
+  },
+  {
+   "key": "99-nights-why",
+   "book": "fp-99-nights",
+   "title": "99 Nights in the Forest: why it's on top",
+   "summary": "A clear goal (99 nights), short day/night rhythm and a scary signature monster, built for groups.",
+   "body": "A clear goal (99 nights), short day/night rhythm and a scary signature monster, built for groups.\n- Every night is a mini climax; the countdown gives a long arc and natural stopping points.\n- 25-player co-op with natural roles makes friends the best tool.\n- An iconic monster is great for thumbnails, memes and videos.\n- It proved a quality survival game can beat simulators when the atmosphere is strong.",
+   "category": "research",
+   "status": "inferred",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "PC Gamer: 99 Nights in the Forest and its developers",
+     "url": "https://www.pcgamer.com/games/survival-crafting/with-a-peak-player-count-of-14-2-million-99-nights-in-the-forest-has-an-audience-other-multiplayer-games-would-kill-for-to-find-these-behemoth-playerbases-you-need-to-be-on-a-platform-like-roblox/",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "GAMES.GG: 99 Nights in the Forest overview",
+     "url": "https://games.gg/zh-Hant/99-nights-in-the-forest/",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "DevForum Creator Spotlight: 99 Nights in the Forest",
+     "url": "https://devforum.roblox.com/t/creator-spotlight-the-story-behind-99-nights-in-the-forest/4036940",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Wikipedia: List of Roblox games",
+     "url": "https://en.wikipedia.org/wiki/List_of_Roblox_games",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RblxStat weekly report, 16-22 Nov 2026",
+     "url": "https://rblxstat.com/blog/roblox-weekly-report-2026-11-22",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "game-study"
+   ]
+  },
+  {
+   "key": "rivals-facts",
+   "book": "fp-rivals",
+   "title": "RIVALS: how it plays",
+   "summary": "Released June 2024 by Nosniy Games; ~150-300K players; among the highest earners (est. $1.7M+/month, more in other estimates).",
+   "body": "Released June 2024 by Nosniy Games; ~150-300K players; among the highest earners (est. $1.7M+/month, more in other estimates).\n- 1v1 up to 5v5 arena duels: step on a duel pad, first to 5 rounds wins.\n- Earn keys by playing to unlock weapons and skins; contracts and a battle pass give extra goals.\n- Nothing sold affects combat; monetization is cosmetics only.",
+   "category": "combat",
+   "status": "observed",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "RoWatcher: RIVALS",
+     "url": "https://rowatcher.com/games/6035872082",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoLearn case study: RIVALS",
+     "url": "https://rolearn.dev/case-studies/fps-rivals-competitive-shooter-growth",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RIVALS game page",
+     "url": "https://roblox.com/games/17625359962",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoWatcher: highest-earning Roblox games 2026",
+     "url": "https://rowatcher.com/news/the-10-highest-earning-roblox-games-in-2026-and-what-they-mean-for-the-platform",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RblxStat weekly report, 16-22 Nov 2026",
+     "url": "https://rblxstat.com/blog/roblox-weekly-report-2026-11-22",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "game-study"
+   ]
+  },
+  {
+   "key": "rivals-why",
+   "book": "fp-rivals",
+   "title": "RIVALS: why it's on top",
+   "summary": "Skill-based, fast and fair: a classic FPS that trusts players, with cosmetic spending only.",
+   "body": "Skill-based, fast and fair: a classic FPS that trusts players, with cosmetic spending only.\n- Duel pads mean zero queue friction: you're fighting within seconds of joining.\n- First-to-5 rounds are short and replayable.\n- Cosmetic-only spending keeps matches fair, which keeps competitive players (and their spending) around.\n- Lesson: competitive games should never sell power.",
+   "category": "research",
+   "status": "inferred",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "RoWatcher: RIVALS",
+     "url": "https://rowatcher.com/games/6035872082",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoLearn case study: RIVALS",
+     "url": "https://rolearn.dev/case-studies/fps-rivals-competitive-shooter-growth",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RIVALS game page",
+     "url": "https://roblox.com/games/17625359962",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoWatcher: highest-earning Roblox games 2026",
+     "url": "https://rowatcher.com/news/the-10-highest-earning-roblox-games-in-2026-and-what-they-mean-for-the-platform",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RblxStat weekly report, 16-22 Nov 2026",
+     "url": "https://rblxstat.com/blog/roblox-weekly-report-2026-11-22",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "game-study"
+   ]
+  },
+  {
+   "key": "dandys-world-facts",
+   "book": "fp-dandys-world",
+   "title": "Dandy's World: how it plays",
+   "summary": "Released 2024 by BlushCrunch Studio (created by Qwelver); 1.0 launched 20 Nov 2026 and set a new record (~800K); ~140K typical.",
+   "body": "Released 2024 by BlushCrunch Studio (created by Qwelver); 1.0 launched 20 Nov 2026 and set a new record (~800K); ~140K typical.\n- Mascot horror: you play as one of many \"Toons\" (not your avatar), each with its own abilities, while escaping floors of a building by powering machines and avoiding corrupted Twisteds.\n- Task-based tension instead of jump scares; deep lore that fans theorize about.\n- Big events (Easter, Halloween, the 1.0 launch) drive peaks; earlier peak was ~875K during its first Easter event.",
+   "category": "core-loops",
+   "status": "observed",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "DevForum Creator Spotlight: Dandy's World",
+     "url": "https://devforum.roblox.com/t/creator-spotlight-how-qwelver-dreamed-up-dandy’s-world/3639226",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Ant Games: why Dandy's World got popular",
+     "url": "https://ant-games-pages.pages.dev/blog/news/why-did-dandys-world-get-popular",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RblxStat weekly report, 16-22 Nov 2026",
+     "url": "https://rblxstat.com/blog/roblox-weekly-report-2026-11-22",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Endgame Tools: most played, 18 Nov 2026",
+     "url": "https://endgametools.com/en/roblox/charts",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "game-study"
+   ]
+  },
+  {
+   "key": "dandys-world-why",
+   "book": "fp-dandys-world",
+   "title": "Dandy's World: why it's on top",
+   "summary": "Lovable characters + lore + co-op tasks, with launches treated as big events.",
+   "body": "Lovable characters + lore + co-op tasks, with launches treated as big events.\n- Characters with personality are what people draw, meme and theorize about: free marketing that lasts.\n- Picking a Toon is a collection and a playstyle choice at once.\n- Task pressure (machines, timers) is replayable horror that doesn't rely on one scare.\n- A clear \"1.0\" milestone gave lapsed players a reason to return all at once.",
+   "category": "research",
+   "status": "inferred",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "DevForum Creator Spotlight: Dandy's World",
+     "url": "https://devforum.roblox.com/t/creator-spotlight-how-qwelver-dreamed-up-dandy’s-world/3639226",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Ant Games: why Dandy's World got popular",
+     "url": "https://ant-games-pages.pages.dev/blog/news/why-did-dandys-world-get-popular",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RblxStat weekly report, 16-22 Nov 2026",
+     "url": "https://rblxstat.com/blog/roblox-weekly-report-2026-11-22",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Endgame Tools: most played, 18 Nov 2026",
+     "url": "https://endgametools.com/en/roblox/charts",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "game-study"
+   ]
+  },
+  {
+   "key": "mm2-facts",
+   "book": "fp-mm2",
+   "title": "Murder Mystery 2: how it plays",
+   "summary": "Released 2014 by Nikilis; still ~100-200K players; ~32B visits.",
+   "body": "Released 2014 by Nikilis; still ~100-200K players; ~32B visits.\n- Short rounds with hidden roles: one murderer, one sheriff, everyone else innocent.\n- Knife and gun cosmetics with a trading scene; yearly Halloween and Christmas updates.",
+   "category": "core-loops",
+   "status": "observed",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Niche Gamer: why MM2 still pulls in millions",
+     "url": "https://nichegamer.com/mm2-on-roblox-and-why-it-still-pulls-in-millions",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoWatcher: What every top-100 game gets right",
+     "url": "https://rowatcher.com/news/what-every-top-100-roblox-game-gets-right-a-design-analysis",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoWatcher: why most top-100 games fade within a year",
+     "url": "https://rowatcher.com/news/the-lifespan-of-a-hit-why-90-of-roblox-s-top-100-games-fade-within-a-year",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RblxStat: most played right now",
+     "url": "https://rblxstat.com/lists/most-played-roblox-games",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RblxStat weekly report, 16-22 Nov 2026",
+     "url": "https://rblxstat.com/blog/roblox-weekly-report-2026-11-22",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "game-study"
+   ]
+  },
+  {
+   "key": "mm2-why",
+   "book": "fp-mm2",
+   "title": "Murder Mystery 2: why it's on top",
+   "summary": "Hidden roles make every round a new social story, and short rounds make \"one more\" easy.",
+   "body": "Hidden roles make every round a new social story, and short rounds make \"one more\" easy.\n- Simple to read, deep in mind games; skill doesn't expire between updates.\n- Cosmetic collecting and trading add long-term goals on top of round play.\n- Seasonal traditions reliably bring old players back.\n- Even veterans swing: in one Nov 2026 week it fell 61% after an update, then events usually pull it back.",
+   "category": "research",
+   "status": "inferred",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Niche Gamer: why MM2 still pulls in millions",
+     "url": "https://nichegamer.com/mm2-on-roblox-and-why-it-still-pulls-in-millions",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoWatcher: What every top-100 game gets right",
+     "url": "https://rowatcher.com/news/what-every-top-100-roblox-game-gets-right-a-design-analysis",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoWatcher: why most top-100 games fade within a year",
+     "url": "https://rowatcher.com/news/the-lifespan-of-a-hit-why-90-of-roblox-s-top-100-games-fade-within-a-year",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RblxStat: most played right now",
+     "url": "https://rblxstat.com/lists/most-played-roblox-games",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RblxStat weekly report, 16-22 Nov 2026",
+     "url": "https://rblxstat.com/blog/roblox-weekly-report-2026-11-22",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "game-study"
+   ]
+  },
+  {
+   "key": "steal-a-brainrot-facts",
+   "book": "fp-steal-a-brainrot",
+   "title": "Steal a Brainrot: how it plays",
+   "summary": "Released May 2025 by SpyderSammy / BRAZILIAN SPYDER; peaked above 20M concurrent in a 2025 rivalry weekend with Grow a Garden; still among the most played in late 2026 (~74B visits).",
+   "body": "Released May 2025 by SpyderSammy / BRAZILIAN SPYDER; peaked above 20M concurrent in a 2025 rivalry weekend with Grow a Garden; still among the most played in late 2026 (~74B visits).\n- Buy meme characters (\"brainrots\") off a conveyor or steal them from other players' bases (like capture the flag); they earn passive income at your base.\n- A base lock button defends against theft for a short time; troll gear and cosmetics are sold.\n- Rare variants (golden and others) give status and more income; the roster follows what's trending on TikTok.\n- Criticized as pay-to-win because the best characters are mostly bought.",
+   "category": "core-loops",
+   "status": "observed",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Wikipedia: Steal a Brainrot",
+     "url": "https://en.wikipedia.org/wiki/Steal_a_Brainrot",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoWatcher: how Roblox became TikTok's gaming mirror",
+     "url": "https://rowatcher.com/news/from-brainrot-to-skibidi-how-roblox-became-tiktok-s-gaming-mirror",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Kotaku: Steal a Brainrot",
+     "url": "https://kotaku.com/steal-a-brainrot-roblox-empire-review-popular-memes-1851787027",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RblxStat: most played right now",
+     "url": "https://rblxstat.com/lists/most-played-roblox-games",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "game-study"
+   ]
+  },
+  {
+   "key": "steal-a-brainrot-why",
+   "book": "fp-steal-a-brainrot",
+   "title": "Steal a Brainrot: why it's on top",
+   "summary": "It turned idle income into a social heist and fed it with whatever meme is trending.",
+   "body": "It turned idle income into a social heist and fed it with whatever meme is trending.\n- Stealing creates rivalry, revenge and stories, which is far more shareable than idling.\n- A constantly refreshed roster tied to TikTok trends makes it feel current every week.\n- Its skeleton spawned the whole \"Steal a ___\" genre (see Steal An Egg).\n- Watch-out: aggressive monetization drew criticism; copy the tension, not the pay-to-win.",
+   "category": "research",
+   "status": "inferred",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Wikipedia: Steal a Brainrot",
+     "url": "https://en.wikipedia.org/wiki/Steal_a_Brainrot",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoWatcher: how Roblox became TikTok's gaming mirror",
+     "url": "https://rowatcher.com/news/from-brainrot-to-skibidi-how-roblox-became-tiktok-s-gaming-mirror",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Kotaku: Steal a Brainrot",
+     "url": "https://kotaku.com/steal-a-brainrot-roblox-empire-review-popular-memes-1851787027",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RblxStat: most played right now",
+     "url": "https://rblxstat.com/lists/most-played-roblox-games",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "game-study"
+   ]
+  },
+  {
+   "key": "grow-a-garden-facts",
+   "book": "fp-grow-a-garden",
+   "title": "Grow a Garden: how it plays",
+   "summary": "2025's record breaker (about 22M concurrent in Aug 2025); a sequel, Grow a Garden 2, exists in 2026.",
+   "body": "2025's record breaker (about 22M concurrent in Aug 2025); a sequel, Grow a Garden 2, exists in 2026.\n- Plant seeds, grow and harvest crops, sell for money, buy rarer seeds; crops can gain mutations that multiply value.\n- Weather events (some server-wide) boost growth or apply mutations; limited-time event weather adds rare ones.\n- Weekly Saturday updates, usually preceded by \"Admin Abuse\": the developers trigger special weather, restock rare items and spawn unusual things live.",
+   "category": "retention",
+   "status": "observed",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Sportskeeda: Grow a Garden Admin Abuse timing",
+     "url": "https://www.sportskeeda.com/roblox-news/when-admin-abuse-start-grow-garden",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "GINX: weather events in Grow a Garden",
+     "url": "https://www.ginx.tv/en/weather-events-grow-a-garden",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Beebom: Admin Abuse helps short term, hurts long term",
+     "url": "https://beebom.com/admin-abuse-might-save-dying-roblox-games-but-hurts-them-in-the-long-run/amp/",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Wikipedia: List of Roblox games",
+     "url": "https://en.wikipedia.org/wiki/List_of_Roblox_games",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "game-study"
+   ]
+  },
+  {
+   "key": "grow-a-garden-why",
+   "book": "fp-grow-a-garden",
+   "title": "Grow a Garden: why it's on top",
+   "summary": "A calm farming loop made into a weekly live show.",
+   "body": "A calm farming loop made into a weekly live show.\n- Shop restocks and weather turn waiting into a reason to check in often.\n- Admin Abuse makes the update itself an event: everyone floods in at the same time, which also pushes the game up the charts on update day.\n- Mutations multiply value, so a common plant can become a jackpot: easy hope for every player.\n- Warning from commentators: if live events become the only time worth playing, regular play feels empty between them.",
+   "category": "research",
+   "status": "inferred",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Sportskeeda: Grow a Garden Admin Abuse timing",
+     "url": "https://www.sportskeeda.com/roblox-news/when-admin-abuse-start-grow-garden",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "GINX: weather events in Grow a Garden",
+     "url": "https://www.ginx.tv/en/weather-events-grow-a-garden",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Beebom: Admin Abuse helps short term, hurts long term",
+     "url": "https://beebom.com/admin-abuse-might-save-dying-roblox-games-but-hurts-them-in-the-long-run/amp/",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Wikipedia: List of Roblox games",
+     "url": "https://en.wikipedia.org/wiki/List_of_Roblox_games",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "game-study"
+   ]
+  },
+  {
+   "key": "m-steal-defend",
+   "book": "cat-core-loops",
+   "title": "Steal-and-defend base loop",
+   "summary": "Players earn from things stored at their base; others can raid and carry them away; owners can defend for a short time.",
+   "body": "Seen in: Steal a Brainrot, Steal An Egg (front page, late November 2026).\n\n### Problem it solves\nIdle/tycoon loops get boring alone. Theft adds rivalry, risk and stories between players.\n\n### When to use it\nCollect-and-earn games with persistent bases; best with 8-20 players per server.\n\n### Logic / pseudocode\nServer owns all items. Item at base -> income tick. Thief interacts (proximity prompt, server-validated distance) -> item attaches to thief, thief slowed.\nThief reaches own base -> ownership transfers. Thief hit/tripped -> item drops at position for N s, then returns home.\nOwner presses Lock -> base barrier for L s, cooldown C.\n\n### Configuration\ncarry slow 20-40%; lock 30-60 s with longer cooldown; drop timeout ~10 s; protect very new players (first X minutes).\n\n### Failure modes / edge cases\nGriefing of new players; teaming against one player; players leaving mid-carry (return item); base camping.\n\n### Security\nAll ownership changes on the server; never trust client 'I reached base'; rate-limit steal prompts; validate distance every step.\n\n### Tests\nSteal and deliver; steal and get hit (drop + return); lock blocks entry; leaving mid-carry returns the item; new-player protection.\n\n### Adapting to other genres\nTreasure raiding (pirates), lab sabotage, farm raids; the verb can change, the risk structure stays.\n\n### Limitations\nCan feel punishing; offer protection windows and a comeback catch-up for robbed players.",
+   "category": "core-loops",
+   "status": "inferred",
+   "kind": "mechanic",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Wikipedia: Steal a Brainrot",
+     "url": "https://en.wikipedia.org/wiki/Steal_a_Brainrot",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Player.One: Steal An Egg beating the biggest games",
+     "url": "https://www.player.one/robloxs-steal-egg-beating-some-platforms-biggest-games-164086",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Allthings.how: bat and bear traps in Steal An Egg",
+     "url": "https://allthings.how/how-to-use-the-bat-and-bear-traps-in-steal-an-egg-roblox/",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "mechanic"
+   ]
+  },
+  {
+   "key": "m-carry-risk",
+   "book": "cat-core-loops",
+   "title": "Risky carry-back run",
+   "summary": "The reward only counts once you bring it home; you can lose it on the way.",
+   "body": "Seen in: Steal An Egg (front page, late November 2026).\n\n### Problem it solves\nTurns a click into a tense trip with a decision: go now or grab one more?\n\n### Logic / pseudocode\nPick up -> item welded to player, speed penalty scales with item size/value. Delivered at base -> banked. Damaged/trapped -> dropped.\n\n### Configuration\nPenalty by item weight; bigger = slower = riskier = more income.\n\n### Failure modes / edge cases\nToo punishing early; tune so the first runs nearly always succeed.\n\n### Security\nServer tracks carrier and position; delivery checked server-side.\n\n### Tests\nDelivery banks once; drop on hit; no double delivery via lag.",
+   "category": "core-loops",
+   "status": "inferred",
+   "kind": "mechanic",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "TechWiser: Steal an Egg beginner guide",
+     "url": "https://techwiser.com/steal-an-egg-beginner-guide/",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Allthings.how: bat and bear traps in Steal An Egg",
+     "url": "https://allthings.how/how-to-use-the-bat-and-bear-traps-in-steal-an-egg-roblox/",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "mechanic"
+   ]
+  },
+  {
+   "key": "m-passive-income",
+   "book": "cat-economy",
+   "title": "Collected creatures earn while you're away",
+   "summary": "Every collected creature/item produces money per second at your base, including offline (capped).",
+   "body": "Seen in: Steal An Egg, Throw Food For Animals, Steal a Brainrot (front page, late November 2026).\n\n### Problem it solves\nGives a Day-1 reason to return and a sense of growth even when you're not playing.\n\n### Logic / pseudocode\nincome/s = sum(item.rate * mutation_mult * level_mult). On rejoin: offline = min(elapsed, cap) * rate * offline_factor; show a 'while you were away' popup.\n\n### Configuration\noffline cap 4-12 h; offline factor 25-50%; bigger cap as a gamepass is common.\n\n### Failure modes / edge cases\nInflation runs away: prices must scale faster than income; big numbers need suffix formatting.\n\n### Security\nCompute offline earnings from server timestamps saved in DataStore, never client time.\n\n### Tests\nOffline cap respected; clock change on device has no effect; popup shows the right amount.",
+   "category": "economy",
+   "status": "inferred",
+   "kind": "mechanic",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Pro Game Guides: Throw Food for Animals",
+     "url": "https://progameguides.com/roblox/complete-throw-food-for-animals-beginners-guide-roblox/",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "GAMES.GG: Steal An Egg overview",
+     "url": "https://games.gg/steal-an-egg/",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Wikipedia: Steal a Brainrot",
+     "url": "https://en.wikipedia.org/wiki/Steal_a_Brainrot",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "mechanic"
+   ]
+  },
+  {
+   "key": "m-stat-gates-zones",
+   "book": "cat-progression",
+   "title": "Train a stat to reach the next zone",
+   "summary": "One visible stat (speed, throw distance) decides which zone/biome you can reach; later zones hold better rewards.",
+   "body": "Seen in: Throw Food For Animals, Steal An Egg (front page, late November 2026).\n\n### Problem it solves\nMakes progress physical and visible: you literally go further.\n\n### Logic / pseudocode\nTrain action (treadmill, pull-up bar) -> stat += per_level. Zone k requires stat >= threshold[k]. Reward tables per zone.\n\n### Configuration\n15-17 zones in Throw Food For Animals; thresholds roughly geometric; let players see the next threshold.\n\n### Failure modes / edge cases\nGrind walls between zones; add boosts/events so walls feel climbable.\n\n### Security\nServer owns the stat; training rate limited server-side.\n\n### Tests\nCan't reach zone k below threshold; training increments correctly; threshold UI matches.",
+   "category": "progression",
+   "status": "inferred",
+   "kind": "mechanic",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Bloxodes: Throw Food for Animals beginner guide",
+     "url": "https://bloxodes.com/articles/throw-food-for-animals-beginners-guide",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "AxeeTech: Throw Food For Animals guide (Nov 2026)",
+     "url": "https://axeetech.com/?p=120541",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "TechWiser: Steal an Egg beginner guide",
+     "url": "https://techwiser.com/steal-an-egg-beginner-guide/",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "mechanic"
+   ]
+  },
+  {
+   "key": "m-fuse",
+   "book": "cat-loot",
+   "title": "Fuse three identical items into a higher rarity",
+   "summary": "Three of the same creature/item combine into one of the next rarity tier.",
+   "body": "Seen in: Steal An Egg, Adopt Me! (front page, late November 2026).\n\n### Problem it solves\nTurns duplicates into progress, so bad luck still moves you forward.\n\n### Logic / pseudocode\nMachine checks 3 items with same id+tier (server inventory) -> remove 3 -> add 1 of tier+1 (optional luck roll for a bonus).\n\n### Configuration\n3:1 is common; Adopt Me! style needs 4 for Neon; optional fail chance hurts trust, avoid it.\n\n### Failure modes / edge cases\nDuping exploits; partial removal on errors. Make it one atomic server operation.\n\n### Security\nSingle server transaction; save immediately after.\n\n### Tests\nExactly 3 removed, 1 added; can't fuse mixed tiers; error mid-fuse changes nothing.",
+   "category": "loot",
+   "status": "inferred",
+   "kind": "mechanic",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "TechWiser: Steal an Egg beginner guide",
+     "url": "https://techwiser.com/steal-an-egg-beginner-guide/",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoWatcher: why most top-100 games fade within a year",
+     "url": "https://rowatcher.com/news/the-lifespan-of-a-hit-why-90-of-roblox-s-top-100-games-fade-within-a-year",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "mechanic"
+   ]
+  },
+  {
+   "key": "m-night-boost",
+   "book": "cat-retention",
+   "title": "Timed server-wide boost (night multiplier)",
+   "summary": "During a recurring window (e.g. night), growth or drop rates jump for everyone in the server.",
+   "body": "Seen in: Steal An Egg, Grow a Garden (front page, late November 2026).\n\n### Problem it solves\nGives players a reason to stay or to come back at a specific time.\n\n### Logic / pseudocode\nServer clock cycle; during window multiply growth/drop rate; show a countdown to the next window.\n\n### Configuration\nSteal An Egg grows eggs much faster at night (~30x); windows of a few minutes keep it special.\n\n### Failure modes / edge cases\nPlayers AFK only during windows; keep base progress meaningful.\n\n### Tests\nMultiplier applies only in window; countdown accurate after server restarts.",
+   "category": "retention",
+   "status": "inferred",
+   "kind": "mechanic",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Allthings.how: Steal An Egg hidden mechanics",
+     "url": "https://allthings.how/steal-an-egg-every-hidden-secret-worth-knowing-roblox/",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "GINX: weather events in Grow a Garden",
+     "url": "https://www.ginx.tv/en/weather-events-grow-a-garden",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "mechanic"
+   ]
+  },
+  {
+   "key": "m-server-luck",
+   "book": "cat-monetization",
+   "title": "Buy a boost for the whole server",
+   "summary": "One player buys a luck/speed boost that applies to everyone in the server for a while.",
+   "body": "Seen in: Throw Food For Animals (front page, late November 2026).\n\n### Problem it solves\nMakes spending social and visible instead of pay-to-win; others thank the buyer.\n\n### Logic / pseudocode\nPurchase (developer product) -> server flag luck_mult for D minutes -> banner 'Name boosted the server!' -> stacks extend time, not power.\n\n### Configuration\n2x luck for 15-30 min; extend duration on repeat buys; cap stacking.\n\n### Failure modes / edge cases\nPlayers server-hop to boosted servers (fine, it fills them) or wait for others to pay.\n\n### Security\nGrant only from ProcessReceipt; idempotent receipts.\n\n### Tests\nBoost applies to all, expires on time, receipt processed once.",
+   "category": "monetization",
+   "status": "inferred",
+   "kind": "mechanic",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "AxeeTech: Throw Food For Animals guide (Nov 2026)",
+     "url": "https://axeetech.com/?p=120541",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "mechanic"
+   ]
+  },
+  {
+   "key": "m-day-night-survival",
+   "book": "cat-core-loops",
+   "title": "Short days, dangerous nights, safe light",
+   "summary": "Gather during short days; survive escalating nights near a light source that keeps the monster away.",
+   "body": "Seen in: 99 Nights in the Forest (front page, late November 2026).\n\n### Problem it solves\nA rhythm of calm then pressure gives every few minutes a climax and a natural goal (survive N nights).\n\n### Logic / pseudocode\nCycle: day (gather/explore) -> night (threat AI hunts outside the safe radius) -> difficulty(night) rises. Fuel keeps the safe radius alive.\n\n### Configuration\nDays of a few minutes; safe radius depends on fuel; threats scale with night number and player count.\n\n### Failure modes / edge cases\nOne player can doom a team (protect with roles); late nights too hard for small groups (scale by players).\n\n### Tests\nMonster never enters a lit radius; difficulty curve per night; fuel burn rate.",
+   "category": "core-loops",
+   "status": "inferred",
+   "kind": "mechanic",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "GAMES.GG: 99 Nights in the Forest overview",
+     "url": "https://games.gg/zh-Hant/99-nights-in-the-forest/",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "PC Gamer: 99 Nights in the Forest and its developers",
+     "url": "https://www.pcgamer.com/games/survival-crafting/with-a-peak-player-count-of-14-2-million-99-nights-in-the-forest-has-an-audience-other-multiplayer-games-would-kill-for-to-find-these-behemoth-playerbases-you-need-to-be-on-a-platform-like-roblox/",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "mechanic"
+   ]
+  },
+  {
+   "key": "m-duel-pads",
+   "book": "cat-combat",
+   "title": "Step-on duel pads, first to five",
+   "summary": "Players start a match instantly by standing on a pad; short first-to-5 rounds.",
+   "body": "Seen in: RIVALS (front page, late November 2026).\n\n### Problem it solves\nRemoves queue friction: fighting within seconds of joining.\n\n### Logic / pseudocode\nPads A/B; when both occupied -> countdown -> arena instance -> rounds until a side reaches 5 -> return to lobby with keys earned.\n\n### Configuration\n1v1 to 5v5 pads; 3-5 s countdown; keys per match win/loss.\n\n### Security\nHit validation on the server (raycast checks, rate limits); anti-teleport.\n\n### Tests\nBoth pads occupied starts once; leaver handling; score to 5 ends match.",
+   "category": "combat",
+   "status": "inferred",
+   "kind": "mechanic",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "RIVALS game page",
+     "url": "https://roblox.com/games/17625359962",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoWatcher: RIVALS",
+     "url": "https://rowatcher.com/games/6035872082",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "mechanic"
+   ]
+  },
+  {
+   "key": "m-cosmetic-only",
+   "book": "cat-monetization",
+   "title": "Sell looks, never power (competitive games)",
+   "summary": "Monetize with skins, crates and passes that don't change stats; earn keys by playing.",
+   "body": "Seen in: RIVALS, Murder Mystery 2 (front page, late November 2026).\n\n### Problem it solves\nKeeps matches fair, which keeps competitive players (and spenders) long-term.\n\n### Logic / pseudocode\nWeapon stats fixed per weapon; skins only change visuals/effects; keys earned by play open crates; battle pass for goals.\n\n### Failure modes / edge cases\nOdds must be disclosed; no gameplay advantage from visual effects (hit boxes stay identical).\n\n### Tests\nSkins don't change damage/hitbox; crate odds sum to 100% and are shown.",
+   "category": "monetization",
+   "status": "inferred",
+   "kind": "mechanic",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "RoLearn case study: RIVALS",
+     "url": "https://rolearn.dev/case-studies/fps-rivals-competitive-shooter-growth",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoWatcher: highest-earning Roblox games 2026",
+     "url": "https://rowatcher.com/news/the-10-highest-earning-roblox-games-in-2026-and-what-they-mean-for-the-platform",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Niche Gamer: why MM2 still pulls in millions",
+     "url": "https://nichegamer.com/mm2-on-roblox-and-why-it-still-pulls-in-millions",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "mechanic"
+   ]
+  },
+  {
+   "key": "m-admin-live-event",
+   "book": "cat-retention",
+   "title": "Live developer event before each update",
+   "summary": "Before a weekly update, developers trigger rare weather, restocks and spawns live for everyone.",
+   "body": "Seen in: Grow a Garden (front page, late November 2026).\n\n### Problem it solves\nConcentrates players at one time (good for the charts and for the update launch).\n\n### Logic / pseudocode\nAdmin panel (developer-only, server-checked) to start event weather/restock/spawn; announce time in-game and on Discord; then ship the update.\n\n### Configuration\n30-60 minutes; same weekday/time each week.\n\n### Failure modes / edge cases\nIf regular play feels worthless outside events, retention suffers between them.\n\n### Security\nAdmin commands only for listed developer user ids, checked on the server; log every use.\n\n### Tests\nNon-admins can't trigger; effects end on time.",
+   "category": "retention",
+   "status": "inferred",
+   "kind": "mechanic",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Sportskeeda: Grow a Garden Admin Abuse timing",
+     "url": "https://www.sportskeeda.com/roblox-news/when-admin-abuse-start-grow-garden",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Beebom: Admin Abuse helps short term, hurts long term",
+     "url": "https://beebom.com/admin-abuse-might-save-dying-roblox-games-but-hurts-them-in-the-long-run/amp/",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "mechanic"
+   ]
+  },
+  {
+   "key": "m-weather-mutations",
+   "book": "cat-rng",
+   "title": "Server-wide weather that mutates items",
+   "summary": "Random or scheduled weather affects all players and can add value-multiplying mutations.",
+   "body": "Seen in: Grow a Garden (front page, late November 2026).\n\n### Problem it solves\nAdds surprise and jackpots to a calm loop; gives a reason to be online when it happens.\n\n### Logic / pseudocode\nWeather scheduler -> active weather -> per tick chance to apply mutation to exposed items (mult value, visual tag).\n\n### Configuration\nSeveral standard weathers + rare event ones; mutation multipliers 2x-50x.\n\n### Tests\nProbabilities over many ticks; mutation stacking rules; weather persists across server restart rules.",
+   "category": "rng",
+   "status": "inferred",
+   "kind": "mechanic",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "GINX: weather events in Grow a Garden",
+     "url": "https://www.ginx.tv/en/weather-events-grow-a-garden",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "mechanic"
+   ]
+  },
+  {
+   "key": "m-hidden-roles",
+   "book": "cat-core-loops",
+   "title": "Hidden roles in short rounds",
+   "summary": "Each round secretly assigns one hunter, one protector and everyone else; short rounds.",
+   "body": "Seen in: Murder Mystery 2 (front page, late November 2026).\n\n### Problem it solves\nCreates a new social story every few minutes with tiny content needs.\n\n### Logic / pseudocode\nRound start -> secret role assignment (server) -> roles' tools -> win conditions -> lobby. Role chances can be boosted by passes (careful).\n\n### Failure modes / edge cases\nTeamers sharing roles via voice/Discord; leavers; spawn camping.\n\n### Security\nRoles never sent to other clients; validate kills server-side.\n\n### Tests\nExactly one of each special role; win conditions; role secrecy.",
+   "category": "core-loops",
+   "status": "inferred",
+   "kind": "mechanic",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Niche Gamer: why MM2 still pulls in millions",
+     "url": "https://nichegamer.com/mm2-on-roblox-and-why-it-still-pulls-in-millions",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "mechanic"
+   ]
+  },
+  {
+   "key": "m-trading",
+   "book": "cat-economy",
+   "title": "Trading as part of progression",
+   "summary": "Players can trade items safely; some collections can only be completed through trade.",
+   "body": "Seen in: Adopt Me!, Blox Fruits, Murder Mystery 2 (front page, late November 2026).\n\n### Problem it solves\nMakes every player valuable to others and creates a long-lived player economy.\n\n### Logic / pseudocode\nTrade window: both add items -> both confirm -> 5 s countdown -> server re-verifies ownership -> atomic swap -> save both.\n\n### Configuration\nAccount-age or level minimum to trade; trade cooldowns; value hints.\n\n### Failure modes / edge cases\nScams (last-second swaps), duping on crashes, real-money trading.\n\n### Security\nAtomic server swap with ownership re-check; lock items during trade; full trade log.\n\n### Tests\nSwap is atomic; cancel mid-way returns everything; can't trade items you no longer own.",
+   "category": "economy",
+   "status": "inferred",
+   "kind": "mechanic",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "RoWatcher: why most top-100 games fade within a year",
+     "url": "https://rowatcher.com/news/the-lifespan-of-a-hit-why-90-of-roblox-s-top-100-games-fade-within-a-year",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoWatcher: Blox Fruits timeline",
+     "url": "https://rowatcher.com/news/the-blox-fruits-timeline-from-2019-launch-to-60-billion-visits-in-2026",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoWatcher: What every top-100 game gets right",
+     "url": "https://rowatcher.com/news/what-every-top-100-roblox-game-gets-right-a-design-analysis",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "mechanic"
+   ]
+  },
+  {
+   "key": "m-collection-index",
+   "book": "cat-loot",
+   "title": "Collection index with payouts and variants",
+   "summary": "A book of everything you can collect, with rewards for completing entries and rare variants (sizes, mutations, golden).",
+   "body": "Seen in: Steal An Egg, Throw Food For Animals, Steal a Brainrot (front page, late November 2026).\n\n### Problem it solves\nGives a long-term goal and a reason to keep the common stuff.\n\n### Logic / pseudocode\nIndex[species][variant] = discovered; first discovery pays out; full page bonus; show silhouettes of undiscovered entries.\n\n### Tests\nFirst discovery pays once; silhouettes hide names until found.",
+   "category": "loot",
+   "status": "inferred",
+   "kind": "mechanic",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Allthings.how: Steal An Egg hidden mechanics",
+     "url": "https://allthings.how/steal-an-egg-every-hidden-secret-worth-knowing-roblox/",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "AxeeTech: Throw Food For Animals guide (Nov 2026)",
+     "url": "https://axeetech.com/?p=120541",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoWatcher: how Roblox became TikTok's gaming mirror",
+     "url": "https://rowatcher.com/news/from-brainrot-to-skibidi-how-roblox-became-tiktok-s-gaming-mirror",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "mechanic"
+   ]
+  },
+  {
+   "key": "m-counter-tools",
+   "book": "cat-combat",
+   "title": "Counter-play items that make carriers drop loot",
+   "summary": "Cheap tools (bats, traps) let defenders force a thief to drop what they carry.",
+   "body": "Seen in: Steal An Egg (front page, late November 2026).\n\n### Problem it solves\nGives defenders agency, so stealing is a contest, not a free win.\n\n### Logic / pseudocode\nBat hit or trap contact -> carrier stunned S s, carried item dropped at position.\n\n### Configuration\nTrap hold ~5 s; trap limits per player; cooldowns.\n\n### Security\nHit checks on the server; trap ownership and limits server-side.\n\n### Tests\nDrop on hit; trap limit; can't trap your own team.",
+   "category": "combat",
+   "status": "inferred",
+   "kind": "mechanic",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Allthings.how: bat and bear traps in Steal An Egg",
+     "url": "https://allthings.how/how-to-use-the-bat-and-bear-traps-in-steal-an-egg-roblox/",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "mechanic"
+   ]
+  },
+  {
+   "key": "m-character-roster",
+   "book": "cat-mechanics",
+   "title": "Play as unlockable characters with abilities",
+   "summary": "Instead of the avatar, players pick a character with its own stats/abilities; unlocking more is a goal.",
+   "body": "Seen in: Dandy's World (front page, late November 2026).\n\n### Problem it solves\nEach character is a playstyle and a collectible; distinct characters drive fan art and theories.\n\n### Logic / pseudocode\nCharacter select -> apply rig/abilities -> per-character stats; unlock by currency/achievements.\n\n### Tests\nAbilities apply/remove on swap; locked characters can't be picked.",
+   "category": "mechanics",
+   "status": "inferred",
+   "kind": "mechanic",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "DevForum Creator Spotlight: Dandy's World",
+     "url": "https://devforum.roblox.com/t/creator-spotlight-how-qwelver-dreamed-up-dandy’s-world/3639226",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Ant Games: why Dandy's World got popular",
+     "url": "https://ant-games-pages.pages.dev/blog/news/why-did-dandys-world-get-popular",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "mechanic"
+   ]
+  },
+  {
+   "key": "m-update-holiday",
+   "book": "cat-retention",
+   "title": "Updates as holidays (teasers, countdown, launch event)",
+   "summary": "Announce big updates weeks ahead with teasers and a countdown; ship on a weekend with a live event.",
+   "body": "Seen in: Blox Fruits, Grow a Garden, Adopt Me!, Dandy's World (front page, late November 2026).\n\n### Problem it solves\nPulls lapsed players back all at once and spikes the charts on launch day.\n\n### Logic / pseudocode\nIn-game countdown board + Discord/Trello teasers -> pre-update event (2x luck / admin event) -> update -> new codes.\n\n### Configuration\nSmall update every 1-3 weeks, big one every 4-6; avoid gaps over 6 weeks.\n\n### Failure modes / edge cases\nAn update that disappoints can drop players (MM2 -61% in one week of Nov 2026).\n\n### Tests\nCountdown matches release; codes expire correctly.",
+   "category": "retention",
+   "status": "inferred",
+   "kind": "mechanic",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "RoWatcher: What every top-100 game gets right",
+     "url": "https://rowatcher.com/news/what-every-top-100-roblox-game-gets-right-a-design-analysis",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "RoWatcher: Blox Fruits timeline",
+     "url": "https://rowatcher.com/news/the-blox-fruits-timeline-from-2019-launch-to-60-billion-visits-in-2026",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Sportskeeda: Grow a Garden Admin Abuse timing",
+     "url": "https://www.sportskeeda.com/roblox-news/when-admin-abuse-start-grow-garden",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "mechanic"
+   ]
+  },
+  {
+   "key": "m-first-minute",
+   "book": "cat-first-minute",
+   "title": "A reward within 60 seconds",
+   "summary": "The first minute must give the player something they own (pet, fruit, unit), with no long tutorial.",
+   "body": "Seen in: Adopt Me!, Blox Fruits, Steal An Egg (front page, late November 2026).\n\n### Problem it solves\nDay-1 retention is the first signal Roblox's home page uses; a slow start loses players before they see the fun.\n\n### Logic / pseudocode\nSpawn -> one short prompt -> guaranteed reward -> show the next goal. Tutorial is learning by doing.\n\n### Tests\nTimestamp from join to first reward under 60 s on a mobile device.",
+   "category": "first-minute",
+   "status": "inferred",
+   "kind": "mechanic",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "RoWatcher: What every top-100 game gets right",
+     "url": "https://rowatcher.com/news/what-every-top-100-roblox-game-gets-right-a-design-analysis",
+     "accessed": "2026-11-30"
+    },
+    {
+     "title": "Roblox newsroom: Optimizing Discovery (June 2026)",
+     "url": "https://about.roblox.com/newsroom/2026/06/optimizing-discovery-great-games-reach-millions-players-roblox",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "mechanic"
+   ]
+  },
+  {
+   "key": "m-party-bonus",
+   "book": "cat-retention",
+   "title": "Friends make you stronger",
+   "summary": "Party XP or co-op-only rewards so playing with friends is the rational choice.",
+   "body": "Seen in: Blox Fruits, 99 Nights in the Forest, Brookhaven RP (front page, late November 2026).\n\n### Problem it solves\nCo-play raises retention and brings new players in; the home-page algorithm values engaged, returning players.\n\n### Logic / pseudocode\nParty members within range share kills/XP + bonus 20-50%; some bosses/rewards need 2+ players; invite button with reward.\n\n### Failure modes / edge cases\nSolo players feel punished: keep a solo path, just slower.\n\n### Tests\nBonus applies only within range; no XP farming with idle alts (activity checks).",
+   "category": "retention",
+   "status": "inferred",
+   "kind": "mechanic",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "RoWatcher: What every top-100 game gets right",
+     "url": "https://rowatcher.com/news/what-every-top-100-roblox-game-gets-right-a-design-analysis",
+     "accessed": "2026-11-30"
+    }
+   ],
+   "tags": [
+    "frontpage-2026-11",
+    "mechanic"
+   ]
+  }
+ ],
+ "links": [
+  [
+   "steal-an-egg-why",
+   "steal-an-egg-facts",
+   "explains"
+  ],
+  [
+   "top-chart",
+   "steal-an-egg-facts",
+   "related"
+  ],
+  [
+   "throw-food-why",
+   "throw-food-facts",
+   "explains"
+  ],
+  [
+   "top-chart",
+   "throw-food-facts",
+   "related"
+  ],
+  [
+   "brookhaven-why",
+   "brookhaven-facts",
+   "explains"
+  ],
+  [
+   "top-chart",
+   "brookhaven-facts",
+   "related"
+  ],
+  [
+   "blox-fruits-why",
+   "blox-fruits-facts",
+   "explains"
+  ],
+  [
+   "top-chart",
+   "blox-fruits-facts",
+   "related"
+  ],
+  [
+   "adopt-me-why",
+   "adopt-me-facts",
+   "explains"
+  ],
+  [
+   "top-chart",
+   "adopt-me-facts",
+   "related"
+  ],
+  [
+   "99-nights-why",
+   "99-nights-facts",
+   "explains"
+  ],
+  [
+   "top-chart",
+   "99-nights-facts",
+   "related"
+  ],
+  [
+   "rivals-why",
+   "rivals-facts",
+   "explains"
+  ],
+  [
+   "top-chart",
+   "rivals-facts",
+   "related"
+  ],
+  [
+   "dandys-world-why",
+   "dandys-world-facts",
+   "explains"
+  ],
+  [
+   "top-chart",
+   "dandys-world-facts",
+   "related"
+  ],
+  [
+   "mm2-why",
+   "mm2-facts",
+   "explains"
+  ],
+  [
+   "top-chart",
+   "mm2-facts",
+   "related"
+  ],
+  [
+   "steal-a-brainrot-why",
+   "steal-a-brainrot-facts",
+   "explains"
+  ],
+  [
+   "top-chart",
+   "steal-a-brainrot-facts",
+   "related"
+  ],
+  [
+   "grow-a-garden-why",
+   "grow-a-garden-facts",
+   "explains"
+  ],
+  [
+   "top-chart",
+   "grow-a-garden-facts",
+   "related"
+  ],
+  [
+   "steal-a-brainrot-facts",
+   "m-steal-defend",
+   "uses"
+  ],
+  [
+   "steal-an-egg-facts",
+   "m-steal-defend",
+   "uses"
+  ],
+  [
+   "steal-an-egg-facts",
+   "m-carry-risk",
+   "uses"
+  ],
+  [
+   "steal-an-egg-facts",
+   "m-passive-income",
+   "uses"
+  ],
+  [
+   "throw-food-facts",
+   "m-passive-income",
+   "uses"
+  ],
+  [
+   "steal-a-brainrot-facts",
+   "m-passive-income",
+   "uses"
+  ],
+  [
+   "throw-food-facts",
+   "m-stat-gates-zones",
+   "uses"
+  ],
+  [
+   "steal-an-egg-facts",
+   "m-stat-gates-zones",
+   "uses"
+  ],
+  [
+   "steal-an-egg-facts",
+   "m-fuse",
+   "uses"
+  ],
+  [
+   "adopt-me-facts",
+   "m-fuse",
+   "uses"
+  ],
+  [
+   "steal-an-egg-facts",
+   "m-night-boost",
+   "uses"
+  ],
+  [
+   "grow-a-garden-facts",
+   "m-night-boost",
+   "uses"
+  ],
+  [
+   "throw-food-facts",
+   "m-server-luck",
+   "uses"
+  ],
+  [
+   "99-nights-facts",
+   "m-day-night-survival",
+   "uses"
+  ],
+  [
+   "rivals-facts",
+   "m-duel-pads",
+   "uses"
+  ],
+  [
+   "rivals-facts",
+   "m-cosmetic-only",
+   "uses"
+  ],
+  [
+   "mm2-facts",
+   "m-cosmetic-only",
+   "uses"
+  ],
+  [
+   "grow-a-garden-facts",
+   "m-admin-live-event",
+   "uses"
+  ],
+  [
+   "grow-a-garden-facts",
+   "m-weather-mutations",
+   "uses"
+  ],
+  [
+   "mm2-facts",
+   "m-hidden-roles",
+   "uses"
+  ],
+  [
+   "adopt-me-facts",
+   "m-trading",
+   "uses"
+  ],
+  [
+   "blox-fruits-facts",
+   "m-trading",
+   "uses"
+  ],
+  [
+   "mm2-facts",
+   "m-trading",
+   "uses"
+  ],
+  [
+   "steal-an-egg-facts",
+   "m-collection-index",
+   "uses"
+  ],
+  [
+   "throw-food-facts",
+   "m-collection-index",
+   "uses"
+  ],
+  [
+   "steal-a-brainrot-facts",
+   "m-collection-index",
+   "uses"
+  ],
+  [
+   "steal-an-egg-facts",
+   "m-counter-tools",
+   "uses"
+  ],
+  [
+   "dandys-world-facts",
+   "m-character-roster",
+   "uses"
+  ],
+  [
+   "blox-fruits-facts",
+   "m-update-holiday",
+   "uses"
+  ],
+  [
+   "grow-a-garden-facts",
+   "m-update-holiday",
+   "uses"
+  ],
+  [
+   "adopt-me-facts",
+   "m-update-holiday",
+   "uses"
+  ],
+  [
+   "dandys-world-facts",
+   "m-update-holiday",
+   "uses"
+  ],
+  [
+   "adopt-me-facts",
+   "m-first-minute",
+   "uses"
+  ],
+  [
+   "blox-fruits-facts",
+   "m-first-minute",
+   "uses"
+  ],
+  [
+   "steal-an-egg-facts",
+   "m-first-minute",
+   "uses"
+  ],
+  [
+   "blox-fruits-facts",
+   "m-party-bonus",
+   "uses"
+  ],
+  [
+   "99-nights-facts",
+   "m-party-bonus",
+   "uses"
+  ],
+  [
+   "brookhaven-facts",
+   "m-party-bonus",
+   "uses"
+  ]
+ ]
+}

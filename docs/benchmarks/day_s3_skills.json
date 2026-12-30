@@ -1,0 +1,58 @@
+{
+ "label": "s3_skills",
+ "date": "2026-12-28",
+ "helper": "scripter",
+ "tasks": 6,
+ "requests": 38,
+ "models": [
+  "claude-haiku-5-5"
+ ],
+ "tokens_estimate": {
+  "reused": 483227,
+  "new": 133817,
+  "total": 617044
+ },
+ "per_task": {
+  "reused": 80538,
+  "new": 22303,
+  "total": 102841
+ },
+ "price_weighted_per_task": 35932,
+ "per_job": {
+  "0": {
+   "reused": 68605,
+   "new": 26056,
+   "requests": 6
+  },
+  "1": {
+   "reused": 73312,
+   "new": 21428,
+   "requests": 6
+  },
+  "2": {
+   "reused": 72564,
+   "new": 21229,
+   "requests": 6
+  },
+  "3": {
+   "reused": 48232,
+   "new": 747,
+   "requests": 2
+  },
+  "4": {
+   "reused": 73722,
+   "new": 21510,
+   "requests": 6
+  },
+  "5": {
+   "reused": 72833,
+   "new": 21282,
+   "requests": 6
+  },
+  "6": {
+   "reused": 73960,
+   "new": 21566,
+   "requests": 6
+  }
+ }
+}

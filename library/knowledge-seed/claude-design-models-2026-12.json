@@ -1,0 +1,362 @@
+{
+ "id": "claude-design-models-2026-12",
+ "version": 1,
+ "title": "Claude Design models (Dec 2026)",
+ "researched": "2026-12-02",
+ "requires": [
+  "roblox-dev-2026-12",
+  "blender-roblox-2026-12",
+  "game-design-2026-12",
+  "vfx-cinematic-2026-12"
+ ],
+ "books": [
+  {
+   "key": "claude-design-models-2026-12",
+   "title": "Claude Design models (Dec 2026)",
+   "meta": {
+    "pack": "claude-design-models-2026-12",
+    "shelf": "handbook"
+   }
+  }
+ ],
+ "entries": [
+  {
+   "key": "cd-pipeline",
+   "book": "claude-design-models-2026-12",
+   "title": "Claude Design model pipeline (design → handoff → Studio)",
+   "summary": "Design creatures in Claude Design's 3D object mode inside Roblox's limits, iterate with feedback, export a handoff zip, and let a Studio-connected Claude build it in the game.",
+   "body": "1. **Teach the limits first:** give Claude Design a context file about what Roblox Studio supports (part/polygon limits, joints, effects) before any model prompt.\n2. **Prompt with a reference image + a structured prompt** (written by Claude or another AI). Rules first, then the model in two passes (baby, then adult).\n3. **Keep memory files:** every message starts \"Read CONTEXT.md and REPORT.md and continue\"; Claude updates both at the end of each round.\n4. **One prototype viewer per biome/batch** (e.g. Volcano, Swamp): every creature in baby and adult form, idle/walk states, effects toggle, in-game scale, and **live budget counters** (parts, joints, emitters, particle rate).\n5. **Feedback rounds** in plain language until each model is right.\n6. **Handoff:** \"package everything\" → zip with rig spec, examples, README of mandatory rules, screenshots of every model and action shots.\n7. **Build in Studio:** Claude Desktop connected to Studio reads the handoff and builds the models and animations, staying faithful to the designs.\n**In the village:** ☰ More → 🧩 Import design handoff unzips it into handoffs/ and the Planner turns it into a plan you approve.\n\n_From one creator's video (@boltzstudios0). A workflow that works for him, not a Roblox rule._",
+   "category": "world",
+   "status": "inferred",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "TikTok @boltzstudios0: 'How I make my models on Claude' (screen recording shared by the user)",
+     "url": "https://www.tiktok.com/@boltzstudios0",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "claude-design-models-2026-12",
+    "claude-design",
+    "pipeline"
+   ]
+  },
+  {
+   "key": "cd-context-file",
+   "book": "claude-design-models-2026-12",
+   "title": "Give the design AI Roblox's limits before you prompt",
+   "summary": "Claude Design doesn't know Roblox's part/polygon limits; without a context file it may build models that are too big or won't export. Get the file from a Studio-connected Claude.",
+   "body": "- Out of the box, the design tool has no idea how Roblox limits polygons and parts, so a model can come out too heavy for the game or impossible to export.\n- Fix: ask a Claude that is connected to Roblox Studio for a **context file** explaining the boundaries (polygons, parts, joints, what Studio supports) and give it to Claude Design first.\n- With that, it designs \"with a sense much greater than the limitations\" instead of guessing.\n**Village version:** the Modeler can write this file from the Roblox development and Blender handbooks (part budget, 20K-triangle meshes, mobile budget) for any outside design tool.\n\n_From one creator's video (@boltzstudios0). A workflow that works for him, not a Roblox rule._",
+   "category": "performance",
+   "status": "inferred",
+   "kind": "guide",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "TikTok @boltzstudios0: 'How I make my models on Claude' (screen recording shared by the user)",
+     "url": "https://www.tiktok.com/@boltzstudios0",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "claude-design-models-2026-12",
+    "claude-design",
+    "context"
+   ]
+  },
+  {
+   "key": "cd-two-pass-prompt",
+   "book": "claude-design-models-2026-12",
+   "title": "Prompt template: creature in two passes (baby, then adult)",
+   "summary": "Rules first (no overlapping geometry, no floating voxels, armor with depth), then pass 1 baby and pass 2 adult that keeps the same structure.",
+   "body": "His Cerberus prompt, shortened:\n```\nFeedback on the last batch (rules from now on):\n- Avoid overcomplicating: no overlapping geometry (it clips and looks messy).\n- No floating voxels: every detail attached to the main body (unless it's VFX like embers).\n- Chest plates: depth and layers, not a flat box.\n\nCreate the <creature> from the reference image, in two passes.\nStyle: voxel, upright posture, legs attached to the sides, distinct toes, no floating voxels.\n\nPASS 1 - BABY: body & posture / chest / heads (one line each: expression, eye glow) / details / pose (idle, all fours)\nPASS 2 - ADULT: \"massive, imposing, but keep the same voxel structure as the baby\"\n  body / heads / mane / chest & armor / glowing cracks / VFX (ground circle, embers) / pose (no T-pose)\n```\nWhy it works: earlier feedback becomes standing rules; one section per body part leaves nothing to guess; the adult reuses the baby so the pair reads as one creature.\n\n_From one creator's video (@boltzstudios0). A workflow that works for him, not a Roblox rule._",
+   "category": "world",
+   "status": "inferred",
+   "kind": "guide",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "TikTok @boltzstudios0: 'How I make my models on Claude' (screen recording shared by the user)",
+     "url": "https://www.tiktok.com/@boltzstudios0",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "claude-design-models-2026-12",
+    "claude-design",
+    "prompt"
+   ]
+  },
+  {
+   "key": "cd-memory-files",
+   "book": "claude-design-models-2026-12",
+   "title": "Keep a CONTEXT and a REPORT file for long model projects",
+   "summary": "Start every message with 'read CONTEXT.md and REPORT.md and continue' and have the AI update both at the end; long projects don't lose track.",
+   "body": "- CONTEXT.md: what the project is, style rules, budgets, decisions.\n- REPORT.md: what was made, what changed, what's next.\n- Each round: \"Read CONTEXT.md and REPORT.md and continue\" → work → \"update CONTEXT and REPORT\".\n**Village version:** the same idea as our vault notes and the Library; a handoff's context/report files get listed in the plan.\n\n_From one creator's video (@boltzstudios0). A workflow that works for him, not a Roblox rule._",
+   "category": "preferences",
+   "status": "inferred",
+   "kind": "guide",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "TikTok @boltzstudios0: 'How I make my models on Claude' (screen recording shared by the user)",
+     "url": "https://www.tiktok.com/@boltzstudios0",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "claude-design-models-2026-12",
+    "claude-design",
+    "memory"
+   ]
+  },
+  {
+   "key": "cd-prototype-viewer",
+   "book": "claude-design-models-2026-12",
+   "title": "A prototype viewer with budget counters",
+   "summary": "One page per batch shows every model (baby/adult), idle/walk, effects, scale, and counts parts, joints, emitters and particle rate against a budget.",
+   "body": "What his viewer showed (Volcano batch, adult Cerberus): parts **406 / 600**, joints **18 / 24**, emitters **3 / 3**, particle rate vs a cap; options for idle/walk, walk mode, speed, particles/trails/light, bloom, in-game scale 5× or 2.5×, rotating camera; export OBJ+MTL or GLB; a note that particles and bloom are approximate and the final look is in Roblox.\n**Take-aways (inferred):** give every model a part and joint budget and show the count next to it; check models at in-game scale; baby and adult side by side; a rig file (`<batch>_rig.json`) per batch so joints are named the same everywhere.\n\n_From one creator's video (@boltzstudios0). A workflow that works for him, not a Roblox rule._",
+   "category": "performance",
+   "status": "inferred",
+   "kind": "guide",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "TikTok @boltzstudios0: 'How I make my models on Claude' (screen recording shared by the user)",
+     "url": "https://www.tiktok.com/@boltzstudios0",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "claude-design-models-2026-12",
+    "claude-design",
+    "budget"
+   ]
+  },
+  {
+   "key": "cd-feedback-rounds",
+   "book": "claude-design-models-2026-12",
+   "title": "Feedback rounds: write corrections as rules",
+   "summary": "Give feedback as concrete rules the AI keeps for later models (e.g. jumps stop on landing, loose pieces follow the body, puddles vanish 1 s after the last move).",
+   "body": "Animation feedback from his swamp batch (translated):\n- The frog's jump: when it lands it must **stop**, not keep sliding; it only moves forward during the jump. Make this the rule for any creature that moves by jumping.\n- Slime king and baby: wood pieces stuck to them must **follow the body** when they jump, not stay on the ground.\n- Slime pieces left on the ground act as a trail and **disappear 1 s** after the last animation.\n- Then: \"after these changes, prepare the export for Claude Desktop\".\nPattern: say what's wrong, what it should do instead, and whether it applies to future models too.\n\n_From one creator's video (@boltzstudios0). A workflow that works for him, not a Roblox rule._",
+   "category": "animation",
+   "status": "inferred",
+   "kind": "guide",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "TikTok @boltzstudios0: 'How I make my models on Claude' (screen recording shared by the user)",
+     "url": "https://www.tiktok.com/@boltzstudios0",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "claude-design-models-2026-12",
+    "claude-design",
+    "feedback"
+   ]
+  },
+  {
+   "key": "cd-handoff",
+   "book": "claude-design-models-2026-12",
+   "title": "The handoff package Claude Desktop builds from",
+   "summary": "A zip with the rig spec, an example, a README of mandatory rules, copies of the models and screenshots of every model plus action shots.",
+   "body": "His swamp handoff contained: rig spec (PetRig v2), an example, a README, copies of the prototype and references, screenshots of all 16 models plus action shots, and the updated CONTEXT/REPORT.\n- The README says which mechanics are **mandatory** (e.g. hop-only movement for any pet that jumps) and explains them for future pets too.\n- Claude Desktop (connected to Studio) gets the zip and builds everything in the game, \"without losing loyalty to\" what was designed.\n**Village version:** ☰ More → 🧩 Import design handoff. The Planner makes one task per model for the Modeler, animation tasks for VFX & Animation with the README rules in \"done when\", and a playtest; nothing builds until you approve.\n\n_From one creator's video (@boltzstudios0). A workflow that works for him, not a Roblox rule._",
+   "category": "world",
+   "status": "inferred",
+   "kind": "guide",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "TikTok @boltzstudios0: 'How I make my models on Claude' (screen recording shared by the user)",
+     "url": "https://www.tiktok.com/@boltzstudios0",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "claude-design-models-2026-12",
+    "claude-design",
+    "handoff"
+   ]
+  },
+  {
+   "key": "cd-checklist",
+   "book": "claude-design-models-2026-12",
+   "title": "Claude Design models checklist",
+   "summary": "Limits file first, rules + two-pass prompt, memory files, budget counters, feedback as rules, handoff with README and screenshots, faithful build.",
+   "body": "- [ ] Context file with Roblox limits given to the design tool before prompting.\n- [ ] Reference image + structured prompt; rules first; baby then adult with the same structure.\n- [ ] No overlapping geometry, no floating bits, armor with depth, legs attached.\n- [ ] Every model shows parts/joints against its budget; checked at in-game scale.\n- [ ] CONTEXT and REPORT files updated each round.\n- [ ] Feedback written as rules (and whether they apply to future models).\n- [ ] Handoff: rig file, README of mandatory rules, screenshots of every model + action shots.\n- [ ] Build in Studio matches each screenshot; README rules in every task's \"done when\".\n\n_From one creator's video (@boltzstudios0). A workflow that works for him, not a Roblox rule._",
+   "category": "world",
+   "status": "inferred",
+   "kind": "guide",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "TikTok @boltzstudios0: 'How I make my models on Claude' (screen recording shared by the user)",
+     "url": "https://www.tiktok.com/@boltzstudios0",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "claude-design-models-2026-12",
+    "claude-design",
+    "checklist"
+   ]
+  },
+  {
+   "key": "spec-method",
+   "book": "claude-design-models-2026-12",
+   "title": "Design Spec Method: references → numeric spec → one-shot build",
+   "summary": "Generate a hero image, a turnaround and an exploded diagram; have a strong vision model turn them into a spec of numbers; give the builder the spec. Context is key.",
+   "body": "1. **Reference images:** a hero image (3/4 money shot), a turnaround (front/side/back/top, same scale) and an **exploded diagram** (every part pulled apart and labelled).\n2. **Pictures → spec:** a strong vision model reads the images and writes the build spec (he uses Gemini because he finds Claude Code weaker at vision; any strong vision model works).\n3. **Build:** give Claude the spec plus the images; it one-shots the model. His turkey \"Gobble Rail\" gun took about 20 minutes start to finish.\nWhy it works: the builder never has to guess. \"If it's not a number, the agent guesses. Guesses are where models break.\"\n**In the village:** Create → 🧱 3D models runs this with a gate: the Asset Artist draws the three references, **you approve them** (or ask for changes / use your own picture), then the spec is written and the Modeler builds and renders it from the same angles for comparison.\n\n_From one creator's video (@oddblockstudios). A workflow that works for him, not a Roblox rule._",
+   "category": "world",
+   "status": "inferred",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "TikTok @oddblockstudios: 'Design Spec Method: how we one-shot our Roblox game's 3D models' (video shared by the user)",
+     "url": "https://www.tiktok.com/@oddblockstudios",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "claude-design-models-2026-12",
+    "claude-design",
+    "spec-method"
+   ]
+  },
+  {
+   "key": "spec-prompt",
+   "book": "claude-design-models-2026-12",
+   "title": "The spec prompt (7 sections) and an example spec",
+   "summary": "Overview, proportions as % of length, parts back-to-front with exact counts, hex colours, glow, moving parts, and 'trust the hero' when images disagree.",
+   "body": "His prompt, as shown on screen:\n```\nHere are reference images of ONE [thing] for my [game] (hero, turnaround, exploded diagram).\nWrite a build spec a 3D modeller can follow, in markdown:\n1. Overview: one paragraph\n2. Proportions: length : height : width, and each part as a % of the total length\n3. Parts list: back to front, with shape, size, how it attaches and exact counts\n4. Colours: a hex code for every material and every glow\n5. Glow parts: what lights up and how bright\n6. Moving parts: what pivots, slides or animates\n7. Conflicts: where the images disagree, trust the hero\nPlain, precise, no fluff.\n```\nExample lines from his spec (\"Gobble Rail\"): feather fan stock with exactly 13 primary feathers, each 4 stepped colour segments; corn rails 40% of the gun (from 42% to 82%), 10-12 rows of square kernels; cranberry mag a cylinder with 8 ribbed rings angled ~15° rearward; feather tips #FFD54F emissive; trigger rotates back ~15° on fire.\n**Our Roblox additions:** size in studs vs a 5-stud R15 avatar; Part/MeshPart and material per part (Neon for glow); pivot/grip; part budget.\n\n_From one creator's video (@oddblockstudios). A workflow that works for him, not a Roblox rule._",
+   "category": "world",
+   "status": "inferred",
+   "kind": "guide",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "TikTok @oddblockstudios: 'Design Spec Method: how we one-shot our Roblox game's 3D models' (video shared by the user)",
+     "url": "https://www.tiktok.com/@oddblockstudios",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "claude-design-models-2026-12",
+    "claude-design",
+    "spec-method",
+    "prompt"
+   ]
+  }
+ ],
+ "links": [
+  [
+   "cd-pipeline",
+   "roblox-dev-2026-12:rd-performance-budget",
+   "related"
+  ],
+  [
+   "cd-pipeline",
+   "blender-roblox-2026-12:bl-checklist",
+   "related"
+  ],
+  [
+   "cd-context-file",
+   "cd-pipeline",
+   "part-of"
+  ],
+  [
+   "cd-context-file",
+   "roblox-dev-2026-12:rd-performance-budget",
+   "uses"
+  ],
+  [
+   "cd-context-file",
+   "blender-roblox-2026-12:bl-mesh-specs",
+   "related"
+  ],
+  [
+   "cd-two-pass-prompt",
+   "cd-pipeline",
+   "part-of"
+  ],
+  [
+   "cd-memory-files",
+   "cd-pipeline",
+   "part-of"
+  ],
+  [
+   "cd-prototype-viewer",
+   "cd-pipeline",
+   "part-of"
+  ],
+  [
+   "cd-prototype-viewer",
+   "vfx-cinematic-2026-12:vfx-performance",
+   "related"
+  ],
+  [
+   "cd-feedback-rounds",
+   "cd-pipeline",
+   "part-of"
+  ],
+  [
+   "cd-feedback-rounds",
+   "game-design-2026-12:gd-game-feel",
+   "related"
+  ],
+  [
+   "cd-handoff",
+   "cd-pipeline",
+   "part-of"
+  ],
+  [
+   "cd-handoff",
+   "cd-feedback-rounds",
+   "related"
+  ],
+  [
+   "cd-checklist",
+   "cd-context-file",
+   "summarizes"
+  ],
+  [
+   "cd-checklist",
+   "cd-two-pass-prompt",
+   "summarizes"
+  ],
+  [
+   "cd-checklist",
+   "cd-prototype-viewer",
+   "summarizes"
+  ],
+  [
+   "cd-checklist",
+   "cd-handoff",
+   "summarizes"
+  ],
+  [
+   "spec-method",
+   "cd-pipeline",
+   "related"
+  ],
+  [
+   "spec-method",
+   "spec-prompt",
+   "uses"
+  ],
+  [
+   "spec-prompt",
+   "spec-method",
+   "part-of"
+  ],
+  [
+   "spec-prompt",
+   "cd-two-pass-prompt",
+   "related"
+  ]
+ ]
+}

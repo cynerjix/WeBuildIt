@@ -1,0 +1,58 @@
+{
+ "label": "s2_tools",
+ "date": "2026-12-28",
+ "helper": "scripter",
+ "tasks": 6,
+ "requests": 38,
+ "models": [
+  "claude-haiku-5-5"
+ ],
+ "tokens_estimate": {
+  "reused": 623718,
+  "new": 198659,
+  "total": 822377
+ },
+ "per_task": {
+  "reused": 103953,
+  "new": 33110,
+  "total": 137063
+ },
+ "price_weighted_per_task": 51783,
+ "per_job": {
+  "0": {
+   "reused": 90219,
+   "new": 36862,
+   "requests": 6
+  },
+  "1": {
+   "reused": 94926,
+   "new": 32235,
+   "requests": 6
+  },
+  "2": {
+   "reused": 94178,
+   "new": 32036,
+   "requests": 6
+  },
+  "3": {
+   "reused": 59039,
+   "new": 747,
+   "requests": 2
+  },
+  "4": {
+   "reused": 95336,
+   "new": 32317,
+   "requests": 6
+  },
+  "5": {
+   "reused": 94447,
+   "new": 32090,
+   "requests": 6
+  },
+  "6": {
+   "reused": 95574,
+   "new": 32373,
+   "requests": 6
+  }
+ }
+}

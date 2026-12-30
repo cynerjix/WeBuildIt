@@ -1,0 +1,8 @@
+# toolchain - run `rokit install` in this folder (https://github.com/rojo-rbx/rokit)
+[tools]
+rojo = "rojo-rbx/rojo@7.6.1"
+selene = "Kampfkarren/selene@0.29.0"
+stylua = "JohnnyMorganz/StyLua@2.1.0"
+luau-lsp = "JohnnyMorganz/luau-lsp@1.53.1"
+
+luau = "luau-lang/luau@0.748"

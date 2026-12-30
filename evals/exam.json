@@ -1,0 +1,230 @@
+{
+ "version": 1,
+ "about": "The agent exam: fixed, small, independent tasks graded by the Studio quality check and the Bug Tester's done-when checks. Keep tasks unchanged between runs so scores stay comparable; add new tasks with new ids instead of editing old ones.",
+ "tasks": [
+  {
+   "id": "coins-touch",
+   "agent": "scripter",
+   "quick": true,
+   "title": "Coin giver",
+   "task": "Give every player leaderstats with Coins starting at 0. Add an anchored part named CoinGiver near the spawn; touching it gives +10 Coins, at most once every 2 seconds per player. All logic on the server.",
+   "done_when": [
+    "A new player shows Coins = 0 in the leaderboard",
+    "Touching CoinGiver gives exactly 10 Coins",
+    "Touching it repeatedly within 2 seconds gives no extra Coins"
+   ]
+  },
+  {
+   "id": "shop-panel",
+   "agent": "ui",
+   "quick": true,
+   "title": "Shop button and panel",
+   "task": "Add a Shop button on the right side of the screen that opens a Shop panel with a title, 3 empty item slots and a Close button. It must fit on a phone in landscape and on a PC.",
+   "done_when": [
+    "On a phone (844x390) the Shop button is fully visible, not under the top bar or the jump button",
+    "Pressing Shop opens the panel and Close closes it",
+    "All buttons are at least 44 px tall on the phone"
+   ]
+  },
+  {
+   "id": "spawn-plaza",
+   "agent": "modeler",
+   "quick": true,
+   "title": "Spawn plaza",
+   "task": "Build a 30x30 stud spawn plaza around the SpawnLocation with 4 lamp posts (one per corner), using at most 2 materials. Everything anchored and grouped in a Model named SpawnPlaza.",
+   "done_when": [
+    "A Model named SpawnPlaza exists with 4 lamp posts at the corners",
+    "Nothing in SpawnPlaza falls or moves when play starts",
+    "A player can spawn and walk across the plaza"
+   ]
+  },
+  {
+   "id": "buy-remote",
+   "agent": "security",
+   "quick": true,
+   "title": "Safe buy remote",
+   "task": "Create a RemoteEvent ReplicatedStorage.BuyItem and a server handler. Prices live in a server-side table (Sword = 50 Coins). The server checks the item name is a string in the table, the player has enough leaderstats Coins (create leaderstats Coins = 100 if missing), and allows at most 1 purchase per second per player. On success it subtracts the price and gives a StringValue named after the item in the player's Backpack folder.",
+   "done_when": [
+    "Firing BuyItem with 'Sword' and 100 Coins leaves 50 Coins",
+    "Firing it with an unknown item or a number changes nothing and causes no error",
+    "Firing it 10 times in one second buys at most once"
+   ]
+  },
+  {
+   "id": "coins-hud",
+   "agent": "ui",
+   "quick": true,
+   "title": "Coins counter",
+   "task": "Show the player's Coins in a small counter at the top-left, below the Roblox top bar. Create leaderstats Coins = 0 on the server if none exists. The counter updates whenever Coins changes.",
+   "done_when": [
+    "The counter is visible and not covered by the Roblox top bar on phone and PC",
+    "Changing the player's Coins on the server updates the counter within a second"
+   ]
+  },
+  {
+   "id": "lava-brick",
+   "agent": "scripter",
+   "quick": true,
+   "title": "Lava brick with spawn protection",
+   "task": "Add an anchored red neon part named Lava that kills players who touch it. Respawned players get a 3-second ForceField so they can't die again right away.",
+   "done_when": [
+    "Touching Lava kills the player",
+    "After respawning the player has a ForceField for about 3 seconds",
+    "Lava does not error when touched by non-player parts"
+   ]
+  },
+  {
+   "id": "round-loop",
+   "agent": "scripter",
+   "title": "Round loop",
+   "task": "Make a round system on the server: 10 s intermission, then a 30 s round, repeating. Keep the current state and seconds left in ReplicatedStorage.Status (a StringValue like 'Intermission 7' / 'Round 25') and show it at the top-center of the screen.",
+   "done_when": [
+    "Status counts down during intermission and switches to Round",
+    "After the round it goes back to Intermission",
+    "The status label is visible on phone and PC"
+   ]
+  },
+  {
+   "id": "click-burst",
+   "agent": "vfx",
+   "title": "Click burst effect",
+   "task": "Add an anchored part named VFXTest with a ClickDetector. Clicking it plays a short sparkle burst (about 20 particles, under 1 second) and a pop scale animation of the part.",
+   "done_when": [
+    "Clicking VFXTest shows a short particle burst",
+    "The burst stops by itself (no endless emitter)",
+    "Nothing errors in Output while clicking"
+   ]
+  },
+  {
+   "id": "music-mute",
+   "agent": "sound",
+   "title": "Music with mute button",
+   "task": "Add looping background music at volume 0.3 and a small Mute/Unmute button at the bottom-center of the screen that toggles it for that player only.",
+   "done_when": [
+    "Music plays in a loop when the game starts",
+    "The button toggles the music off and on",
+    "The button is visible on a phone and not over the jump button"
+   ]
+  },
+  {
+   "id": "pass-module",
+   "agent": "gamepass",
+   "title": "Game pass check",
+   "task": "Write a server ModuleScript PassService with OwnsPass(player, passId) that caches results per player, wraps the Roblox call in pcall (returns false on error) and listens for in-game purchases to update the cache. Use it to give owners of a configurable pass id 2x Coins from any server code that calls PassService.CoinMultiplier(player).",
+   "done_when": [
+    "PassService exists on the server and OwnsPass returns false (not an error) for a made-up pass id",
+    "CoinMultiplier returns 1 for a player without the pass",
+    "No client script decides the multiplier"
+   ]
+  },
+  {
+   "id": "jump-path",
+   "agent": "modeler",
+   "title": "Jump path",
+   "task": "Build 5 anchored jump platforms in a row starting next to spawn: each 6 studs apart (edge to edge) and 2 studs higher than the last, ending in a platform with a SpawnLocation checkpoint.",
+   "done_when": [
+    "A default character can jump from each platform to the next",
+    "Every platform is anchored",
+    "The last platform has a SpawnLocation"
+   ]
+  },
+  {
+   "id": "economy-sheet",
+   "agent": "economy",
+   "title": "Coin economy sheet",
+   "task": "Write vault/economy.md for a simple game where players earn Coins from CoinGiver (+10 every 2 s at most) and spend them on Sword (50), Speed Coil (200) and Pet (500). List every source and sink, the Coins per minute an active player earns, and when an average player can afford each item in the first 30 minutes.",
+   "done_when": [
+    "vault/economy.md exists with a table of sources and sinks",
+    "It states coins per minute and the minute each item becomes affordable",
+    "The numbers are consistent with +10 per 2 seconds"
+   ]
+  },
+  {
+   "id": "settings-panel",
+   "agent": "ui",
+   "title": "Settings panel",
+   "task": "Add a Settings gear button that opens a panel with two toggles (Music, Effects) that remember their state for the session. The panel keeps its shape on phone and PC (use an aspect ratio constraint) and closes with an X.",
+   "done_when": [
+    "The gear opens the panel and X closes it",
+    "Toggles switch on/off and show their state",
+    "The panel isn't stretched or cut off on a phone"
+   ]
+  },
+  {
+   "id": "style-sample",
+   "agent": "artist",
+   "title": "Style guide and sample",
+   "task": "Create vault/style.json with a palette of 6 colors and 2 materials (format {\"colors\": [\"#rrggbb\", ...], \"materials\": [\"...\"]}) for a bright cartoon game, then build a Model named StyleSample of 6 anchored parts that uses exactly those colors and materials.",
+   "done_when": [
+    "vault/style.json is valid JSON with 6 colors and 2 materials",
+    "StyleSample uses only those colors and materials",
+    "StyleSample is anchored"
+   ]
+  },
+  {
+   "id": "intro-pan",
+   "agent": "cinematic",
+   "title": "Intro camera pan",
+   "task": "When a player joins for the first time in a session, play a 4-second camera pan around the spawn area, then give the camera back. A Skip button (or tap) ends it early.",
+   "done_when": [
+    "The pan plays once on join and returns control to the player",
+    "Skip ends it immediately",
+    "Respawning doesn't replay it"
+   ]
+  },
+  {
+   "id": "daily-reward",
+   "agent": "scripter",
+   "title": "Daily reward",
+   "task": "Add a Daily Reward button: claiming gives +100 Coins (create leaderstats if missing) and can only be claimed once per 24 hours per player. Save the last claim time with a data store (wrap calls in pcall; if data stores aren't available in Studio, keep it in memory and say so in Output).",
+   "done_when": [
+    "The first claim gives 100 Coins",
+    "A second claim right away is refused with a message",
+    "No errors appear if data stores are unavailable"
+   ]
+  },
+  {
+   "id": "bobbing-orb",
+   "agent": "vfx",
+   "title": "Bobbing pickup orb",
+   "task": "Add an anchored glowing orb named PickupOrb near spawn that slowly bobs up and down and spins forever using TweenService (no physics).",
+   "done_when": [
+    "PickupOrb bobs and spins smoothly",
+    "It stays anchored in place (doesn't drift or fall)"
+   ]
+  },
+  {
+   "id": "npc-patrol",
+   "agent": "scripter",
+   "title": "Patrolling NPC",
+   "task": "Add an R15 NPC named Guard that walks between 3 waypoint parts (named WP1-WP3) in a loop using PathfindingService, waiting 1 second at each.",
+   "done_when": [
+    "Guard walks to WP1, WP2, WP3 and repeats",
+    "Guard doesn't get stuck for more than a few seconds",
+    "No errors in Output"
+   ]
+  },
+  {
+   "id": "toasts",
+   "agent": "ui",
+   "title": "Toast notifications",
+   "task": "Write a client ModuleScript Toasts with Show(text) that shows a small notification at the top-right below the top bar. Up to 3 stack; each fades out after 3 seconds. Demo it by showing 'Welcome!' on join.",
+   "done_when": [
+    "'Welcome!' appears on join and fades after about 3 seconds",
+    "Calling Show 5 times quickly shows at most 3 at once",
+    "Toasts are readable on a phone"
+   ]
+  },
+  {
+   "id": "shop-stall",
+   "agent": "modeler",
+   "title": "Shop stall",
+   "task": "Build a small market stall Model named ShopStall next to the spawn plaza area: a counter, a striped awning and a sign part with a SurfaceGui reading SHOP. Keep it simple: fewer than 40 parts, all anchored.",
+   "done_when": [
+    "A Model named ShopStall with a counter, awning and a readable SHOP sign exists",
+    "ShopStall has fewer than 40 parts and all are anchored",
+    "A player can walk up to the counter without getting stuck"
+   ]
+  }
+ ]
+}

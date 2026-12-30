@@ -1,0 +1,324 @@
+{
+ "id": "figma-roblox-2026-12",
+ "version": 1,
+ "title": "Figma for Roblox UI (Dec 2026)",
+ "researched": "2026-12-02",
+ "requires": [
+  "roblox-dev-2026-12"
+ ],
+ "books": [
+  {
+   "key": "figma-roblox-2026-12",
+   "title": "Figma for Roblox UI (Dec 2026)",
+   "meta": {
+    "pack": "figma-roblox-2026-12",
+    "shelf": "handbook"
+   }
+  }
+ ],
+ "entries": [
+  {
+   "key": "fg-mcp",
+   "book": "figma-roblox-2026-12",
+   "title": "Figma MCP server: what an agent can read from a design",
+   "summary": "get_design_context, get_screenshot, get_metadata, get_variable_defs and Code Connect tools; output defaults to React + Tailwind, so ask for Roblox explicitly.",
+   "body": "- Figma's MCP server brings design context (variables, components, layout) into AI tools; it sends design data, not code from your repo.\n- Read tools: **get_design_context** (code-like description of a layer or selection), **get_screenshot**, **get_metadata** (layer tree as XML), **get_variable_defs** (colors, spacing, typography tokens), **get_code_connect_map** and suggestions (which code component matches which Figma component). There are also write tools for creating designs.\n- get_design_context outputs **React + Tailwind by default**; you can change that in the prompt.\n- Dev Mode is the source of truth the MCP server and Code Connect read from; better-structured files (variables, components, auto layout) give better results.\n- Rate limits apply. The local desktop server needs the Figma desktop app; a remote server also exists.\n**For our UI Builder (inferred):** ask for \"Roblox Luau UI: ScreenGui/Frame/UIListLayout/UIPadding/UICorner/UIStroke with Scale sizes\" instead of React, use get_variable_defs to build our theme module, and use get_screenshot to compare the result.",
+   "category": "ui-ux",
+   "status": "observed",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Figma developer docs: MCP server tools and prompts",
+     "url": "https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Claude connector: Figma",
+     "url": "https://claude.com/connectors/figma-8ef5e4",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "GitHub: Figma MCP server guide",
+     "url": "https://raw.githubusercontent.com/figma/mcp-server-guide/HEAD/README.md",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Figma: Contextual AI coding (Dev Mode, MCP, Code Connect)",
+     "url": "https://www.figma.com/resource-library/contextual-ai-coding/",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Figma Help: Guide to the Figma MCP server",
+     "url": "https://help.figma.com/hc/en-us/articles/35280968300439",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "figma-roblox-2026-12",
+    "figma",
+    "mcp"
+   ]
+  },
+  {
+   "key": "fg-mapping",
+   "book": "figma-roblox-2026-12",
+   "title": "Mapping Figma to Roblox UI objects",
+   "summary": "Frames (not groups) → Frame; auto layout → UIListLayout + UIPadding; corner radius → UICorner; strokes → UIStroke; complex art → images.",
+   "body": "| Figma | Roblox |\n|---|---|\n| Frame | Frame (groups have no bounds or clipping; convert them to frames first) |\n| Auto layout (direction, gap, alignment, wrap) | UIListLayout (FillDirection, Padding, alignment, Wraps) + UIPadding |\n| Fill container / hug | UIFlexItem (FlexMode) or AutomaticSize |\n| Grid | UIGridLayout (CellSize, CellPadding) |\n| Corner radius | UICorner |\n| Stroke | UIStroke |\n| Fixed aspect | UIAspectRatioConstraint |\n| Text | TextLabel/TextButton (FontFace, color, alignment) |\n| Image, custom shapes, effects Roblox can't draw (skew, mixed fonts) | Exported image → ImageLabel (9-slice for frames) |\n- UIListLayout padding can be Scale (a share of the container) or Offset (pixels).\n- Import tools convert positions and sizes into Scale or Offset; one community skill uses Scale everywhere with a centered AnchorPoint. Others design in Offset and convert to Scale afterwards.",
+   "category": "ui-ux",
+   "status": "observed",
+   "kind": "guide",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Skills Directory: figma-to-roblox-ui skill",
+     "url": "https://www.skillsdirectory.com/skills/xtrair-figma-to-roblox-ui-figma-to-roblox-ui",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Skills Directory: figma-to-roblox-ui (Scale-only rules)",
+     "url": "https://www.skillsdirectory.com/skills/xtrair-figma-to-roblox-ui",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "GitHub: figblox, a Figma to Roblox converter",
+     "url": "https://github.com/lopi-py/figblox",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: List and flex layouts",
+     "url": "https://create.roblox.com/docs/en-us/ui/list-flex-layouts.md",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum: GuiForge, Roblox UI editor/Figma export",
+     "url": "https://devforum.roblox.com/t/guiforge-roblox-ui-editorfigma-export/4834077",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum: Importing UI from Figma (offset then convert)",
+     "url": "https://devforum.roblox.com/t/importing-ui-from-figma-sucks/3381689",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "figma-roblox-2026-12",
+    "figma",
+    "ui"
+   ]
+  },
+  {
+   "key": "fg-scaling",
+   "book": "figma-roblox-2026-12",
+   "title": "Making Figma designs scale on every Roblox screen",
+   "summary": "Design mobile-first, use Scale plus UIAspectRatioConstraint (or Offset plus a UIScale set by code), and test in the device emulator.",
+   "body": "- A Roblox Engine UI designer recommends designing **mobile first** and testing with Studio's device emulator presets (phones, tablets, consoles).\n- Two working approaches:\n  1. **Scale + UIAspectRatioConstraint**: no code; elements keep their shape at any resolution.\n  2. **Offset + UIScale**: pixel-exact design, with a script that sets UIScale from the screen size.\n- Pure Scale without constraints can make UI unreadably small on phones and stretched on wide screens.\n- UIScale multiplies an element's size, which is also handy for hover/press animations.\n- Roblox's adaptive design guide asks for layouts that adjust to screen size, orientation and input type.\n**Our default (inferred):** design at 844×390 (phone landscape) and 1920×1080; Scale + aspect constraints for panels; minimum 44 px buttons on phone; keep everything inside the core UI safe area.",
+   "category": "mobile",
+   "status": "observed",
+   "kind": "guide",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "DevForum: Designing UI, tips and best practices (Roblox Engine UI team)",
+     "url": "https://devforum.roblox.com/t/3074034",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum: UI scaling best practices discussion",
+     "url": "https://devforum.roblox.com/t/specific-details-about-ui-scaling-best-practices/3888004",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: Size modifiers and constraints",
+     "url": "https://create.roblox.com/docs/ui/size-modifiers",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: Adaptive design guidelines",
+     "url": "https://create.roblox.com/docs/production/publishing/adaptive-design",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "figma-roblox-2026-12",
+    "figma",
+    "ui",
+    "mobile"
+   ]
+  },
+  {
+   "key": "fg-9slice",
+   "book": "figma-roblox-2026-12",
+   "title": "9-slice frames: borders that don't stretch",
+   "summary": "Export bordered panels and buttons once, set ScaleType = Slice and SliceCenter so corners stay sharp at any size.",
+   "body": "- 9-slice splits one image into nine parts: corners don't scale, top/bottom edges stretch horizontally, left/right edges vertically, the center both ways.\n- Set the ImageLabel/ImageButton **ScaleType = Slice**, then edit **SliceCenter** in Studio's 9-Slice Editor (drag the four red lines).\n- Great for panels, buttons and speech bubbles around text of unknown length.\n**From Figma (inferred):** export the smallest version of the panel (e.g. 64×64 with 16 px corners) at 2x, note the corner size for SliceCenter, and reuse one image for every panel size.",
+   "category": "ui-ux",
+   "status": "observed",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Roblox Creator Docs: UI 9-slice design",
+     "url": "https://create.roblox.com/docs/en-us/ui/9-slice.md",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: UI 9-slice design (editor)",
+     "url": "https://create.roblox.com/docs/ui/9-slice",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "figma-roblox-2026-12",
+    "figma",
+    "ui"
+   ]
+  },
+  {
+   "key": "fg-import-tools",
+   "book": "figma-roblox-2026-12",
+   "title": "Figma → Studio import tools (2026)",
+   "summary": "Several community plugins rebuild Figma frames as Roblox UI: Figma Importer Assistant, FigBloxUI, UILint v2, roimport, GuiForge, figblox.",
+   "body": "- **Figma Importer Assistant** and **FigBloxUI**: popular free importers (each with 12K+ views on the DevForum in 2026).\n- **UILint v2**: lints a Figma file for Roblox (layer names, export types), exports the full hierarchy and changed images, and rebuilds it in Studio; paid tiers add live sync.\n- **roimport**: free; choose Scale or Offset; optional UIShadow.\n- **GuiForge**: a browser UI editor with Figma import that keeps layout, text, strokes, gradients and 9-slice, and rasterizes what Roblox can't draw.\n- **figblox**: open-source converter to Roact/React-lua or plain Roblox UI; supports UIListLayout, UIPadding, UIFlexItem, UIAspectRatioConstraint.\n- Users report imports often need cleanup (elements separating, scaling differences). Always check in the emulator.",
+   "category": "ui-ux",
+   "status": "observed",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "DevForum: Figma tag (import plugins)",
+     "url": "https://devforum.roblox.com/tag/figma",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum: UILint v2, import Figma UI into Studio",
+     "url": "https://devforum.roblox.com/t/plugin-uilint-v2-import-figma-ui-into-roblox-studio/4765869",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum: GuiForge, Roblox UI editor/Figma export",
+     "url": "https://devforum.roblox.com/t/guiforge-roblox-ui-editorfigma-export/4834077",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "GitHub: figblox, a Figma to Roblox converter",
+     "url": "https://github.com/lopi-py/figblox",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum: Importing UI from Figma (offset then convert)",
+     "url": "https://devforum.roblox.com/t/importing-ui-from-figma-sucks/3381689",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "figma-roblox-2026-12",
+    "figma",
+    "tools"
+   ]
+  },
+  {
+   "key": "fg-tokens",
+   "book": "figma-roblox-2026-12",
+   "title": "Design tokens and components: from Figma variables to a Roblox theme",
+   "summary": "Keep colors, spacing, radius and type as Figma variables and components; mirror them in one Luau theme module and reusable UI templates.",
+   "body": "- Figma variables (colors, spacing, typography) and components/variants are what the MCP server reads best (get_variable_defs, Code Connect).\n- Structured files give agents better context; unstructured files get guessed.\n**Pattern for our games (inferred):**\n1. In Figma: variables for every color, spacing step, corner radius and font size; components for button, panel, tab, item card, with variants (default/hover/pressed/disabled).\n2. In Roblox: a `Theme` ModuleScript with the same names (`Theme.Color.Primary`, `Theme.Space.M`), and template UI objects in ReplicatedStorage cloned by code.\n3. The Asset Artist's `vault/style.json` lists the same palette, so our Studio quality check flags off-palette colors.",
+   "category": "ui-ux",
+   "status": "inferred",
+   "kind": "guide",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Figma developer docs: MCP server tools and prompts",
+     "url": "https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Figma: Contextual AI coding (Dev Mode, MCP, Code Connect)",
+     "url": "https://www.figma.com/resource-library/contextual-ai-coding/",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Figma Help: Guide to the Figma MCP server",
+     "url": "https://help.figma.com/hc/en-us/articles/35280968300439",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "figma-roblox-2026-12",
+    "figma",
+    "design-system"
+   ]
+  },
+  {
+   "key": "fg-checklist",
+   "book": "figma-roblox-2026-12",
+   "title": "Figma → Roblox UI checklist",
+   "summary": "Frames not groups, auto layout everywhere, variables for tokens, mobile-first frames with safe areas, 9-slice borders, tested in the emulator.",
+   "body": "- [ ] Every UI piece is a Frame with auto layout (no loose groups).\n- [ ] Colors/spacing/type are variables; buttons and panels are components with states.\n- [ ] Frames drawn at phone (844×390) and desktop sizes with the top bar and thumb zones marked.\n- [ ] Buttons ≥ 44 px on phone; text ≥ 14 px at phone size.\n- [ ] Bordered art exported once for 9-slice; icons exported at 2x.\n- [ ] Imported/built with Scale + aspect constraints (or Offset + UIScale) and checked in the emulator.\n- [ ] Interactive ScreenGuis use CoreUISafeInsets.",
+   "category": "testing",
+   "status": "inferred",
+   "kind": "guide",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "DevForum: Designing UI, tips and best practices (Roblox Engine UI team)",
+     "url": "https://devforum.roblox.com/t/3074034",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: UI 9-slice design",
+     "url": "https://create.roblox.com/docs/en-us/ui/9-slice.md",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: ScreenInsets",
+     "url": "https://create.roblox.com/docs/en-us/reference/engine/enums/ScreenInsets.md",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Skills Directory: figma-to-roblox-ui skill",
+     "url": "https://www.skillsdirectory.com/skills/xtrair-figma-to-roblox-ui-figma-to-roblox-ui",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "figma-roblox-2026-12",
+    "checklist"
+   ]
+  }
+ ],
+ "links": [
+  [
+   "fg-scaling",
+   "roblox-dev-2026-12:rd-mobile-ui-safe-areas",
+   "uses"
+  ],
+  [
+   "fg-checklist",
+   "fg-mapping",
+   "summarizes"
+  ],
+  [
+   "fg-checklist",
+   "fg-scaling",
+   "summarizes"
+  ],
+  [
+   "fg-checklist",
+   "fg-9slice",
+   "summarizes"
+  ],
+  [
+   "fg-checklist",
+   "fg-tokens",
+   "summarizes"
+  ],
+  [
+   "fg-mcp",
+   "fg-tokens",
+   "related"
+  ]
+ ]
+}

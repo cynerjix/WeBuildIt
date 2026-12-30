@@ -1,0 +1,354 @@
+{
+ "id": "blender-roblox-2026-12",
+ "version": 1,
+ "title": "Blender for Roblox (Dec 2026)",
+ "researched": "2026-12-02",
+ "requires": [
+  "roblox-dev-2026-12"
+ ],
+ "books": [
+  {
+   "key": "blender-roblox-2026-12",
+   "title": "Blender for Roblox (Dec 2026)",
+   "meta": {
+    "pack": "blender-roblox-2026-12",
+    "shelf": "handbook"
+   }
+  }
+ ],
+ "entries": [
+  {
+   "key": "bl-export-fbx",
+   "book": "blender-roblox-2026-12",
+   "title": "Exporting from Blender to Roblox (FBX settings)",
+   "summary": "Path Mode Copy + Embed Textures, Apply Scalings = FBX Unit Scale, no leaf bones, Bake Animation off unless it's an animation.",
+   "body": "Roblox's export steps for an .fbx from Blender:\n1. File → Export → FBX (.fbx).\n2. **Path Mode = Copy** and turn on **Embed Textures** (the button next to it).\n3. **Transform → Apply Scalings = FBX Unit Scale**. If the model comes in at the wrong size, see Roblox's \"Blender FBX scaling\" notes; the docs' screenshots also show Transform **Scale 0.01**.\n4. **Armature: turn off Add Leaf Bones.**\n5. Turn off **Bake Animation** unless you're exporting keyframed animation (walk cycles, face animation).\n6. Export.\n- Roblox also imports **glTF 2.0** (.glb/.gltf) and OBJ through Studio's 3D Importer; glTF/FBX carry hierarchy, PBR textures, rigs, skinning, animation and cages. A single .glb with textures inside is the easiest to move around.\n- Check scale, textures and triangle counts in the Importer before importing.",
+   "category": "world",
+   "status": "observed",
+   "kind": "guide",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Roblox Creator Docs: Export settings (Blender/Maya)",
+     "url": "https://create.roblox.com/docs/art/modeling/export-requirements.md",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: Export settings (Bake Animation note)",
+     "url": "https://create.roblox.com/docs/th-th/art/modeling/export-requirements",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: Export character bodies",
+     "url": "https://create.roblox.com/docs/avatar/character-bodies/export",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Meshy: 3D model for Roblox workflow (glTF/FBX/OBJ)",
+     "url": "https://www.meshy.ai/tutorials/3d-model-for-roblox-workflow",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "blender-roblox-2026-12",
+    "blender",
+    "export"
+   ]
+  },
+  {
+   "key": "bl-mesh-specs",
+   "book": "blender-roblox-2026-12",
+   "title": "Mesh rules: 20,000 triangles, watertight, one material per triangle",
+   "summary": "Each mesh max 20K triangles (auto-decimated above that), no holes or zero-thickness faces, quads where possible, split meshes by material.",
+   "body": "- A single mesh can't exceed **20,000 triangles** (about 65,535 vertices). Over the limit, Studio decimates it automatically, so reduce it yourself to control the result. Avatar items have lower budgets.\n- Geometry must be **watertight** with real thickness; no exposed holes, backfaces or zero-thickness planes.\n- Use quads where possible (n-gons triangulate unpredictably).\n- Each triangle has one material; for several materials (skin + cloth), split into separate meshes by material.\n**Our habits (inferred):** model to a budget (props 200-2,000 triangles, hero items under 5,000), apply transforms (Ctrl+A) before export, set the origin where the object should pivot in Studio, name objects clearly (they become MeshPart names).",
+   "category": "performance",
+   "status": "observed",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Roblox Creator Docs: Onboarding for artists",
+     "url": "https://create.roblox.com/docs/vi-vn/onboarding/artists",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: General mesh specifications",
+     "url": "https://create.roblox.com/docs/building-and-visuals/external-modeling/mesh-requirements",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Meshy: 3D model for Roblox workflow (glTF/FBX/OBJ)",
+     "url": "https://www.meshy.ai/tutorials/3d-model-for-roblox-workflow",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "blender-roblox-2026-12",
+    "blender",
+    "mesh"
+   ]
+  },
+  {
+   "key": "bl-textures-pbr",
+   "book": "blender-roblox-2026-12",
+   "title": "Textures and PBR (SurfaceAppearance) for Roblox",
+   "summary": "Five maps (color, normal, roughness, metalness, emissive); normal maps must be OpenGL tangent space; up to 4K, downsampled on weak devices.",
+   "body": "- Add a **SurfaceAppearance** to a MeshPart to use PBR maps; it overrides the mesh's TextureID.\n- Supported maps: **Color** (with alpha modes, plus a TintMask and Color tint for cheap variations), **Normal**, **Roughness**, **Metalness**, **Emissive mask**. Maps change only how it looks, not the geometry.\n- Normal maps must be **OpenGL format, tangent space** (Blender's default is OpenGL; Substance/DirectX exports must be flipped on green).\n- Roblox supports textures up to **4096×4096**; the engine starts with lower-quality versions and raises quality based on device resources, and may downsample when many textures render at once.\n- Guideline: about **256×256 per 2×2×2 studs** of asset; bigger assets use the next resolution up. For comparison, parts show 1024×1024 on an 8×8 stud face, and terrain 512×512 per 8×8 studs.\n- SurfaceAppearance maps generally can't be swapped by scripts during play, because they need pre-processing.",
+   "category": "world",
+   "status": "observed",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Roblox Creator Docs: PBR textures (SurfaceAppearance)",
+     "url": "https://create.roblox.com/docs/art/modeling/surface-appearance.md",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: PBR textures (maps and runtime)",
+     "url": "https://create.roblox.com/docs/ja-jp/art/modeling/surface-appearance",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: Texture specifications",
+     "url": "https://create.roblox.com/docs/en-us/art/modeling/texture-specifications.md",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: Texture specifications (normal map format)",
+     "url": "https://create.roblox.com/docs/art/modeling/texture-specifications.md",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "blender-roblox-2026-12",
+    "blender",
+    "textures"
+   ]
+  },
+  {
+   "key": "bl-rigging",
+   "book": "blender-roblox-2026-12",
+   "title": "Rigging and skinning for Roblox",
+   "summary": "Bones frozen (scale 1, rotation 0), root at the origin with no weights, max 4 bone influences per vertex, one animation per FBX.",
+   "body": "- All bones must be frozen: scale 1, 1, 1 and rotation 0, 0, 0. The root bone sits at 0, 0, 0 and gets **no skin weights**.\n- A vertex can be influenced by **at most 4 bones**. Keep weights symmetric where you can.\n- An .fbx carries rig and skinning data; one animation track per export.\n- Characters for avatars follow R15 body specs (separate pages for bodies, rigid and layered accessories).",
+   "category": "animation",
+   "status": "observed",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Roblox Creator Docs: General mesh specifications",
+     "url": "https://create.roblox.com/docs/building-and-visuals/external-modeling/mesh-requirements",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: Onboarding for artists",
+     "url": "https://create.roblox.com/docs/vi-vn/onboarding/artists",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: Onboarding for artists (animation)",
+     "url": "https://create.roblox.com/docs/ja-jp/onboarding/artists",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "blender-roblox-2026-12",
+    "blender",
+    "rig"
+   ]
+  },
+  {
+   "key": "bl-cages",
+   "book": "blender-roblox-2026-12",
+   "title": "Cages for layered clothing (_InnerCage / _OuterCage)",
+   "summary": "Cages are named after the main mesh with _InnerCage/_OuterCage; never delete cage vertices or edit cage UVs.",
+   "body": "- Name cages after the main mesh plus `_InnerCage` or `_OuterCage`.\n- Characters need an **outer cage** to wear layered accessories; non-deforming targets only need the outer cage.\n- Don't delete cage vertices or change cage UVs; keep faces evenly sized and use symmetry tools.",
+   "category": "world",
+   "status": "observed",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Roblox Creator Docs: General mesh specifications",
+     "url": "https://create.roblox.com/docs/building-and-visuals/external-modeling/mesh-requirements",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "blender-roblox-2026-12",
+    "blender",
+    "avatar"
+   ]
+  },
+  {
+   "key": "bl-rig-plugin",
+   "book": "blender-roblox-2026-12",
+   "title": "Animating Roblox rigs in Blender (rig exporter / animation importer)",
+   "summary": "Export the rig from Studio with the community plugin, rebuild it in Blender with the add-on, animate, then send the animation back to Studio.",
+   "body": "A long-running community workflow (DevForum, by Den_S):\n1. In Studio, select a rig with the **Blender rig exporter/animation importer** plugin and fix any warnings it shows.\n2. Export and import into Blender, then in the 3D view's N panel → **Rbx Animations → Rebuild rig** to generate matching bones.\n3. Animate in Blender (Mixamo animations can be retargeted onto the generated rig).\n4. Export the animation with the add-on and import it back with the Studio plugin, then save it as an animation asset.\n- Check that the add-on supports your Blender version (users reported a newer Blender release breaking it until updated; older versions worked).\n- Make sure the rig also loads in Roblox's own Animation Editor; it gives clearer error messages than the plugin.",
+   "category": "animation",
+   "status": "observed",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "DevForum: Blender rig exporter/animation importer",
+     "url": "https://devforum.roblox.com/t/blender-rig-exporteranimation-importer/34729",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "DevForum: Blender rig exporter thread (Blender version support)",
+     "url": "https://devforum.roblox.com/t/blender-rig-exporteranimation-importer/34729/1807",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "blender-roblox-2026-12",
+    "blender",
+    "animation"
+   ]
+  },
+  {
+   "key": "bl-modular-kits",
+   "book": "blender-roblox-2026-12",
+   "title": "Modular kits, texel density and atlases (fewer draw calls)",
+   "summary": "Build worlds from a small kit of pieces on a shared grid with one texel density, and pack textures that render together into atlases.",
+   "body": "- **Modular kit:** walls, floors, corners, doors/windows, pillars/stairs and props that snap together on a grid with consistent pivots.\n- Keep one **texel density** across the kit so bricks and planks look the same size on every piece (Blender add-on: Texel Density Checker).\n- **Atlas** textures for things that render together: one artist cut a pillar from 12 draw calls to 2 by atlasing its materials.\n- Roblox's own advice: reuse meshes and textures instead of duplicates; scale/rotate/overlap for variety.\n**Our defaults (inferred):** 4-stud grid, pivots at the bottom center or corner, one 1024 atlas per kit, trim sheets for edges.",
+   "category": "performance",
+   "status": "observed",
+   "kind": "guide",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Tripo: Modular 3D assets for games",
+     "url": "https://www.tripo3d.ai/blog/modular-3d-assets-for-games",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Tripo: Atlas textures for performance-friendly assets",
+     "url": "https://www.tripo3d.ai/blog/explore/atlas-textures-for-performance-friendly-marketplace-assets",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Medium: What is texel density and why it matters",
+     "url": "https://medium.com/@ilkyal3d/what-is-texel-density-and-why-is-it-important-why-does-uv-packing-matter-in-game-development-197d2e6de85a",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: Design for performance",
+     "url": "https://create.roblox.com/docs/performance-optimization/design",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "blender-roblox-2026-12",
+    "blender",
+    "kits"
+   ]
+  },
+  {
+   "key": "bl-mcp",
+   "book": "blender-roblox-2026-12",
+   "title": "Blender MCP: letting an agent drive Blender",
+   "summary": "An MCP server + Blender add-on lets Claude read and change a scene through Blender's Python API; good for scripting and cleanup, weak at precise modeling.",
+   "body": "- The most-used server (ahujasid's, now published as **mcp-for-blender**) pairs a Blender add-on (a socket server) with an MCP server. Add it to Claude Code with `claude mcp add blender uvx mcp-for-blender`; in Blender press N → MCP for Blender → Start MCP Server. Only run one client against it at a time.\n- What it does well: inspect scenes, run Python, bulk rename, set up materials/modifiers, export; some setups add asset libraries or AI model generators.\n- Honest limits: spatial reasoning is imprecise, so production assets still need manual work.\n**How our Asset Artist should use it (inferred):** blockouts, batch export with Roblox settings, renaming, applying transforms, checking triangle counts; not final hero models.",
+   "category": "architecture",
+   "status": "observed",
+   "kind": "report",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "GitHub: ahujasid blender-mcp / mcp-for-blender README",
+     "url": "https://raw.githubusercontent.com/ahujasid/blender-mcp/HEAD/README.md",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Meshy: Blender MCP guide",
+     "url": "https://www.meshy.ai/tutorials/blender-mcp-guide",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "MindStudio: Claude + Blender MCP, what it can and can't do",
+     "url": "https://www.mindstudio.ai/blog/claude-blender-mcp-real-world-performance",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "blender-roblox-2026-12",
+    "blender",
+    "mcp"
+   ]
+  },
+  {
+   "key": "bl-checklist",
+   "book": "blender-roblox-2026-12",
+   "title": "Blender → Roblox export checklist",
+   "summary": "Transforms applied, under 20K triangles, watertight, OpenGL normals, FBX settings right, one animation per file.",
+   "body": "- [ ] Scale/rotation applied; origin where the pivot should be.\n- [ ] Under 20,000 triangles per mesh (props far lower); split by material.\n- [ ] Watertight, no zero-thickness faces.\n- [ ] UVs non-overlapping (unless mirrored on purpose); kit texel density matches.\n- [ ] Normal map OpenGL tangent space; textures sized to the asset (256 per 2×2×2 studs as a guide).\n- [ ] FBX: Path Mode Copy + Embed, FBX Unit Scale, no leaf bones, Bake Animation only for animations.\n- [ ] Rig: bones frozen, root at origin with no weights, max 4 influences.\n- [ ] Imported with Studio's 3D Importer and checked in the emulator on a phone preset.",
+   "category": "testing",
+   "status": "inferred",
+   "kind": "guide",
+   "scope": "global",
+   "sources": [
+    {
+     "title": "Roblox Creator Docs: Export settings (Blender/Maya)",
+     "url": "https://create.roblox.com/docs/art/modeling/export-requirements.md",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: General mesh specifications",
+     "url": "https://create.roblox.com/docs/building-and-visuals/external-modeling/mesh-requirements",
+     "accessed": "2026-12-02"
+    },
+    {
+     "title": "Roblox Creator Docs: Texture specifications",
+     "url": "https://create.roblox.com/docs/en-us/art/modeling/texture-specifications.md",
+     "accessed": "2026-12-02"
+    }
+   ],
+   "tags": [
+    "blender-roblox-2026-12",
+    "checklist"
+   ]
+  }
+ ],
+ "links": [
+  [
+   "bl-mesh-specs",
+   "bl-export-fbx",
+   "related"
+  ],
+  [
+   "bl-mesh-specs",
+   "roblox-dev-2026-12:rd-performance-budget",
+   "related"
+  ],
+  [
+   "bl-modular-kits",
+   "roblox-dev-2026-12:rd-performance-budget",
+   "related"
+  ],
+  [
+   "bl-checklist",
+   "bl-export-fbx",
+   "summarizes"
+  ],
+  [
+   "bl-checklist",
+   "bl-mesh-specs",
+   "summarizes"
+  ],
+  [
+   "bl-checklist",
+   "bl-textures-pbr",
+   "summarizes"
+  ],
+  [
+   "bl-checklist",
+   "bl-rigging",
+   "summarizes"
+  ]
+ ]
+}

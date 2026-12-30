@@ -1,0 +1,248 @@
+{
+ "about": "Reference shelf: official docs and vault notes, text only, shortened and cleaned up by tools/build_reference_shelf.py.",
+ "sources": [
+  {
+   "file": "roblox-docs.jsonl.gz",
+   "title": "Roblox Creator Docs and API",
+   "repo": "https://github.com/Roblox/creator-docs",
+   "license": "CC BY 4.0 (text), MIT (code)",
+   "commit": "c8bbcdb645a1c1530019f35c33c5dcc8d6668d81",
+   "official": true,
+   "count": 1973
+  },
+  {
+   "file": "lihfolk.jsonl.gz",
+   "title": "LihFolk Vault V2",
+   "repo": "https://github.com/lihfolk-cy/v2-vault",
+   "license": "CC BY 4.0",
+   "commit": "43ba05dbad93e9ff4e4b06633d10260ca59f0602",
+   "official": false,
+   "count": 867
+  },
+  {
+   "file": "gamedev.jsonl.gz",
+   "title": "Game-dev vault (zawarudoovaheaven)",
+   "repo": "https://github.com/zawarudoovaheaven/gamedev-vault",
+   "license": "CC BY 4.0",
+   "commit": "e18e57d545456073a2a3a69d1db346750adccf6e",
+   "official": false,
+   "count": 48
+  },
+  {
+   "file": "hydra.jsonl.gz",
+   "title": "Roblox Dev Vault by HydraStomper",
+   "repo": "https://github.com/HydraStomper/roblox-dev-vault-public",
+   "license": "CC BY 4.0",
+   "commit": "b6f978c68775dd0d6fd0e4548974e8cc7564f811",
+   "official": false,
+   "count": 90
+  },
+  {
+   "file": "design.jsonl.gz",
+   "title": "Game Design knowledge base by filnik",
+   "repo": "https://github.com/filnik/game-design",
+   "license": "MIT",
+   "commit": "e492ea5f171e3518be559bf60cdd6be038de6ba2",
+   "official": false,
+   "count": 66
+  },
+  {
+   "file": "idle.jsonl.gz",
+   "title": "Incremental games analysis (2,052 games)",
+   "repo": "https://github.com/jmyoon1/awesome-incremental-games-analysis",
+   "license": "CC BY 4.0",
+   "commit": "f1f315286345dab68057cdfd953f5a35e661f9b3",
+   "official": false,
+   "count": 57
+  },
+  {
+   "file": "vfxcraft.jsonl.gz",
+   "title": "Roblox VFX and animation by KanzeroG",
+   "repo": "https://github.com/KanzeroG/roblox-vfx-animation",
+   "license": "MIT",
+   "commit": "7a9ef2484e2cbb4d08e8dcc174165cf5513858df",
+   "official": false,
+   "count": 18
+  },
+  {
+   "file": "roclicks.jsonl.gz",
+   "title": "RoClicks skills (zriptic)",
+   "repo": "https://github.com/zriptic/roclicks-skills",
+   "license": "MIT",
+   "commit": "a8b66c1bb9cad59cc7c188a0688e80a0637a9f55",
+   "official": false,
+   "count": 20
+  },
+  {
+   "file": "rsix.jsonl.gz",
+   "title": "R6 animation notes by Xyzin",
+   "repo": "https://github.com/XyzinNyan/Xyzins-R6-Animation-skill",
+   "license": "MIT",
+   "commit": "d4fc526b8fc55193f89f6f8a004b98f876bb7e6e",
+   "official": false,
+   "count": 10
+  },
+  {
+   "file": "rodesigner.jsonl.gz",
+   "title": "RoDesigner Roblox skills",
+   "repo": "https://github.com/RoDesignerAI/roblox-skills",
+   "license": "MIT",
+   "commit": "93eac880d8997ee2150e5e6e5452018d4b450df2",
+   "official": false,
+   "count": 52
+  },
+  {
+   "file": "impact.jsonl.gz",
+   "title": "Combat VFX timing by lazyboy1234",
+   "repo": "https://github.com/lazyboy1234/roblox-vfx",
+   "license": "MIT",
+   "commit": "f2803f222e07ba25e5d679437947f3cd5ced7004",
+   "official": false,
+   "count": 3
+  },
+  {
+   "file": "gamestack.jsonl.gz",
+   "title": "gamestack design guides",
+   "repo": "https://github.com/rondorkerin/gamestack",
+   "license": "MIT",
+   "commit": "0419358df31455e63820bdd89f3c5b446665f604",
+   "official": false,
+   "count": 18
+  },
+  {
+   "file": "shipped.jsonl.gz",
+   "title": "Lessons from shipped games (rodrigo-guerraa)",
+   "repo": "https://github.com/rodrigo-guerraa/roblox-hub",
+   "license": "MIT",
+   "commit": "60cedbf79b511ccfaaf9d75a7217f13f62b98532",
+   "official": false,
+   "count": 9
+  },
+  {
+   "file": "intelfy.jsonl.gz",
+   "title": "What works in thumbnails (Intelfy)",
+   "repo": "https://github.com/Intelfy-Co/virality-skills",
+   "license": "MIT",
+   "commit": "f09fc8dac6b3ca985ecca975799b6f24b4bca9d3",
+   "official": false,
+   "count": 1
+  },
+  {
+   "file": "flowrpot.jsonl.gz",
+   "title": "Roblox model and motion skills by Flowrpot",
+   "repo": "https://github.com/Flowerpotqq/Flowrpot-Roblox-Skills",
+   "license": "MIT",
+   "commit": "9f3addd9ab8aca886fafc79be3df5a441a610ca4",
+   "official": false,
+   "count": 23
+  },
+  {
+   "file": "vfxstandard.jsonl.gz",
+   "title": "Anime VFX for Roblox by TwitchFizzyyyz (our standard)",
+   "repo": "https://github.com/TwitchFizzyyyz/roblox-vfx-skill",
+   "license": "MIT",
+   "commit": "d38aeb1acedf5e70f9082c3b1537a33517e494ca",
+   "official": false,
+   "count": 13
+  },
+  {
+   "file": "mobileui.jsonl.gz",
+   "title": "Phone UI size and overlap by 16kfrosty123",
+   "repo": "https://github.com/16kfrosty123-eng/roblox-mobile-ui-skills",
+   "license": "MIT",
+   "commit": "9a38773cdb75c37c13d3903c93cfcea7975705c2",
+   "official": false,
+   "count": 2
+  },
+  {
+   "file": "studmaps.jsonl.gz",
+   "title": "Stud models, maps and tycoons by SkidderPROMAX",
+   "repo": "https://github.com/SkidderPROMAX/roblox-skills",
+   "license": "MIT",
+   "commit": "d3295266ce5b7cb1d811e5cda81fb61092f05e26",
+   "official": false,
+   "count": 10
+  },
+  {
+   "file": "gamesmith.jsonl.gz",
+   "title": "Roblox Gamesmith guides",
+   "repo": "https://github.com/ishsharm0/roblox-gamesmith",
+   "license": "MIT",
+   "commit": "8a1412a9f25b8dceec4f063cd0074bc2f6fa8e6a",
+   "official": false,
+   "count": 37
+  },
+  {
+   "file": "importkit.jsonl.gz",
+   "title": "Blender to Studio without surprises by HonzaVCX",
+   "repo": "https://github.com/HonzaVCX/roblox-blender-import-kit",
+   "license": "MIT",
+   "commit": "bb157b96c454175e57d76829ad59bb1dd5f6d1c8",
+   "official": false,
+   "count": 2
+  },
+  {
+   "file": "r6cinema.jsonl.gz",
+   "title": "R6 motion and scenes by Temicide",
+   "repo": "https://github.com/Temicide/r6-cinematic",
+   "license": "MIT",
+   "commit": "9593b7d36bcb8b884b322e9e5523ab526fe14dc1",
+   "official": false,
+   "count": 11
+  },
+  {
+   "file": "proanim.jsonl.gz",
+   "title": "Pro animation and creatures by asdgjklnbl",
+   "repo": "https://github.com/asdgjklnbl/roblox-pro-skills",
+   "license": "MIT",
+   "commit": "8053d090303f81c79721111ec5624be2fd3c1832",
+   "official": false,
+   "count": 9
+  },
+  {
+   "file": "easyvfx.jsonl.gz",
+   "title": "Sharp VFX notes by VuxSussy",
+   "repo": "https://github.com/VuxSussy/EasyVFX",
+   "license": "MIT",
+   "commit": "39d9144e26e84bf8b615967069f18f79ef77b689",
+   "official": false,
+   "count": 10
+  },
+  {
+   "file": "freevfx.jsonl.gz",
+   "title": "Roblox VFX first aid by dan-calin",
+   "repo": "https://github.com/dan-calin/roblox-ai-vfx",
+   "license": "MIT",
+   "commit": "9e78d19448548ba82c1d3f25905a1dadd29e1415",
+   "official": false,
+   "count": 3
+  },
+  {
+   "file": "wakunotes.jsonl.gz",
+   "title": "wakuVFX effect notes by Waku Worldwide",
+   "repo": "https://github.com/retrospec13/waku-vfx-roblox",
+   "license": "MIT",
+   "commit": "db3039b4d827424ea432486bdad75a30b1ad96d5",
+   "official": false,
+   "count": 3
+  },
+  {
+   "file": "flameskills.jsonl.gz",
+   "title": "Fire and wind skills by Sncwwy",
+   "repo": "https://github.com/Sncwwy/Roblox-AI-Development-Skills",
+   "license": "MIT",
+   "commit": "a3b03079081b978ea04635f183152bfc90f7bc47",
+   "official": false,
+   "count": 1
+  },
+  {
+   "file": "luauref.jsonl.gz",
+   "title": "Roblox Luau Reference by OnaticDev",
+   "repo": "https://github.com/OnaticDev/Roblox-Luau-Reference",
+   "license": "MIT",
+   "commit": "fdecc500a1bb07b725a5f65738cd1b485abd6fdb",
+   "official": false,
+   "count": 17
+  }
+ ]
+}

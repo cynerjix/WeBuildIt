@@ -1,0 +1,104 @@
+{
+ "label": "phase1_2d",
+ "view": "2d",
+ "date": "2026-12-28",
+ "machine": "Linux 2 cores, no GPU (SwiftShader)",
+ "idle_seconds": 30,
+ "sizes": {
+  "1280x800": {
+   "page_kb": 913,
+   "requests": 15,
+   "three_js_kb": 0,
+   "biggest_files_kb": {
+    "static/demo.js": 466,
+    "static/village.js": 166,
+    "static/style.css": 90,
+    "static/dashboard.js": 33,
+    "index.html": 32,
+    "static/fonts/nunito-latin-800-normal.woff2": 16
+   },
+   "idle": {
+    "seconds": 30.0,
+    "frames": 0,
+    "fps": 0.0,
+    "frame_ms_median": null,
+    "frame_ms_p95": null,
+    "frame_js_ms_avg": 0,
+    "draw_calls_per_frame": 0,
+    "main_thread_ms": 47,
+    "script_ms": 5,
+    "layout_style_ms": 0,
+    "layouts": 0,
+    "repaints": 0,
+    "style_updates": 0,
+    "helpers_shown_working": 0
+   },
+   "helpers_working": 17,
+   "all_working": {
+    "seconds": 30.0,
+    "frames": 0,
+    "fps": 0.0,
+    "frame_ms_median": null,
+    "frame_ms_p95": null,
+    "frame_js_ms_avg": 0,
+    "draw_calls_per_frame": 0,
+    "main_thread_ms": 13,
+    "script_ms": 3,
+    "layout_style_ms": 0,
+    "layouts": 0,
+    "repaints": 0,
+    "style_updates": 0,
+    "helpers_shown_working": 17
+   },
+   "page_errors": []
+  },
+  "390x844": {
+   "page_kb": 913,
+   "requests": 15,
+   "three_js_kb": 0,
+   "biggest_files_kb": {
+    "static/demo.js": 466,
+    "static/village.js": 166,
+    "static/style.css": 90,
+    "static/dashboard.js": 33,
+    "index.html": 32,
+    "static/fonts/nunito-latin-800-normal.woff2": 16
+   },
+   "idle": {
+    "seconds": 30.0,
+    "frames": 0,
+    "fps": 0.0,
+    "frame_ms_median": null,
+    "frame_ms_p95": null,
+    "frame_js_ms_avg": 0,
+    "draw_calls_per_frame": 0,
+    "main_thread_ms": 46,
+    "script_ms": 3,
+    "layout_style_ms": 0,
+    "layouts": 0,
+    "repaints": 0,
+    "style_updates": 0,
+    "helpers_shown_working": 0
+   },
+   "helpers_working": 17,
+   "all_working": {
+    "seconds": 30.0,
+    "frames": 0,
+    "fps": 0.0,
+    "frame_ms_median": null,
+    "frame_ms_p95": null,
+    "frame_js_ms_avg": 0,
+    "draw_calls_per_frame": 0,
+    "main_thread_ms": 12,
+    "script_ms": 3,
+    "layout_style_ms": 0,
+    "layouts": 0,
+    "repaints": 0,
+    "style_updates": 0,
+    "helpers_shown_working": 17
+   },
+   "page_errors": []
+  }
+ },
+ "browser": "159.0.8154.112"
+}

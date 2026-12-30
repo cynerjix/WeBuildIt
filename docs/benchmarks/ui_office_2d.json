@@ -1,0 +1,104 @@
+{
+ "label": "office_2d",
+ "view": "2d",
+ "date": "2026-12-28",
+ "machine": "Linux 2 cores, no GPU (SwiftShader)",
+ "idle_seconds": 30,
+ "sizes": {
+  "1280x800": {
+   "page_kb": 985,
+   "requests": 20,
+   "three_js_kb": 0,
+   "biggest_files_kb": {
+    "static/demo.js": 466,
+    "static/village.js": 178,
+    "static/style.css": 96,
+    "static/team.js": 39,
+    "index.html": 34,
+    "static/dashboard.js": 33
+   },
+   "idle": {
+    "seconds": 30.0,
+    "frames": 0,
+    "fps": 0.0,
+    "frame_ms_median": null,
+    "frame_ms_p95": null,
+    "frame_js_ms_avg": 0,
+    "draw_calls_per_frame": 0,
+    "main_thread_ms": 34,
+    "script_ms": 4,
+    "layout_style_ms": 0,
+    "layouts": 0,
+    "repaints": 0,
+    "style_updates": 0,
+    "helpers_shown_working": 0
+   },
+   "helpers_working": 17,
+   "all_working": {
+    "seconds": 30.0,
+    "frames": 0,
+    "fps": 0.0,
+    "frame_ms_median": null,
+    "frame_ms_p95": null,
+    "frame_js_ms_avg": 0,
+    "draw_calls_per_frame": 0,
+    "main_thread_ms": 10,
+    "script_ms": 3,
+    "layout_style_ms": 0,
+    "layouts": 0,
+    "repaints": 0,
+    "style_updates": 0,
+    "helpers_shown_working": 17
+   },
+   "page_errors": []
+  },
+  "390x844": {
+   "page_kb": 985,
+   "requests": 19,
+   "three_js_kb": 0,
+   "biggest_files_kb": {
+    "static/demo.js": 466,
+    "static/village.js": 178,
+    "static/style.css": 96,
+    "static/team.js": 39,
+    "index.html": 34,
+    "static/dashboard.js": 33
+   },
+   "idle": {
+    "seconds": 30.0,
+    "frames": 0,
+    "fps": 0.0,
+    "frame_ms_median": null,
+    "frame_ms_p95": null,
+    "frame_js_ms_avg": 0,
+    "draw_calls_per_frame": 0,
+    "main_thread_ms": 35,
+    "script_ms": 3,
+    "layout_style_ms": 0,
+    "layouts": 0,
+    "repaints": 0,
+    "style_updates": 0,
+    "helpers_shown_working": 0
+   },
+   "helpers_working": 17,
+   "all_working": {
+    "seconds": 30.0,
+    "frames": 0,
+    "fps": 0.0,
+    "frame_ms_median": null,
+    "frame_ms_p95": null,
+    "frame_js_ms_avg": 0,
+    "draw_calls_per_frame": 0,
+    "main_thread_ms": 10,
+    "script_ms": 3,
+    "layout_style_ms": 0,
+    "layouts": 0,
+    "repaints": 0,
+    "style_updates": 0,
+    "helpers_shown_working": 17
+   },
+   "page_errors": []
+  }
+ },
+ "browser": "159.0.8154.112"
+}
